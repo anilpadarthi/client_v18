@@ -21,6 +21,7 @@ export class AgentSimOrderComponent implements OnInit, AfterViewInit {
   showFiller = false;
   subTotal = 0.00;
   shippingAddress = '';
+  comments = '';
   isEditAddress = false;
 
   cartItems: any[] = [];
@@ -224,6 +225,7 @@ export class AgentSimOrderComponent implements OnInit, AfterViewInit {
       paymentMethodId: 8,
       placedBy: this.agentId,
       shippingAddress: this.shippingAddress,
+      comments: this.comments?.trim() || null,
     };
 
     if (this.cartItems == null || this.cartItems.length == 0) {
@@ -234,6 +236,7 @@ export class AgentSimOrderComponent implements OnInit, AfterViewInit {
         if (res.statusCode == 201) {
           this.toasterService.showMessage("Sim Request created successfully.");
           this.cartItems = [];
+          this.comments = '';
           setTimeout(() => this.closeWindow(), 2000);
           //window.close();
         }

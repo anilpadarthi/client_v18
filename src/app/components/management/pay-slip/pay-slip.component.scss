@@ -82,7 +82,6 @@ h3 {
 .sale-total {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
   gap: 5px;
 }
 
@@ -99,6 +98,26 @@ h3 {
   background: #dcfce7;
 }
 
-.right{
-    text-align: right !important;
+.balance-amount {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  margin-top: 12px;
+  border-radius: 8px;
+  border-left: 5px solid;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.balance-amount.negative {
+  background: #fff0f0;
+  border-left-color: #dc3545;
+  color: #b42318;
+}
+
+.balance-amount.positive {
+  background: #eaf8ef;
+  border-left-color: #198754;
+  color: #146c43;
 }

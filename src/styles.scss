@@ -1147,3 +1147,189 @@ ng-scrollbar ::ng-deep {
     margin-top: 6px !important;
     padding-left: 8px !important;
 }
+
+/* Reference dashboard: red/black shell, white header and content */
+.mainWrapper {
+    background: #f7f8fa !important;
+}
+
+.mainWrapper:not(.sidebarNav-mini) .sidebarNav {
+    width: 248px !important;
+    background:
+        linear-gradient(180deg, rgba(55, 0, 8, .98), rgba(31, 1, 5, 1)),
+        #240207 !important;
+}
+
+.sidebarNav-mini .sidebarNav {
+    width: 72px !important;
+    background:
+        linear-gradient(180deg, rgba(55, 0, 8, .98), rgba(31, 1, 5, 1)),
+        #240207 !important;
+}
+
+.sidebarNav .app-sidebar {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    background: #120207;
+}
+
+.sidebarNav .branding {
+    width: 100%;
+    padding: 10px 18px;
+}
+
+.sidebarNav .leap-logo {
+    height: 58px !important;
+    width: auto;
+}
+
+.sidebarNav .sidebar-list {
+    padding: 10px 12px 20px !important;
+}
+
+.sidebarNav .sidebar-list mat-list-item,
+.sidebarNav .sidebar-list .mdc-list-item {
+    margin: 4px 0 !important;
+    border-radius: 8px !important;
+    min-height: 46px !important;
+    padding: 0 14px !important;
+    color: rgba(255, 255, 255, .92) !important;
+}
+
+.sidebarNav .sidebar-list mat-list-item span,
+.sidebarNav .sidebar-list .mdc-list-item span {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.sidebarNav .sidebar-list mat-icon {
+    color: rgba(255, 255, 255, .92) !important;
+}
+
+.sidebarNav .sidebar-list mat-list-item.active,
+.sidebarNav .sidebar-list .mdc-list-item.active,
+.sidebarNav .sidebar-list a.active {
+    background: linear-gradient(90deg, #ef0000, #ba0008) !important;
+    box-shadow: 0 8px 18px rgba(180, 0, 10, .28) !important;
+}
+
+.sidebarNav .sidebar-list mat-list-item:hover,
+.sidebarNav .sidebar-list .mdc-list-item:hover {
+    background: rgba(224, 22, 32, .22) !important;
+    transform: none !important;
+}
+
+.topbar {
+    height: 76px !important;
+    background: #fff !important;
+    color: #20242a !important;
+    border-bottom: 1px solid #eceef2 !important;
+    box-shadow: 0 2px 14px rgba(20, 25, 35, .04) !important;
+}
+
+.topbar .icon-btn {
+    color: #4a5568 !important;
+    background: transparent !important;
+}
+
+.topbar .custom-search {
+    width: 420px !important;
+    max-width: 420px !important;
+    height: 44px !important;
+    margin-left: 16px !important;
+}
+
+.topbar .custom-search .mdc-text-field {
+    background: #fff !important;
+    border: 1px solid #bfc6d2;
+    border-radius: 22px !important;
+    min-height: 44px !important;
+}
+
+.topbar .custom-search .mat-mdc-form-field-icon-prefix,
+.topbar .custom-search .mat-mdc-form-field-icon-suffix {
+    color: #667085;
+}
+
+.topbar .custom-search .mdc-notched-outline {
+    display: none;
+}
+
+.topbar .custom-search input {
+    color: #20242a !important;
+}
+
+.topbar .circle-btn,
+.topbar .notification-btn {
+    color: #20242a !important;
+    background: transparent !important;
+    position: relative;
+}
+
+.notification-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ef0000;
+    right: 7px;
+    top: 6px;
+    border: 1px solid #fff;
+}
+
+.topbar .profile-menu-button {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #20242a;
+    border-radius: 8px;
+    padding: 4px 8px;
+}
+
+.topbar .profile-menu-button img {
+    width: 42px;
+    height: 42px;
+}
+
+.profile-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.25;
+}
+
+.profile-copy strong {
+    font-size: 15px;
+}
+
+.profile-copy small {
+    color: #788398;
+}
+
+.profile-chevron {
+    color: #20242a;
+}
+
+.contentWrapper,
+.pageWrapper {
+    background: #f7f8fa !important;
+}
+
+.pageWrapper {
+    padding: 0 24px 24px !important;
+}
+
+@media (max-width: 900px) {
+    .sidebarNav {
+        width: 248px !important;
+    }
+    .topbar .custom-search {
+        width: 260px !important;
+        max-width: 260px !important;
+    }
+    .profile-copy {
+        display: none;
+    }
+}

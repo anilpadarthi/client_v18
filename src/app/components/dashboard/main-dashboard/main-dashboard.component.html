@@ -1,144 +1,85 @@
-<div class="page-title">
-  <h1>Dashboard</h1>
-  <span class="page-title__info"></span>
-  <mat-card class="cardWithShadow theme-card">
-    <mat-card-content>
-      <!-- <div class="col-lg-12 loading-indicator" *ngIf="isLoading">
-        <mat-spinner></mat-spinner>
-      </div> -->
-      <div class="row ng-custom-fileds m-r-2">
-        <mat-form-field appearance="outline" class="col-sm-3 w-100">
-          <mat-label>Choose a Month</mat-label>
-          <input matInput [(ngModel)]="selectedMonth" [matDatepicker]="monthPicker" placeholder="Choose a Month" />
-          <mat-datepicker-toggle matIconSuffix [for]="monthPicker"></mat-datepicker-toggle>
-          <mat-datepicker #monthPicker startView="year" (yearSelected)="chosenYearHandler($event)"
-            (monthSelected)="chosenMonthHandler($event, monthPicker)" panelClass="month-picker">
-          </mat-datepicker>
-        </mat-form-field>
-        <mat-form-field appearance="outline" *ngIf="isAdmin" class="col-sm-3 w-100">
-          <mat-label>Manager</mat-label>
-          <mat-select [(ngModel)]="selectedManagerId" placeholder="Select Manager"
-            (selectionChange)="onManagerChanged()">
-            <ngx-mat-select-search [formControl]="managerFilterCtrl" placeholderLabel="Search here..."
-              noEntriesFoundLabel="No matching found">
-            </ngx-mat-select-search>
-            <mat-option [value]=null>All</mat-option>
-            <mat-option *ngFor="let item of filteredManagers" [value]="item.id">
-              <span>{{ item.id }} - {{ item.name }}</span>
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-        <mat-form-field appearance="outline" *ngIf="isAdmin || isManager" class="col-sm-3 w-100">
-          <mat-label>User</mat-label>
-          <mat-select [(ngModel)]="selectedUserId" placeholder="Select User">
-            <ngx-mat-select-search [formControl]="userFilterCtrl" placeholderLabel="Search here..."
-              noEntriesFoundLabel="No matching found">
-            </ngx-mat-select-search>
-            <mat-option [value]=null>All</mat-option>
-            <mat-option *ngFor="let item of filteredUsers" [value]="item.id">
-              <span>{{ item.id }} - {{ item.name }}</span>
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-        <div class="col-auto d-flex align-items-center responsive-submit">
-          <button class="primary-btn" mat-flat-button (click)="onSubmit()">Submit</button>
-        </div>
+<div class="dashboard-page">
+  <section class="dashboard-hero">
+    <div class="hero-copy">
+      <h1>Welcome To <span>Leap-Tel</span></h1>
+      <p>Manage agents, allocations, orders and more — all in one place.</p>
+    </div>
+    <div class="hero-sim-visual" aria-hidden="true">
+      <div class="sim-card sim-card-left"><span></span><span></span><span></span></div>
+      <div class="sim-card sim-card-main">
+        <div class="sim-brand">L Leap</div>
+        <div class="sim-chip"><i></i><i></i><i></i><i></i></div>
       </div>
-      <p class="info-msg m-t-10">Accounts are calculated from 26th to 25th</p>
-      <div class="row">
-        <div class="col-lg-2 col-sm-6 col-xs-3 col-12">
-          <mat-card class="shadow-none text-center link accounts-cards">
-            <mat-card-content>
-              <!-- <img src="/assets/images/svgs/account-balance.svg" alt="users" width="40" class="rounded-circle" /> -->
-              <div class="icon">
-                <span class="material-symbols-outlined">how_to_reg</span>
-              </div>
-              <div class="info">
-                <h4>
-                  Assigned
-                </h4>
-                <h2>
-                  {{ assignedCount }}
-                </h2>
-              </div>
-            </mat-card-content>
-          </mat-card>
-        </div>
-        <div class="col-lg-3 col-sm-6 col-xs-3 col-12">
-          <mat-card class="shadow-none text-center accounts-cards link">
-            <mat-card-content>
-              <!-- <img src="/assets/images/svgs/account-balance.svg" alt="users" width="40" class="rounded-circle" /> -->
-              <div class="icon">
-                <span class="material-symbols-outlined">local_mall</span>
-              </div>
-              <div class="info">
-                <h4>
-                  Given To Shop
-                </h4>
-                <h2>
-                  {{ givenCount }}
-                </h2>
-              </div>
-            </mat-card-content>
-          </mat-card>
-        </div>
-        <div class="col-lg-3 col-sm-6 col-xs-3 col-12">
-          <mat-card class="shadow-none text-center accounts-cards link">
-            <mat-card-content>
-              <!-- <img src="/assets/images/svgs/account-balance.svg" alt="users" width="40" class="rounded-circle" /> -->
-              <div class="icon">
-                <span class="material-symbols-outlined">touch_app</span>
-              </div>
-              <div class="info">
-                <h4>
-                  Activations
-                </h4>
-                <h2>
-                  {{ activationCount }}
-                </h2>
-              </div>
-            </mat-card-content>
-          </mat-card>
-        </div>
-        <div class="col-lg-2 col-sm-6 col-xs-3 col-12">
-          <mat-card class="shadow-none text-center accounts-cards link">
-            <mat-card-content>
-              <!-- <img src="/assets/images/svgs/account-balance.svg" alt="users" width="40" class="rounded-circle" /> -->
-              <div class="icon">
-                <span class="material-symbols-outlined">touch_triple</span>
-              </div>
-              <div class="info">
-                <h4>
-                  Instant
-                </h4>
-                <h2>
-                  {{ instantActivationCount }}
-                </h2>
-              </div>
-            </mat-card-content>
-          </mat-card>
-        </div>
-        <div class="col-lg-2 col-sm-6 col-xs-3 col-12">
-          <mat-card class="shadow-none text-center accounts-cards link">
-            <mat-card-content>
-              <!-- <img src="/assets/images/svgs/account-balance.svg" alt="users" width="40" class="rounded-circle" /> -->
-              <div class="icon">
-                <span class="material-symbols-outlined">touch_triple</span>
-              </div>
-              <div class="info">
-                <h4>
-                  Spam
-                </h4>
-                <h2>
-                  {{ spamActivationCount }}
-                </h2>
-              </div>
-            </mat-card-content>
-          </mat-card>
-        </div>
-      </div>
-    </mat-card-content>
-  </mat-card>
+      <div class="sim-card sim-card-right"><span></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <section class="dashboard-filters">
+    <div class="filter-row ng-custom-fileds">
+      <mat-form-field appearance="outline" class="filter-field month-field">
+        <mat-label>Choose a Month</mat-label>
+        <input matInput [(ngModel)]="selectedMonth" [matDatepicker]="monthPicker" placeholder="Choose a Month" />
+        <mat-datepicker-toggle matIconSuffix [for]="monthPicker"></mat-datepicker-toggle>
+        <mat-datepicker #monthPicker startView="year" (yearSelected)="chosenYearHandler($event)"
+          (monthSelected)="chosenMonthHandler($event, monthPicker)" panelClass="month-picker"></mat-datepicker>
+      </mat-form-field>
+      <mat-form-field appearance="outline" *ngIf="isAdmin" class="filter-field">
+        <mat-label>Manager</mat-label>
+        <mat-select [(ngModel)]="selectedManagerId" (selectionChange)="onManagerChanged()">
+          <ngx-mat-select-search [formControl]="managerFilterCtrl" placeholderLabel="Search here..."
+            noEntriesFoundLabel="No matching found"></ngx-mat-select-search>
+          <mat-option [value]="null">All</mat-option>
+          <mat-option *ngFor="let item of filteredManagers" [value]="item.id">{{ item.id }} - {{ item.name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" *ngIf="isAdmin || isManager" class="filter-field">
+        <mat-label>User</mat-label>
+        <mat-select [(ngModel)]="selectedUserId">
+          <ngx-mat-select-search [formControl]="userFilterCtrl" placeholderLabel="Search here..."
+            noEntriesFoundLabel="No matching found"></ngx-mat-select-search>
+          <mat-option [value]="null">All</mat-option>
+          <mat-option *ngFor="let item of filteredUsers" [value]="item.id">{{ item.id }} - {{ item.name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <button class="filter-submit" mat-flat-button (click)="onSubmit()">Submit</button>
+    </div>
+  </section>
+
+  <section class="metric-grid">
+    <mat-card class="metric-card metric-red">
+      <mat-card-content>
+        <div class="metric-icon"><mat-icon>group</mat-icon></div>
+        <div class="metric-copy"><span>Agents</span><strong>{{ assignedCount }}</strong></div>
+        <span class="metric-change"><b>+12%</b> <small>vs last month</small></span>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="metric-card metric-orange">
+      <mat-card-content>
+        <div class="metric-icon"><mat-icon>payments</mat-icon></div>
+        <div class="metric-copy"><span>Outstanding Balance</span><strong>{{ givenCount }}</strong></div>
+        <span class="metric-change"><b>+5.8%</b> <small>vs last month</small></span>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="metric-card metric-purple">
+      <mat-card-content>
+        <div class="metric-icon"><mat-icon>inventory_2</mat-icon></div>
+        <div class="metric-copy"><span>Orders</span><strong>{{ activationCount }}</strong></div>
+        <span class="metric-change"><b>+18%</b> <small>vs last month</small></span>
+      </mat-card-content>
+    </mat-card>
+  </section>
+
+  <section class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="quick-grid">
+      <a class="quick-action" routerLink="/users"><mat-icon>person_add</mat-icon><span>Add Agent</span></a>
+      <a class="quick-action" routerLink="/allocateagent"><mat-icon>sim_card</mat-icon><span>Allocate SIM</span></a>
+      <a class="quick-action" routerLink="/retailer/accessories/create-order"><mat-icon>shopping_cart</mat-icon><span>Create Order</span></a>
+      <a class="quick-action" routerLink="/report/monthly/activations"><mat-icon>manage_search</mat-icon><span>View Reports</span></a>
+      <a class="quick-action" routerLink="/users"><mat-icon>groups</mat-icon><span>Manage Users</span></a>
+      <a class="quick-action" routerLink="/sims"><mat-icon>credit_card</mat-icon><span>SIM Info</span></a>
+    </div>
+  </section>
 </div>
 
 

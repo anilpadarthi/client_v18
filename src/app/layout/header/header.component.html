@@ -6,7 +6,7 @@
     @if(showToggle) {
     <button mat-icon-button (click)="toggleCollapsed.emit()" class="d-flex justify-content-center icon-btn" 
       [style.margin-right]="'8px'">
-      <mat-icon>menu_open</mat-icon>
+      <mat-icon>menu</mat-icon>
     </button>
     }
 
@@ -14,7 +14,7 @@
     @if(!showToggle) {
     <button mat-icon-button (click)="toggleMobileNav.emit()" class="d-flex justify-content-center" 
       [style.margin-right]="'8px'">
-      <mat-icon>menu_open</mat-icon>
+      <mat-icon>menu</mat-icon>
     </button>
     }
 
@@ -41,8 +41,9 @@
   <div class="end-sction d-flex align-items-center" [style.margin-left]="'auto'" [style.gap]="'8px'" >
     <!-- Notification Dropdown -->
     <button mat-icon-button [matMenuTriggerFor]="notificationmenu" aria-label="Notifications" 
-      class="circle-btn" [style.padding]="'4px'" *ngIf="userRole != 'Retailer'">
+      class="circle-btn notification-btn" [style.padding]="'4px'" *ngIf="userRole != 'Retailer'">
       <span class="material-symbols-outlined">notifications</span>
+      <span class="notification-dot"></span>
     </button>
     <mat-menu #notificationmenu="matMenu" class="topbar-dd cardWithShadow">
       <div class="d-flex align-items-center" [style.padding]="'16px 24px'" [style.border-bottom]="'1px solid #e0e0e0'">
@@ -60,8 +61,13 @@
     </mat-menu>
 
     <!-- Profile Dropdown -->
-    <button mat-icon-button [matMenuTriggerFor]="profilemenu" aria-label="User Profile" class="circle-btn" [style.padding]="'4px'">
-      <img src="/assets/images/profile/user-1.jpg" class="rounded-circle object-cover" [style.width]="'32px'" [style.height]="'32px'" />
+    <button mat-button [matMenuTriggerFor]="profilemenu" aria-label="User Profile" class="profile-menu-button">
+      <img src="/assets/images/profile/user-1.jpg" class="rounded-circle object-cover" />
+      <span class="profile-copy">
+        <strong>{{ loggedInUser.userName }}</strong>
+        <small>{{ loggedInUser.userRole.roleName }}</small>
+      </span>
+      <mat-icon class="profile-chevron">keyboard_arrow_down</mat-icon>
     </button>
     <mat-menu #profilemenu="matMenu" class="topbar-dd cardWithShadow">
       <ng-scrollbar class="position-relative" style="max-height: 300px">

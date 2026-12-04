@@ -49,6 +49,7 @@ export class PaySlipComponent implements OnInit {
   kpiAccesoriesTarget = 0.00;
   kpi1Percentage = 0.00;
   bonus = 0.00;
+  balanceAmount = 0.00;
   userFilterCtrl: FormControl = new FormControl();
   managerFilterCtrl: FormControl = new FormControl();
   filteredUsers: any[] = [];
@@ -177,6 +178,9 @@ Sponsor agents receive 50% of the applicable commission rate`
           this.kpiAccesoriesTarget = this.accessoriesCommisssionDetails.length > 0 ? this.accessoriesCommisssionDetails[0].kpiAccesoriesTarget : 0.00;
           this.kpi1Percentage = this.simCommissionDetails.length > 0 ? this.simCommissionDetails[0].kpI1AchivedPercentage : 0.00;
           this.bonus = this.simCommissionDetails.length > 0 ? this.simCommissionDetails[0].bonus : 0;
+
+          this.balanceAmount = (this.totalSalary + this.totalSimCommission + this.instantAndVodafoneVoxiCommision + this.totalAccessoriesCommission)
+              - this.totalSalaryInAdvance;
         }
       });
 

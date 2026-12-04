@@ -24,7 +24,7 @@
           <ng-container *ngFor="let item of navItems">
             <!-- Parent with children: use button so it's NOT navigable -->
             <div *ngIf="item.children; else singleLink">
-              <a mat-list-item (click)="toggle(item)">
+              <a mat-list-item (click)="toggle(item)" [class.active]="expanded.has(item.displayName)">
                 <mat-icon matListIcon *ngIf="item.iconName" [style.margin-right]="'12px'">{{ item.iconName }}</mat-icon>
                 <span>{{ item.displayName }}</span>
                 <mat-icon class="expand-icon" [style.margin-left]="'auto'">
