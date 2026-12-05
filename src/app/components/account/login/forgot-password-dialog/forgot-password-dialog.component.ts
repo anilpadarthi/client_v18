@@ -18,11 +18,9 @@ export interface ForgotPasswordDialogData {
 })
 export class ForgotPasswordDialogComponent {
   forgotForm: FormGroup;
-
   loading = false;
   submitted = false;
   message = '';
-
 
 
   constructor(

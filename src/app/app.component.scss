@@ -1,0 +1,36 @@
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 24, 31, 0.42);
+  backdrop-filter: blur(2px);
+  pointer-events: all;
+}
+
+.loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 132px;
+  min-height: 132px;
+  gap: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+}
+
+.loading-spinner {
+  --mdc-circular-progress-active-indicator-color: #c90a15;
+}
+
+.loading-text {
+  color: #343a40;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}

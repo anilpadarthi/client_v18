@@ -1,182 +1,102 @@
-<mat-sidenav-container class="mainWrapper" autosize autoFocus [ngClass]="{
-  'sidebarNav-mini': options.sidenavCollapsed && options.navPos !== 'top' &&  !resView,
-  'sidebarNav-horizontal': options.horizontal,
-  cardBorder: options.cardBorder,
-  orange_theme: options.activeTheme == 'orange_theme',
-  blue_theme: options.activeTheme == 'blue_theme',
-  aqua_theme: options.activeTheme == 'aqua_theme',
-  purple_theme: options.activeTheme == 'purple_theme',
-  green_theme: options.activeTheme == 'green_theme',
-  cyan_theme: options.activeTheme == 'cyan_theme'
-}" [dir]="options.dir!" [style.display]="'flex'" [style.flex-direction]="'column'">
-  <!-- ============================================================== -->
-  <!-- Vertical Sidebar -->
-  <!-- ============================================================== -->
-  @if (!options.horizontal) {
-  <mat-sidenav *ngIf="isDisplaySideMenu" #leftsidenav [mode]="isOver ? 'over' : 'side'"
-    [opened]="options.navPos === 'side' && options.sidenavOpened && !isOver && !resView"
-    (openedChange)="onSidenavOpenedChange($event)" (closedStart)="onSidenavClosedStart()" class="sidebarNav"
-    [style.overflow]="'hidden'">
-    <div class="flex-layout" [style.display]="'flex'" [style.flex-direction]="'column'" [style.height]="'100%'">
-      <app-sidebar class="app-sidebar" (toggleMobileNav)="sidenav.toggle()" [showToggle]="isOver"></app-sidebar>
-      <ng-scrollbar class="position-relative sidebar-scrollbar" style="height: 100%; flex: 1;">
-        <mat-nav-list class="sidebar-list" [style.padding]="'0'">
-          <ng-container *ngFor="let item of navItems">
-            <!-- Parent with children: use button so it's NOT navigable -->
-            <div *ngIf="item.children; else singleLink">
-              <a mat-list-item (click)="toggle(item)" [class.active]="expanded.has(item.displayName)">
-                <mat-icon matListIcon *ngIf="item.iconName" [style.margin-right]="'12px'">{{ item.iconName }}</mat-icon>
-                <span>{{ item.displayName }}</span>
-                <mat-icon class="expand-icon" [style.margin-left]="'auto'">
-                  {{ expanded.has(item.displayName) ? 'expand_less' : 'expand_more' }}
-                </mat-icon>
-              </a>
-              <div class="child-menu" *ngIf="expanded.has(item.displayName)">
-                <ng-container *ngFor="let child of item.children">
-                  <!-- New-tab / external link branch -->
-                  <ng-container *ngIf="child.target === '_blank'; else sameTab">
-                    <a mat-list-item (click)="onItemSelected(child)" target="_blank" rel="noopener noreferrer"
-                      class="menu-list-item">
-                      <mat-icon class="bullet">arrow_right</mat-icon>
-                      <span>{{ child.displayName }}</span>
-                    </a>
-                  </ng-container>
-
-                  <!-- Same-tab (Angular router) branch -->
-                  <ng-template #sameTab>
-                    <a mat-list-item [attr.href]="child.target === '_blank' ? child.route : null"
-                      [attr.target]="child.target === '_blank' ? '_blank' : null"
-                      [routerLink]="child.target !== '_blank' ? child.route : null" routerLinkActive="active"
-                      (click)="onNavItemClick()">
-                      <mat-icon class="bullet">arrow_right</mat-icon>
-                      <span>{{ child.displayName }}</span>
-                    </a>
-                  </ng-template>
-
-                </ng-container>
-                <!-- <a mat-list-item *ngFor="let child of item.children"
-                  [attr.href]="child.target === '_blank' ? child.route : null"
-                  [attr.target]="child.target === '_blank' ? '_blank' : null"
-                  [routerLink]="child.target !== '_blank' ? child.route : null" 
-                  routerLinkActive="active">
-                  <mat-icon class="bullet">arrow_right</mat-icon>
-                  <span>{{ child.displayName }}</span>
-                </a> -->
-              </div>
+<main class="dashboard-shell">
+  <aside class="dashboard-sidebar" [class.sidebar-collapsed]="!sidebarOpen">
+    <div class="dashboard-brand"><img class="brand-logo-icon" src="assets/images/logos/logo.png" alt="Leap-Tel logo"><div class="brand-name-wrap"><span class="brand-name">Leap<span>-Tel</span></span><span class="brand-tagline">The Telco You Can Trust</span></div></div>
+    <nav class="dashboard-nav">
+      <div *ngFor="let item of sidebarMenus" class="nav-group">
+        <div *ngIf="item.navCap" class="nav-section-label">{{ item.navCap }}</div>
+        <button *ngIf="item.children?.length; else directMenuItem" type="button" class="nav-item"
+          [class.active]="isMenuActive(item)"
+          [attr.aria-expanded]="expandedMenu === item.displayName"
+          aria-haspopup="true"
+          (click)="toggleMenu(item)">
+          <ng-container *ngIf="item.iconName as icon">
+            <i *ngIf="isBootstrapIcon(icon)" class="bi" [ngClass]="icon" aria-hidden="true"></i>
+            <span *ngIf="!isBootstrapIcon(icon)" class="material-symbols-outlined" aria-hidden="true">{{ icon }}</span>
+          </ng-container>
+          <span class="nav-label">{{ item.displayName }}</span>
+          <i class="bi bi-chevron-down nav-chevron"
+            [class.nav-chevron-open]="expandedMenu === item.displayName" aria-hidden="true"></i>
+        </button>
+        <ng-template #directMenuItem>
+          <a *ngIf="item.route && (item.target === '_blank' || item.external); else internalMenuItem"
+            class="nav-item" [href]="menuHref(item)" target="_blank" rel="noopener noreferrer"
+            [class.active]="isMenuActive(item)">
+            <ng-container *ngIf="item.iconName as icon">
+              <i *ngIf="isBootstrapIcon(icon)" class="bi" [ngClass]="icon" aria-hidden="true"></i>
+              <span *ngIf="!isBootstrapIcon(icon)" class="material-symbols-outlined" aria-hidden="true">{{ icon }}</span>
+            </ng-container>
+            <span class="nav-label">{{ item.displayName }}</span>
+          </a>
+          <ng-template #internalMenuItem>
+            <a *ngIf="item.route; else labelOnlyItem" class="nav-item"
+              [routerLink]="routeLink(item.route)" routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: false }" (click)="collapseExpandedMenus()">
+              <ng-container *ngIf="item.iconName as icon">
+                <i *ngIf="isBootstrapIcon(icon)" class="bi" [ngClass]="icon" aria-hidden="true"></i>
+                <span *ngIf="!isBootstrapIcon(icon)" class="material-symbols-outlined" aria-hidden="true">{{ icon }}</span>
+              </ng-container>
+              <span class="nav-label">{{ item.displayName }}</span>
+            </a>
+          </ng-template>
+          <ng-template #labelOnlyItem>
+            <div *ngIf="item.displayName" class="nav-item nav-item-label">
+              <span class="nav-label">{{ item.displayName }}</span>
             </div>
-
-            <!-- Single route link -->
-
-
-            <ng-template #singleLink>
-              <a *ngIf="item.target === '_blank'" mat-list-item (click)="onItemSelected(item)" target="_blank"
-                rel="noopener noreferrer" class="menu-list-item">
-                <mat-icon class="bullet">arrow_right</mat-icon>
-                <span>{{ item.displayName }}</span>
-              </a>
-              <a *ngIf="item.target != '_blank'" mat-list-item [routerLink]="item.route" routerLinkActive="active"
-                (click)="onNavItemClick()">
-                <mat-icon matListIcon *ngIf="item.iconName" [style.margin-right]="'12px'">{{ item.iconName }}</mat-icon>
-                <span>{{ item.displayName }}</span>
+          </ng-template>
+        </ng-template>
+        <div *ngIf="item.children?.length && expandedMenu === item.displayName && sidebarOpen"
+          class="dashboard-subnav">
+          <ng-container *ngFor="let child of item.children">
+            <a *ngIf="child.target === '_blank' || child.external; else internalSubMenuItem" class="nav-subitem"
+              [href]="menuHref(child)" target="_blank" rel="noopener noreferrer"
+              [class.active]="isMenuActive(child)">
+              <span class="nav-child-dot" aria-hidden="true"></span>
+              <span class="nav-label">{{ child.displayName }}</span>
+            </a>
+            <ng-template #internalSubMenuItem>
+              <a class="nav-subitem" [routerLink]="routeLink(child.route)" routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: false }" [class.active]="isMenuActive(child)">
+                <span class="nav-child-dot" aria-hidden="true"></span>
+                <span class="nav-label">{{ child.displayName }}</span>
               </a>
             </ng-template>
-
           </ng-container>
-        </mat-nav-list>
-      </ng-scrollbar>
-      <!-- <div class="p-24 m-t-auto profile-bar">
-        <div class="bg-light-accent d-flex align-items-center rounded p-16">
-          <img src="/assets/images/profile/user-1.jpg" class="rounded-circle" width="40" />
-          <div class="m-l-16">
-            <h4 class="m-0 f-w-600">{{ loggedInUser.userName }}</h4>
-            <span class="f-s-12">{{ loggedInUser.userRole.roleName }}</span>
-          </div>
-          <div class="m-l-auto">
-            <a mat-icon-button (click)="logout()" class="d-flex justify-content-center">
-              <mat-icon class="f-s-18">logout</mat-icon>
-            </a>
-          </div>
-        </div>
-      </div> -->
-    </div>
-  </mat-sidenav>
-  }
-
-  <!-- ============================================================== -->
-  <!-- horizontal Sidebar -->
-  <!-- ============================================================== -->
-  @if (resView) {
-  <mat-sidenav *ngIf="isDisplaySideMenu" #leftsidenav [mode]="'over'" [opened]="options.sidenavOpened && !isTablet"
-    (openedChange)="onSidenavOpenedChange($event)" (closedStart)="onSidenavClosedStart()" class="sidebarNav">
-    <app-sidebar> </app-sidebar>
-    <ng-scrollbar class="position-relative" style="height: 100%">
-      <mat-nav-list class="sidebar-list">
-        @for(item of navItems; track item) {
-        <app-nav-item [item]="item" (notify)="sidenav.toggle()"> </app-nav-item>
-        }
-      </mat-nav-list>
-    </ng-scrollbar>
-    <!-- <div class="p-24 m-t-auto profile-bar">
-      <div class="bg-light-accent d-flex align-items-center rounded p-16">
-        <img src="/assets/images/profile/user-1.jpg" class="rounded-circle" width="40" />
-        <div class="m-l-16">
-          <h4 class="mat-subtitle-2 f-w-600">Mathew</h4>
-          <span class="f-s-12">Designer</span>
-        </div>
-        <div class="m-l-auto">
-          <a mat-icon-button [routerLink]="['/authentication/side-login']" class="d-flex justify-content-center">
-            <mat-icon>power</mat-icon>
-          </a>
         </div>
       </div>
-    </div> -->
-  </mat-sidenav>
-  }
-
-  <!-- ============================================================== -->
-  <!-- Main Content -->
-  <!-- ============================================================== -->
-  <mat-sidenav-content class="contentWrapper" #content>
-    <!-- ============================================================== -->
-    <!-- VerticalHeader -->
-    <!-- ============================================================== -->
-    @if (!options.horizontal) {
-    <app-header [showToggle]="!isOver" (toggleCollapsed)="toggleCollapsed()" (toggleMobileNav)="sidenav.toggle()"
-      (toggleMobileFilterNav)="filterNavRight.toggle()"></app-header>
-    }
-
-    <main class="pageWrapper" [ngClass]="{
-      maxWidth: options.boxed
-    }">
-
-      <!-- ============================================================== -->
-      <!-- Outlet -->
-      <!-- ============================================================== -->
+    </nav>
+    <div class="sidebar-wave"></div>
+  </aside>
+  <section class="dashboard-main">
+    <header class="dashboard-topbar">
+      <button class="sidebar-toggle" type="button" (click)="sidebarOpen=!sidebarOpen"><i class="bi bi-list"></i></button>
+      <div class="dashboard-search" role="search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input #searchInput type="search" placeholder="Search here..." aria-label="Search shops"
+          (keydown.enter)="onSearchEnter(searchInput.value)">
+        <button type="button" aria-label="Search" (click)="onSearchEnter(searchInput.value)">
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="topbar-spacer"></div><button class="notification-btn" aria-label="Notifications"><i class="bi bi-bell"></i><span></span></button>
+      <div class="profile-menu">
+        <button type="button" class="profile-chip" aria-haspopup="true" [attr.aria-expanded]="profileMenuOpen" (click)="profileMenuOpen = !profileMenuOpen">
+          <span class="profile-avatar" aria-hidden="true">{{ profileInitials }}</span>
+          <span class="profile-details"><strong>{{ profileName }}</strong><small>{{ profileDesignation }}</small></span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div *ngIf="profileMenuOpen" class="profile-dropdown">
+          <div class="profile-dropdown-heading">
+            <span class="profile-avatar" aria-hidden="true">{{ profileInitials }}</span>
+            <span><strong>{{ profileName }}</strong><small>{{ profileDesignation }}</small></span>
+          </div>
+          <button type="button" (click)="setMenu('My Profile'); profileMenuOpen=false"><i class="bi bi-person"></i>My Profile</button>
+          <button type="button" (click)="setMenu('Change Password'); profileMenuOpen=false"><i class="bi bi-lock"></i>Change Password</button>
+          <button type="button" class="profile-logout" (click)="logout()"><i class="bi bi-box-arrow-right"></i>Sign out</button>
+        </div>
+      </div>
+    </header>
+    <div class="dashboard-content">
       <router-outlet></router-outlet>
-    </main>
-  </mat-sidenav-content>
-</mat-sidenav-container>
-
-<!-- ------------------------------------------------------------------
-  Mobile Apps Sidebar
-  ------------------------------------------------------------------ -->
-<mat-drawer #filterNavRight mode="over" position="end" class="filter-sidebar">
-  <div>
-    <div class="d-flex justify-content-between align-items-center">
-      <div class="branding">
-        @if(options.theme === 'light') {
-        <a href="/">
-          <img src="./assets/images/logos/logo.png" class="align-middle m-2" alt="logo" />
-        </a>
-        } @else {
-        <a href="/">
-          <img src="./assets/images/logos/light-logo.svg" class="align-middle m-2" alt="logo" />
-        </a>
-        }
-      </div>
-      <button mat-icon-button (click)="filterNavRight.toggle()" class="d-flex justify-content-center">
-        <mat-icon>close</mat-icon>
-      </button>
     </div>
-  </div>
-</mat-drawer>
+  </section>
+</main>

@@ -97,8 +97,10 @@ export class ShopService {
     return this.http.post<ICommonResponse>(this.url + '/CreateShopCommissionCheque', requestBody);
   }
 
-  globalShopSearch(searchText: any): Observable<ICommonResponse> {
-    return this.http.get<ICommonResponse>(this.url + `/GlobalShopSearch?searchText=${searchText}`);
+  globalShopSearch(searchText: string): Observable<ICommonResponse> {
+    return this.http.get<ICommonResponse>(
+      this.url + `/GlobalShopSearch?searchText=${encodeURIComponent(searchText)}`
+    );
   }
 
   createShopCommisioTypeChangeRequest(requestBody: any): Observable<ICommonResponse> {

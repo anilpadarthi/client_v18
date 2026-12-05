@@ -81,12 +81,15 @@ import { ConfigurationComponent } from './components/management/configuration/co
 import { CommissionRequestsComponent } from './components/commission-requests/commission-requests.component';
 import { DownloadReportsComponent } from './components/management/download-reports/download-reports.component';
 import { ResetPasswordComponent } from './components/account/reset-password/reset-password.component';
+import { RegisterComponent } from './components/account/register/register.component';
 
 
 
 const routes: Routes = [
 
   { path: 'login', component: LoginComponent },
+  { path: 'login/:mode', component: LoginComponent },
+  { path: 'register', component: RegisterComponent },
   { path: 'retailer/login', component: RetailerLoginComponent },
 
   {
@@ -216,6 +219,7 @@ const routes: Routes = [
   { path: 'retailer/accessories/create-order/:id/:type', component: CreateOrderComponent, canActivate: [AuthGuard], },
 
   { path: 'passwordreset/verify', component: ResetPasswordComponent },
+  { path: 'passwordreset/verify/:token', component: ResetPasswordComponent },
   { path: 'resetpassword', component: ResetPasswordComponent },
 
 

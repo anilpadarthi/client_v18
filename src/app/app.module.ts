@@ -170,6 +170,7 @@ import { ApproveCommissionDialogComponent } from './components/common/approve-co
 import { DownloadReportsComponent } from './components/management/download-reports/download-reports.component';
 import { ForgotPasswordDialogComponent } from './components/account/login/forgot-password-dialog/forgot-password-dialog.component';
 import { ResetPasswordComponent } from './components/account/reset-password/reset-password.component';
+import { RegisterComponent } from './components/account/register/register.component';
 
 // Factory function for the loader
 export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
@@ -316,7 +317,8 @@ export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
     ApproveCommissionDialogComponent,
     DownloadReportsComponent,
     ForgotPasswordDialogComponent,
-    ResetPasswordComponent
+    ResetPasswordComponent,
+    RegisterComponent
   ],
   imports: [
     BrowserModule,

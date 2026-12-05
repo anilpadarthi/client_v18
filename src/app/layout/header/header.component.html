@@ -62,7 +62,7 @@
 
     <!-- Profile Dropdown -->
     <button mat-button [matMenuTriggerFor]="profilemenu" aria-label="User Profile" class="profile-menu-button">
-      <img src="/assets/images/profile/user-1.jpg" class="rounded-circle object-cover" />
+      <span class="profile-avatar" aria-hidden="true">{{ profileInitial }}</span>
       <span class="profile-copy">
         <strong>{{ loggedInUser.userName }}</strong>
         <small>{{ loggedInUser.userRole.roleName }}</small>
@@ -75,7 +75,7 @@
           <h6 class="f-s-16 f-w-600 m-0 mat-subtitle-1">User Profile</h6>
 
           <div class="d-flex align-items-center" [style.padding]="'16px 0'" [style.border-bottom]="'1px solid #e0e0e0'" [style.margin-top]="'12px'">
-            <img src="/assets/images/profile/user-1.jpg" class="rounded-circle" [style.width]="'48px'" [style.height]="'48px'" />
+            <span class="profile-avatar profile-avatar-large" aria-hidden="true">{{ profileInitial }}</span>
             <div [style.margin-left]="'16px'">
               <h6 class="f-s-14 f-w-600 m-0 mat-subtitle-1">{{ loggedInUser.userName }}</h6>
               <span class="f-s-14 d-block" [style.margin-bottom]="'4px'">{{ loggedInUser.userRole.roleName }}</span>

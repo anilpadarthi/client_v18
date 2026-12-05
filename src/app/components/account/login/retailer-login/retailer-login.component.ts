@@ -86,7 +86,7 @@ export class RetailerLoginComponent {
 
   forgotPassword(): void {
     this.dialog.open(ForgotPasswordDialogComponent, {
-      width: '600px',
+      width: '760px',
       maxWidth: '90vw',
       disableClose: true,
       autoFocus: false,

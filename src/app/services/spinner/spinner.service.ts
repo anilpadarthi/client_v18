@@ -5,18 +5,35 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root',
 })
 export class SpinnerService {
-   
+  private readonly loadingSubject = new BehaviorSubject<boolean>(false);
+  public readonly loading$ = this.loadingSubject.asObservable();
 
-  public _loading = new BehaviorSubject<boolean>(false);
-  public readonly loading$ = this._loading.asObservable();
+  private readonly activeRequests = new Set<symbol>();
+  private hideTimer: ReturnType<typeof setTimeout> | null = null;
+  private readonly minimumVisibleTime = 200;
 
-  show() {
-    this._loading.next(true);
-  }
+  trackRequest(): () => void {
+    const requestId = Symbol('http-request');
+    this.activeRequests.add(requestId);
 
-  hide() {
-    setTimeout(() => {
-      this._loading.next(false);
-    }, 400);
+    if (this.hideTimer) {
+      clearTimeout(this.hideTimer);
+      this.hideTimer = null;
+    }
+
+    this.loadingSubject.next(true);
+
+    return () => {
+      if (!this.activeRequests.delete(requestId) || this.activeRequests.size > 0) {
+        return;
+      }
+
+      this.hideTimer = setTimeout(() => {
+        this.hideTimer = null;
+        if (this.activeRequests.size === 0) {
+          this.loadingSubject.next(false);
+        }
+      }, this.minimumVisibleTime);
+    };
   }
 }

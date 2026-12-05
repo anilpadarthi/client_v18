@@ -1,7 +1,10 @@
 <div class="container-fluid">
     <h4>Search Results for : "{{ searchQuery }}"</h4>
 
-    <div  class="table-responsive table-scroll example-container" *ngIf="searchResults.length > 0">
+    <p *ngIf="isLoading" role="status">Searching...</p>
+    <p *ngIf="searchError" class="search-error" role="alert">{{ searchError }}</p>
+
+    <div class="table-responsive table-scroll example-container" *ngIf="!isLoading && !searchError && searchResults.length > 0">
         <table mat-table [dataSource]="searchResults" class="w-100 custom-table">
             <!-- ID Column -->
             <ng-container matColumnDef="id">
@@ -42,5 +45,7 @@
         </table>
     </div>
 
-    <p *ngIf="searchResults.length === 0 && searchQuery" class="no-results">No results found for "{{ searchQuery }}"</p>
+    <p *ngIf="!isLoading && !searchError && searchResults.length === 0 && searchQuery" class="no-results">
+        No results found for "{{ searchQuery }}"
+    </p>
 </div>

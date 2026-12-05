@@ -22,74 +22,74 @@ export const AdminItems: NavItem[] = [
   // },
   {
     displayName: 'Dashboard',
-    iconName: 'home',
+    iconName: 'bi-grid-1x2-fill',
     route: 'dashboard/main',
   },
   {
     displayName: 'Allocate',
-    iconName: 'account_tree',
+    iconName: 'bi-diagram-3',
     route: '',
     children: [
       {
         displayName: 'Allocate Areas',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'allocatearea',
       },
       {
         displayName: 'Allocate Agents',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'allocateagent',
       },
     ],
   },
   {
     displayName: 'Setup',
-    iconName: 'settings',
+    iconName: 'bi-gear',
     route: '',
     children: [
       {
         displayName: 'User',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'users',
       },
       {
         displayName: 'Area',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'areas',
       },
       {
         displayName: 'Shop',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'shops',
       },
       {
         displayName: 'Network',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'networks',
       },
       {
         displayName: 'Supplier',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'suppliers',
       },
       {
         displayName: 'Category',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'categories',
       },
       {
         displayName: 'Sub-Category',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'sub-categories',
       },
       {
         displayName: 'Product',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'products',
       },
       {
         displayName: 'Mix Match Group',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'mix-match-groups',
       },
     ],
@@ -97,67 +97,67 @@ export const AdminItems: NavItem[] = [
 
   {
     displayName: 'Reports',
-    iconName: 'monitoring',
+    iconName: 'bi-bar-chart',
     route: '',
     children: [
       {
         displayName: 'Monthly Activations',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'report/monthly/activations',
       },
       {
         displayName: 'Analysis Report',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'report/historical/activations',
       },
       {
         displayName: 'Instant Report',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'report/instant-report',
       },
       {
         displayName: 'Network Report',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'report/network-report',
       },
       {
         displayName: 'Sim Allocations',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'report/simallocation-report',
       },
       {
         displayName: 'KPI Targets',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'report/kpi-target',
       },
       {
         displayName: 'Area Commissions',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'report/area-commissions',
       },
       {
         displayName: 'Monthly Accessories Report',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'report/monthly-accessories-report',
       },
       {
         displayName: 'Accessories Commission Percent',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'report/monthly-accessories-commision-percent-report',
       },
       {
         displayName: 'Daily Reports',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'report/daily-report',
       },
       {
         displayName: 'Track Reports',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'report/track',
       },
       {
         displayName: 'Message Center',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'report/message-center',
       },
     ],
@@ -166,37 +166,37 @@ export const AdminItems: NavItem[] = [
 
   {
     displayName: 'Management',
-    iconName: 'manage_accounts',
+    iconName: 'bi-people',
     route: '',
     children: [
       {
         displayName: 'Payslip',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'management/payslip',
       },
       {
         displayName: 'Uploads',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'management/bulk-upload',
       },
       {
         displayName: 'WhatsApp Reports',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'management/whatsapp',
       },
       {
         displayName: 'Commission Statements',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'report/commission-statement',
       },
       {
         displayName: 'Supplier Report',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'management/supplier-report',
       },
       {
         displayName: 'Low Stock Report',
-        iconName: 'arrow_right',
+        iconName: 'bi-arrow-right',
         route: 'management/low-stock-report',
       },
       // {
@@ -255,7 +255,7 @@ export const AdminItems: NavItem[] = [
 
   {
     displayName: 'Accessories',
-    iconName: 'devices_other',
+    iconName: 'bi-box-seam',
     route: '',
     children: [
       {
@@ -273,24 +273,24 @@ export const AdminItems: NavItem[] = [
   },
   {
     displayName: 'Sim Info',
-    iconName: 'search',
+    iconName: 'bi-sim',
     route: 'imei/search',
   },
   {
     displayName: 'On-Field',
-    iconName: 'home_work',
+    iconName: 'bi-geo-alt',
     route: 'onfield',
   },
 
   {
     displayName: 'Commission Requests',
-    iconName: 'lock_reset',
+    iconName: 'bi-cash-coin',
     route: 'commission-requests',
   },
 
   {
     displayName: 'Change Password',
-    iconName: 'lock_reset',
+    iconName: 'bi-lock',
     route: 'change-password',
   },
   // {

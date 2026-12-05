@@ -44,24 +44,24 @@ export class HeaderComponent {
     this.userRole = this.webstorgeService.getUserRole();
   }
 
+  get profileInitial(): string {
+    const userName = this.loggedInUser?.userName?.trim();
+    return userName ? userName.charAt(0).toUpperCase() : 'U';
+  }
+
   ngOnInit() {
   }
 
   logout(): void {
     this.webstorgeService.clearAll();
-    if (this.userRole === 'Retailer') {
-      this.router.navigate(['/retailer/login']);
-    }
-    else {
-      this.router.navigate(['/login']);
-    }
+    this.router.navigate(['/login']);
   }
 
   onSearchEnter(event: any) {
     const searchValue = this.searchControl.value?.trim();
     if (searchValue) {
       this.router.navigate(['/global-search'], { queryParams: { q: searchValue } });
-      
+
       if (!this.showToggle) {
         this.showSearchInput = false;
       }

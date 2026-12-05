@@ -29,7 +29,8 @@
           <ngx-mat-select-search [formControl]="managerFilterCtrl" placeholderLabel="Search here..."
             noEntriesFoundLabel="No matching found"></ngx-mat-select-search>
           <mat-option [value]="null">All</mat-option>
-          <mat-option *ngFor="let item of filteredManagers" [value]="item.id">{{ item.id }} - {{ item.name }}</mat-option>
+          <mat-option *ngFor="let item of filteredManagers" [value]="item.id">{{ item.id }} - {{ item.name
+            }}</mat-option>
         </mat-select>
       </mat-form-field>
       <mat-form-field appearance="outline" *ngIf="isAdmin || isManager" class="filter-field">
@@ -74,12 +75,108 @@
     <div class="quick-grid">
       <a class="quick-action" routerLink="/users"><mat-icon>person_add</mat-icon><span>Add Agent</span></a>
       <a class="quick-action" routerLink="/allocateagent"><mat-icon>sim_card</mat-icon><span>Allocate SIM</span></a>
-      <a class="quick-action" routerLink="/retailer/accessories/create-order"><mat-icon>shopping_cart</mat-icon><span>Create Order</span></a>
-      <a class="quick-action" routerLink="/report/monthly/activations"><mat-icon>manage_search</mat-icon><span>View Reports</span></a>
+      <a class="quick-action"
+        routerLink="/retailer/accessories/create-order"><mat-icon>shopping_cart</mat-icon><span>Create Order</span></a>
+      <a class="quick-action" routerLink="/report/monthly/activations"><mat-icon>manage_search</mat-icon><span>View
+          Reports</span></a>
       <a class="quick-action" routerLink="/users"><mat-icon>groups</mat-icon><span>Manage Users</span></a>
       <a class="quick-action" routerLink="/sims"><mat-icon>credit_card</mat-icon><span>SIM Info</span></a>
     </div>
   </section>
+</div>
+
+<p class="info-msg m-t-10">Accounts are calculated from 26th to 25th</p>
+<div class="row">
+  <div class="col-lg-2 col-sm-6 col-xs-3 col-12">
+    <mat-card class="shadow-none text-center link accounts-cards">
+      <mat-card-content>
+        <!-- <img src="/assets/images/svgs/account-balance.svg" alt="users" width="40" class="rounded-circle" /> -->
+        <div class="icon">
+          <span class="material-symbols-outlined">how_to_reg</span>
+        </div>
+        <div class="info">
+          <h4>
+            Assigned
+          </h4>
+          <h2>
+            {{ assignedCount }}
+          </h2>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div class="col-lg-3 col-sm-6 col-xs-3 col-12">
+    <mat-card class="shadow-none text-center accounts-cards link">
+      <mat-card-content>
+        <!-- <img src="/assets/images/svgs/account-balance.svg" alt="users" width="40" class="rounded-circle" /> -->
+        <div class="icon">
+          <span class="material-symbols-outlined">local_mall</span>
+        </div>
+        <div class="info">
+          <h4>
+            Given To Shop
+          </h4>
+          <h2>
+            {{ givenCount }}
+          </h2>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div class="col-lg-3 col-sm-6 col-xs-3 col-12">
+    <mat-card class="shadow-none text-center accounts-cards link">
+      <mat-card-content>
+        <!-- <img src="/assets/images/svgs/account-balance.svg" alt="users" width="40" class="rounded-circle" /> -->
+        <div class="icon">
+          <span class="material-symbols-outlined">touch_app</span>
+        </div>
+        <div class="info">
+          <h4>
+            Activations
+          </h4>
+          <h2>
+            {{ activationCount }}
+          </h2>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div class="col-lg-2 col-sm-6 col-xs-3 col-12">
+    <mat-card class="shadow-none text-center accounts-cards link">
+      <mat-card-content>
+        <!-- <img src="/assets/images/svgs/account-balance.svg" alt="users" width="40" class="rounded-circle" /> -->
+        <div class="icon">
+          <span class="material-symbols-outlined">touch_triple</span>
+        </div>
+        <div class="info">
+          <h4>
+            Instant
+          </h4>
+          <h2>
+            {{ instantActivationCount }}
+          </h2>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div class="col-lg-2 col-sm-6 col-xs-3 col-12">
+    <mat-card class="shadow-none text-center accounts-cards link">
+      <mat-card-content>
+        <!-- <img src="/assets/images/svgs/account-balance.svg" alt="users" width="40" class="rounded-circle" /> -->
+        <div class="icon">
+          <span class="material-symbols-outlined">touch_triple</span>
+        </div>
+        <div class="info">
+          <h4>
+            Spam
+          </h4>
+          <h2>
+            {{ spamActivationCount }}
+          </h2>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
 </div>
 
 

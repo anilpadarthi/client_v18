@@ -9,7 +9,8 @@
         : false,
       expanded: expanded,
       disabled: item.disabled
-    }" class="menu-list-item">
+    }" class="menu-list-item" [class.sidebar-nav-link]="depth === 0"
+  [class.sidebar-sub-link]="depth > 0">
   <!-- <mat-icon class="routeIcon">{{ item.iconName }}</mat-icon> -->
   <span class="material-symbols-outlined material-symbols routeIcon">{{ item.iconName }}</span>
   <span class="hide-menu">{{ item.displayName | translate }}</span>
@@ -31,7 +32,7 @@
 <!-- external Link -->
 
 @if(!item.navCap && item.external) {
-<mat-list-item>
+<mat-list-item class="sidebar-sub-link">
   <mat-icon class="bullet">arrow_right</mat-icon>
   <span>{{ item.displayName | translate }}</span>
 </mat-list-item>

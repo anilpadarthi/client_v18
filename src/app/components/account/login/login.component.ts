@@ -3,7 +3,7 @@ import { Component, HostListener } from '@angular/core';
 import { ToasterService } from '../../../services/toaster.service';
 import { AuthService } from '../../../services/auth.service';
 import { GeolocationService } from '../../../services/geolocation.service';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { environment } from '../../../../environments/environment';
@@ -20,12 +20,17 @@ export class LoginComponent {
   loginForm!: FormGroup;
   isValidLogin = true;
   hidePassword = true;
+  showPassword = false;
   isMobile = false;
   geoLocation: any;
+  registerFormVisible = false;
   geoLocationPromise: Promise<any> | null = null;
+  errorMessage = '';
+  loading = false;
 
 
   constructor(private router: Router,
+    private route: ActivatedRoute,
     private authService: AuthService,
     private toasterService: ToasterService,
     private geolocationService: GeolocationService,
@@ -40,10 +45,13 @@ export class LoginComponent {
   }
 
   ngOnInit() {
+    let mode = this.route.snapshot.paramMap.get('mode');
+
     this.loginForm = new FormGroup({
-      email: new FormControl("", [Validators.required]),
-      password: new FormControl("", [Validators.required, Validators.minLength(4)]),
-      rememberMe: new FormControl(false)
+      username: new FormControl("", [Validators.required]),
+      password: new FormControl("", [Validators.required, Validators.minLength(6)]),
+      remember: new FormControl<boolean>(false),
+      loginMode: new FormControl<string>(mode ?? 'Agent', [Validators.required])
     });
     this.fetchLocation();
   }
@@ -54,57 +62,84 @@ export class LoginComponent {
 
   togglePasswordVisibility(): void {
     this.hidePassword = !this.hidePassword;
+    this.showPassword = this.hidePassword === false;
+  }
+
+  async submitLogin(): Promise<void> {
+    if (this.loginForm.value.loginMode !== 'Agent' && this.loginForm.value.loginMode !== 'Retailer') {
+      this.toasterService.showMessage('Please select a login mode before proceeding.');
+      return;
+    }
+
+    this.loginForm.markAllAsTouched();
+    this.errorMessage = '';
+
+    if (this.loginForm.invalid) {
+      return;
+    }
+
+    this.loading = true;
+    const loginMode = this.loginForm.value.loginMode;
+    const requestBody: any = {
+      username: this.loginForm.value.username,
+      password: this.loginForm.value.password,
+      mode: this.loginForm.value.loginMode
+    };
+
+    if (loginMode === 'agent') {
+      if (this.geoLocation == null) {
+        if (!this.geoLocationPromise) {
+          this.fetchLocation();
+        }
+
+        const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+        await Promise.race([this.geoLocationPromise || Promise.resolve(null), wait(5000)]);
+      }
+
+      if (this.geoLocation == null) {
+        this.loading = false;
+        const message = 'Please turn on location services to proceed further.';
+        this.errorMessage = message;
+        this.toasterService.showMessage(message);
+        return;
+      }
+
+      requestBody.latitude = String(this.geoLocation.latitude);
+      requestBody.longitude = String(this.geoLocation.longitude);
+    }
+
+    const loginRequest = loginMode === 'retailer'
+      ? this.authService.retailerLogin(requestBody)
+      : this.authService.login(requestBody);
+
+    loginRequest.subscribe({
+      next: (response: any) => {
+        this.loading = false;
+        this.authService.storeTokens(response);
+        this.router.navigate(['/home']);
+      },
+      error: (err) => {
+        this.loading = false;
+        if (err && err.status === 0) {
+          this.errorMessage = 'Service is down';
+          this.toasterService.showMessage(this.errorMessage);
+          return;
+        }
+
+        const apiMessage = err?.error?.message
+          || err?.error
+          || err?.message
+          || 'Invalid username or password';
+        this.errorMessage = typeof apiMessage === 'string'
+          ? apiMessage
+          : 'Invalid username or password';
+        this.toasterService.showMessage(this.errorMessage);
+      }
+    });
   }
 
   async submit(): Promise<void> {
-    //this.toasterService.showMessage(this.geoLocation.latitude + ', ' + this.geoLocation.longitude);
-    // If location not yet available, try to wait for an in-flight request
-    if (this.geoLocation == null) {
-      if (!this.geoLocationPromise) {
-        this.fetchLocation();
-      }
-
-      const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-      try {
-        await Promise.race([this.geoLocationPromise || Promise.resolve(null), wait(5000)]);
-      }
-      catch (e) {
-        // ignore; we'll check geoLocation below
-      }
-    }
-
-    if (this.geoLocation != null) {
-      if (this.loginForm.valid) {
-        var requestBody = {
-          'username': this.loginForm.value.email,
-          'password': this.loginForm.value.password,
-          'latitude': String(this.geoLocation.latitude),
-          'longitude': String(this.geoLocation.longitude),
-        };
-
-        this.authService.login(requestBody).subscribe({
-          next: (response: any) => {
-            // Consider API's status fields
-            this.authService.storeTokens(response);
-            this.router.navigate(['/home']);
-          },
-          error: (err) => {
-            // Network / CORS errors typically have status === 0
-            if (err && err.status === 0) {
-              this.toasterService.showMessage('Service is down');
-              return;
-            }
-
-            // Prefer structured API error message when available
-            const apiMessage = err?.error;
-            this.toasterService.showMessage(apiMessage);
-          }
-        });
-      }
-    }
-    else {
-      this.toasterService.showMessage("Please turn on location services, to proceed further.");
-    }
+    await this.submitLogin();
   }
 
   fetchLocation(): void {
@@ -140,26 +175,44 @@ export class LoginComponent {
     }
   }
 
-  retailerLogin(): void {
-    this.router.navigate(['/retailer/login']);
-  }
 
 
   forgotPassword(): void {
+    if (this.loginForm.value.loginMode !== 'Agent' && this.loginForm.value.loginMode !== 'Retailer') {
+      this.toasterService.showMessage('Please select a login mode before proceeding.');
+      return;
+    }
+
     this.dialog.open(ForgotPasswordDialogComponent, {
-      width: '600px',
+      width: '760px',
       maxWidth: '90vw',
       disableClose: true,
       autoFocus: false,
       panelClass: 'forgot-password-dialog-panel',
-      data: { mode: 'agent' }
+      data: { mode: this.loginForm.value.loginMode }
     });
   }
 
-contactSupport(): void {
-  // Open support page / modal
-  // Example:
-  // this.router.navigate(['/support']);
-}
+  register(): void {
+    this.router.navigate(['/register']);
+  }
+
+  cancelRegistration(): void {
+    // this.registerFormVisible = false;
+  }
+
+  contactSupport(): void {
+    // Open support page / modal
+    // Example:
+    // this.router.navigate(['/support']);
+  }
+
+  submitRegistration(registration: Record<string, string | null>): void {
+    // console.log('Registration submitted. Connect API here.', registration);
+    // this.errorMessage = 'Registration submitted successfully.';
+    // this.cancelRegistration();
+  }
+
+
 
 }

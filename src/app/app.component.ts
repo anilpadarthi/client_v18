@@ -24,7 +24,7 @@ export class AppComponent {
   }
 
   ngOnInit(): void {
-    this.isLoading$ = this.loaderService._loading;
+    this.isLoading$ = this.loaderService.loading$;
     // ✅ Start watching if already logged in
     if (this.authService.isAuthenticated()) {
       this.idleService.startWatching();
