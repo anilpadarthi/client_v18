@@ -1,30 +1,44 @@
-<mat-card class="cardWithShadow theme-card">
-    <mat-card-header>
-        <mat-card-title>{{ mixMatchGroupId != null ? 'Edit Mix  Match Group' : 'Create Mix  Match Group' }}</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-        <div class="col-lg-6">
-            <form [formGroup]="mixMatchGroupForm" (ngSubmit)="onSave()">
-                <mat-form-field appearance="outline" class="w-100">
-                    <mat-label>Mix Match Group Name</mat-label>
-                    <input matInput formControlName="groupName" placeholder="Enter your Mix Match Group Name" />
-                    <mat-error *ngIf="mixMatchGroupForm.get('groupName')?.hasError('required')">
-                        Mix Match Group Name is required.
-                    </mat-error>
-                    <mat-error *ngIf="mixMatchGroupForm.get('groupName')?.hasError('minlength')">
-                        Mix Match Group Name must be at least 2 characters long.
-                    </mat-error>
-                </mat-form-field>
-                
-                <mat-checkbox appearance="outline" class="w-100" color="warn" formControlName="status">
-                    Is Active
-                </mat-checkbox>               
-
-                <button mat-flat-button color="warn" class="m-r-10" (click)="onCancel();">Cancel</button>
-                <button mat-raised-button color="primary" type="submit" [disabled]="mixMatchGroupForm.invalid">
-                    Save
-                </button>
-            </form>
+<div class="editor-page">
+    <header class="editor-page-heading">
+        <span class="editor-heading-icon" aria-hidden="true"><mat-icon>compare_arrows</mat-icon></span>
+        <div>
+            <h1>{{ mixMatchGroupId != null ? 'Edit Mix & Match Group' : 'Create Mix & Match Group' }}</h1>
+            <p>Create a group of products that can be purchased together.</p>
         </div>
-    </mat-card-content>
-</mat-card>
+    </header>
+
+    <form [formGroup]="mixMatchGroupForm" (ngSubmit)="onSave()">
+        <mat-card class="editor-card">
+            <mat-card-title class="editor-section-title">Basic Details</mat-card-title>
+            <mat-card-content>
+                <div class="editor-fields-grid editor-fields-grid--single">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Mix & Match Group Name</mat-label>
+                        <mat-icon matPrefix>compare_arrows</mat-icon>
+                        <input matInput formControlName="groupName"
+                            placeholder="Enter your Mix & Match Group Name">
+                        <mat-error *ngIf="mixMatchGroupForm.get('groupName')?.hasError('required')">
+                            Mix Match Group Name is required.
+                        </mat-error>
+                        <mat-error *ngIf="mixMatchGroupForm.get('groupName')?.hasError('minlength')">
+                            Mix Match Group Name must be at least 2 characters long.
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <footer class="editor-form-footer">
+            <mat-checkbox color="warn" formControlName="status">Is Active</mat-checkbox>
+            <div class="editor-form-actions">
+                <button type="button" mat-stroked-button class="editor-cancel-button" (click)="onCancel()">
+                    <mat-icon>close</mat-icon> Cancel
+                </button>
+                <button mat-flat-button color="primary" class="editor-save-button" type="submit"
+                    [disabled]="mixMatchGroupForm.invalid">
+                    <mat-icon>save</mat-icon> Save
+                </button>
+            </div>
+        </footer>
+    </form>
+</div>

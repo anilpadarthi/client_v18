@@ -1,0 +1,355 @@
+.editor-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-bottom: 20px;
+}
+
+.editor-page-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px;
+
+  h1 {
+    margin: 0;
+    color: #202b3c;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  p {
+    margin: 0;
+    color: #7d8798;
+    font-size: 10px;
+  }
+}
+
+.editor-heading-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff0f2;
+  color: #e84c64;
+
+  mat-icon {
+    width: 25px;
+    height: 25px;
+    font-size: 25px;
+  }
+}
+
+.editor-card {
+  margin: 0 0 18px;
+  padding: 22px 24px;
+  border: 1px solid #e8ebf0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(27, 39, 57, 0.045);
+}
+
+.editor-card > mat-card-content.mat-mdc-card-content {
+  margin-top: 20px;
+}
+
+.editor-section-title {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 3px solid #e84c64;
+  color: #253044;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.editor-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 18px;
+  row-gap: 4px;
+  align-items: start;
+
+  mat-form-field {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+.editor-fields-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.editor-fields-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.editor-fields-grid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.editor-field--full {
+  grid-column: 1 / -1;
+}
+
+.editor-checkbox-row {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  padding-top: 8px;
+}
+
+.editor-image-upload-row {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.editor-image-preview {
+  width: 82px;
+  height: 82px;
+  flex: 0 0 82px;
+  border: 1px solid #e8ebf0;
+  border-radius: 50%;
+  background: #f5f7fa;
+  object-fit: cover;
+}
+
+.editor-upload-button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 15px;
+  border: 1px solid #e84c64;
+  border-radius: 6px;
+  background: #fff;
+  color: #df435b;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+
+  &:hover {
+    background: #fff1f3;
+  }
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+}
+
+.editor-file-hint {
+  color: #8992a1;
+  font-size: 12px;
+}
+
+.editor-hidden-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.editor-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.editor-card-description {
+  margin: 7px 0 0 15px;
+  color: #8992a1;
+  font-size: 12px;
+}
+
+.editor-contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.5fr 1.4fr auto;
+  gap: 0 14px;
+  align-items: start;
+  padding: 16px;
+  border: 1px solid #e9edf2;
+  border-radius: 9px;
+  background: #fbfcfe;
+
+  mat-form-field {
+    width: 100%;
+    min-width: 0;
+  }
+
+  > button {
+    align-self: center;
+    margin-bottom: 22px;
+  }
+}
+
+.editor-contact-list {
+  display: grid;
+  gap: 14px;
+}
+
+.editor-add-button {
+  min-height: 38px;
+  border-color: #e84c64 !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+  color: #df435b !important;
+  font-weight: 600;
+
+  mat-icon {
+    margin-right: 4px;
+  }
+}
+
+.editor-remove-button {
+  min-height: 38px;
+  border-color: #f1b6bb !important;
+  border-radius: 6px !important;
+  background: #fff7f7 !important;
+  color: #bd0010 !important;
+  font-weight: 600;
+
+  mat-icon {
+    margin-right: 4px;
+  }
+}
+
+.editor-form-footer {
+  position: sticky;
+  z-index: 3;
+  bottom: 0;
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 18px;
+  padding: 12px 30px;
+  border: 1px solid #e7eaf0;
+  border-radius: 10px;
+  background: linear-gradient(100deg, #fff0f2, #fff7f8);
+  box-shadow: 0 4px 12px rgba(205, 0, 10, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.editor-form-footer--actions-right {
+  justify-content: flex-end;
+}
+
+.editor-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  button {
+    min-width: 104px;
+    min-height: 40px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  mat-icon {
+    margin-right: 4px;
+    font-size: 19px;
+  }
+}
+
+.editor-cancel-button {
+  border-color: #dce1e8 !important;
+  background: #fff !important;
+  color: #596579 !important;
+}
+
+button.editor-save-button.mat-mdc-unelevated-button {
+  background: linear-gradient(90deg, #e50914, #c40009) !important;
+  box-shadow: 0 5px 12px rgba(205, 0, 10, 0.18) !important;
+  color: #fff !important;
+
+  &:hover:not(:disabled) {
+    filter: brightness(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.9;
+  }
+}
+
+mat-icon[matPrefix] {
+  margin-right: 8px;
+  color: #929bad;
+}
+
+@media (max-width: 1100px) {
+  .editor-fields-grid,
+  .editor-fields-grid--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editor-fields-grid--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .editor-contact-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > button {
+      margin: 0 0 18px;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .editor-page-heading h1 {
+    font-size: 21px;
+  }
+
+  .editor-card {
+    padding: 18px 16px;
+  }
+
+  .editor-fields-grid,
+  .editor-fields-grid--two,
+  .editor-fields-grid--four,
+  .editor-contact-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .editor-field--full {
+    grid-column: auto;
+  }
+
+  .editor-card-title-row {
+    align-items: flex-start;
+  }
+
+  .editor-form-footer {
+    flex-wrap: wrap;
+    margin: 0 0 18px;
+    padding: 10px 12px;
+  }
+
+  .editor-form-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+
+    button {
+      min-width: 0;
+      padding: 0 10px;
+    }
+  }
+}

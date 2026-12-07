@@ -19,7 +19,7 @@ import { ConfirmDialogComponent } from '../../common/confirm-dialog/confirm-dial
 @Component({
   selector: 'app-on-field-shop-order-list',
   templateUrl: './on-field-shop-order-list.component.html',
-  styleUrl: './on-field-shop-order-list.component.scss'
+  styleUrls: ['./on-field-shop-order-list.component.scss'],
 })
 
 export class OnFieldShopOrderListComponent implements OnInit {

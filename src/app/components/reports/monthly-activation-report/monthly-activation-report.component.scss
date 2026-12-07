@@ -1,5 +1,272 @@
-.custom-table{
-    th,td {
-        text-align: center !important;
+.monthly-activation-page-heading {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.monthly-activation-page-heading::after {
+  position: absolute;
+  z-index: -1;
+  top: -145px;
+  right: -70px;
+  width: 520px;
+  height: 230px;
+  transform: rotate(-8deg);
+  border: 12px solid rgba(229, 9, 20, .12);
+  border-radius: 50%;
+  box-shadow: 0 16px 0 -4px rgba(229, 9, 20, .08);
+  content: '';
+  pointer-events: none;
+}
+
+.monthly-activation-page-icon {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f3131b, #bd0009);
+  box-shadow: 0 7px 16px rgba(205, 0, 10, .2);
+  color: #fff;
+}
+
+.monthly-activation-page-icon mat-icon {
+  width: 30px;
+  height: 30px;
+  font-size: 30px;
+}
+
+.monthly-activation-heading-copy h1 {
+  margin: 0;
+  color: #171b24;
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.15;
+}
+
+.monthly-activation-heading-copy p {
+  margin: 4px 0 0;
+  color: #697386;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.monthly-activation-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px 18px;
+  padding-top: 12px;
+  margin-right: 24px;
+  margin-left: 24px;
+}
+
+.monthly-activation-field {
+  min-width: 0;
+}
+
+.monthly-activation-field mat-form-field {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.monthly-activation-toolbar {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) 1px minmax(112px, .7fr) minmax(390px, 2fr);
+  align-items: center;
+  gap: 10px;
+  margin: 4px 24px 0;
+}
+
+.monthly-activation-divider {
+  width: 1px;
+  height: 50px;
+  background: #d7dce4;
+}
+
+.monthly-activation-toolbar > mat-checkbox {
+  min-width: 0;
+}
+
+.monthly-activation-actions {
+  min-width: 0;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.monthly-activation-actions button[mat-flat-button] {
+  min-width: 128px;
+  min-height: 42px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.monthly-activation-actions button.report-clear-button[mat-flat-button] {
+  min-width: 124px;
+}
+
+.monthly-activation-actions button.download-btn[mat-flat-button]:not(:disabled) {
+  min-width: 156px;
+  background: linear-gradient(90deg, #18a34a, #13853c) !important;
+  box-shadow: 0 5px 12px rgba(19, 133, 60, .18);
+  color: #fff !important;
+}
+
+.monthly-activation-results-card {
+  min-height: 360px;
+}
+
+.monthly-activation-results-card > mat-card-content {
+  display: flex;
+  min-height: 328px;
+  flex-direction: column;
+  padding: 8px 20px 20px;
+}
+
+.monthly-clear-filters {
+  display: inline-flex;
+  min-width: 204px;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #e50914 !important;
+  border-radius: 10px;
+  background: #fff !important;
+  color: #c9000b !important;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.monthly-clear-filters:hover {
+  background: #fff4f4 !important;
+}
+
+.monthly-clear-filters mat-icon {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  font-size: 20px;
+}
+
+@media (max-width: 1100px) {
+  .monthly-activation-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+
+  .monthly-activation-toolbar {
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .monthly-activation-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .monthly-activation-page-heading {
+    min-height: 48px;
+    gap: 11px;
+  }
+
+  .monthly-activation-page-heading::after {
+    right: -300px;
+  }
+
+  .monthly-activation-page-icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+    border-radius: 10px;
+  }
+
+  .monthly-activation-page-icon mat-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 24px;
+  }
+
+  .monthly-activation-heading-copy h1 {
+    font-size: 21px;
+  }
+
+  .monthly-activation-heading-copy p {
+    font-size: 12px;
+  }
+
+  .monthly-activation-filter-grid,
+  .monthly-activation-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+    margin-right: 10px;
+    margin-left: 10px;
+  }
+
+  .monthly-activation-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 8px;
+  }
+
+  .monthly-activation-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    margin-top: 4px;
+  }
+
+  .monthly-activation-divider {
+    display: none;
+  }
+
+  .monthly-activation-toolbar > mat-checkbox {
+    width: auto;
+    justify-self: start;
+  }
+
+  .monthly-activation-actions {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: stretch;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .monthly-activation-actions button[mat-flat-button] {
+    min-width: 0;
+    flex: 1 1 0;
+    min-height: 40px;
+    padding: 0 6px !important;
+    font-size: 12px;
+  }
+
+  .monthly-activation-actions button[mat-flat-button] mat-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 4px;
+    font-size: 16px;
+  }
+
+  .monthly-activation-results-card {
+    min-height: 320px;
+  }
+
+  @media (max-width: 360px) {
+    .monthly-activation-actions button[mat-flat-button] mat-icon {
+      display: none;
     }
+  }
+
+  .monthly-activation-results-card > mat-card-content {
+    min-height: 290px;
+    padding: 8px 12px 14px;
+  }
+
 }

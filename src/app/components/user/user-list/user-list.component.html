@@ -1,45 +1,53 @@
-<div class="page-title">
-    <h1>Users</h1>
-    <span class="page-title__info"></span>
-    <mat-card class="cardWithShadow theme-card">
+<div class="page-title app-list-page">
+    <header class="app-page-heading">
+        <div class="app-page-heading-icon" aria-hidden="true">
+            <mat-icon>people</mat-icon>
+        </div>
+        <div class="app-page-heading-copy">
+            <h1>Users</h1>
+            <p>Manage user accounts and system access.</p>
+        </div>
+    </header>
+    <mat-card class="cardWithShadow theme-card app-list-filter-card">
         <mat-card-content>
-            <div class="row space-between-buttons">
-                <div class="col-lg-3">
-                    <mat-form-field appearance="outline" class="w-100">
-                        <mat-label>Search User</mat-label>
-                        <input matInput #searchInput placeholder="Search User" [(ngModel)]="searchText"
-                            (keyup.enter)="onSearchEntered(searchInput.value)" (change)="onFilter()" />
-                        <mat-icon matSuffix>search</mat-icon>
-                    </mat-form-field>
-                </div>
+            <div class="app-list-filter-grid">
+                <mat-form-field appearance="outline" class="app-list-field--search" subscriptSizing="dynamic">
+                    <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+                    <input matInput #searchInput placeholder="Search User" [(ngModel)]="searchText"
+                        (keyup.enter)="onSearchEntered(searchInput.value)" (change)="onFilter()" />
+                </mat-form-field>
 
-                <mat-form-field appearance="outline" class="col-lg-3 w-100">
-                    <mat-label>User Role</mat-label>
-                    <mat-select [(ngModel)]="userRoleId" placeholder="Select Role" (selectionChange)="onFilter()"  >
+                <mat-form-field appearance="outline" class="app-list-field--role" subscriptSizing="dynamic">
+                    <mat-icon matPrefix aria-hidden="true">manage_accounts</mat-icon>
+                    <mat-select [(ngModel)]="userRoleId" placeholder="Select Role" (selectionChange)="onFilter()">
                         <mat-option [value]="0">--Select--</mat-option>
                         <mat-option *ngFor="let item of userRoleLookup" [value]="item.id">
                             <span>{{ item.name }}</span>
                         </mat-option>
                     </mat-select>
                 </mat-form-field>
-                <div class="col-lg-6 ">
-                    <button mat-flat-button class="bg-primary text-white" (click)="loadData()" title="Refresh">
-                        <mat-icon>filter_list</mat-icon> Filter
+
+                <div class="app-list-actions">
+                    <button mat-flat-button type="button" class="app-action-button app-action-button--primary"
+                        (click)="loadData()" title="Refresh">
+                        <mat-icon aria-hidden="true">filter_alt</mat-icon> Filter
                     </button>
-                    <button mat-flat-button class="bg-error text-white" (mousedown)="onReset()">
-                        <mat-icon>clear_all</mat-icon> Clear
+                    <button mat-flat-button type="button" class="app-action-button app-action-button--danger"
+                        (mousedown)="onReset()">
+                        <mat-icon aria-hidden="true">refresh</mat-icon> Clear
                     </button>
-                    <button mat-flat-button color="primary" (click)="addoreditclick(0)" class="card-container-right">
-                        <mat-icon>add</mat-icon>
+                    <button mat-flat-button type="button" class="app-action-button app-action-button--success"
+                        (click)="addoreditclick(0)">
+                        <mat-icon aria-hidden="true">person_add</mat-icon>
                         Add
                     </button>
-                    <!-- <button mat-flat-button color="primary" (click)="exportToExcel()" class="card-container-right">
-                        <mat-icon>download</mat-icon>
-                        Export
-                    </button> -->
                 </div>
             </div>
+        </mat-card-content>
+    </mat-card>
 
+    <mat-card class="cardWithShadow theme-card app-list-results-card">
+        <mat-card-content>
             <div class="table-responsive table-max-scroll example-container">
                 <table mat-table [dataSource]="userList" class="w-100 custom-table">
 
@@ -74,11 +82,11 @@
                     <ng-container matColumnDef="isSystemAccess">
                         <th mat-header-cell *matHeaderCellDef> System Access </th>
                         <td mat-cell *matCellDef="let r">
-                            <mat-checkbox appearance="outline" *ngIf="r.isSystemAccess == 1"
-                                [checked]="true" (change)="toggleAccess(r)">
+                            <mat-checkbox appearance="outline" *ngIf="r.isSystemAccess == 1" [checked]="true"
+                                (change)="toggleAccess(r)">
                             </mat-checkbox>
-                            <mat-checkbox appearance="outline" *ngIf="r.isSystemAccess == 0"
-                                [checked]="false" (change)="toggleAccess(r)">
+                            <mat-checkbox appearance="outline" *ngIf="r.isSystemAccess == 0" [checked]="false"
+                                (change)="toggleAccess(r)">
                             </mat-checkbox>
                         </td>
                     </ng-container>

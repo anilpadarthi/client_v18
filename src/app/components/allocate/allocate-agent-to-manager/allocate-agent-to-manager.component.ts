@@ -101,7 +101,7 @@ export class AllocateAgentToManagerComponent implements OnInit {
   }
 
   isAllSelected() {
-    return this.selectedRows.length === this.agentList.length;
+    return this.agentList.length > 0 && this.selectedRows.length === this.agentList.length;
   }
 
   selectAll(event: any) {

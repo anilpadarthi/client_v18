@@ -1,0 +1,63 @@
+.retailer-row-action {
+  min-width: 84px !important;
+  min-height: 32px !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  font-size: 12px;
+}
+
+.retailer-row-action mat-icon {
+  width: 16px;
+  height: 16px;
+  margin: 0 4px 0 0 !important;
+  font-size: 16px;
+}
+
+.retailer-given-table {
+  min-width: 1120px;
+}
+
+.retailer-given-table thead th {
+  text-align: center;
+}
+
+.retailer-given-table tbody td {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.retailer-given-table tbody td:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+
+.retailer-order-table {
+  min-width: 980px;
+}
+
+.sales-manager-placeholder-card {
+  min-height: 360px;
+}
+
+.sales-manager-placeholder {
+  display: flex;
+  min-height: 280px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #697386;
+  text-align: center;
+}
+
+.sales-manager-placeholder mat-icon {
+  width: 48px;
+  height: 48px;
+  color: #d5000b;
+  font-size: 48px;
+}
+
+.sales-manager-placeholder p {
+  margin: 12px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+}

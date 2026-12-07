@@ -1,56 +1,72 @@
-<mat-card class="cardWithShadow theme-card">
-    <mat-card-header>
-        <mat-card-title>{{ networkId != null ? 'Edit Network' : 'Create Network' }}</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-        <div class="col-lg-6">
-            <form [formGroup]="networkForm" (ngSubmit)="onSave()">
-                <mat-form-field appearance="outline" class="w-100 hide-hint">
-                    <mat-label>
-                        Base Network
-                    </mat-label>
-                    <mat-select formControlName="baseNetworkId" placeholder="Select Network">
-                        <mat-option [value]="null">-Select-</mat-option>
-                        <mat-option *ngFor="let item of networkCodesLookup" [value]="item.id">
-                            <span>{{ item.name }}</span>
-                        </mat-option>
-                    </mat-select>
-                </mat-form-field>
-                <mat-form-field appearance="outline" class="w-100 hide-hint">
-                    <mat-label>Supplier</mat-label>
-                    <mat-select formControlName="supplierId" placeholder="Select Supplier">
-                        <mat-option [value]="null">-Select-</mat-option>
-                        <mat-option *ngFor="let item of supplierLookup" [value]="item.id">
-                            <span>{{ item.name }}</span>
-                        </mat-option>
-                    </mat-select>
-                </mat-form-field>
-                <mat-form-field appearance="outline" class="w-100">
-                    <mat-label>Network Name</mat-label>
-                    <input matInput formControlName="networkName" placeholder="Enter your Network Name" />
-                    <mat-error *ngIf="networkForm.get('networkName')?.hasError('required')">
-                        Network Name is required.
-                    </mat-error>
-                    <mat-error *ngIf="networkForm.get('networkName')?.hasError('minlength')">
-                        Network Name must be at least 2 characters long.
-                    </mat-error>
-                </mat-form-field>
-                <mat-form-field appearance="outline" class="w-100">
-                    <mat-label>SKU CODE</mat-label>
-                    <input matInput formControlName="skuCode" placeholder="Enter SKU CODE" />
-                    <mat-error *ngIf="networkForm.get('skuCode')?.hasError('required')">
-                        SKU CODE is required.
-                    </mat-error>
-                </mat-form-field>
-                <mat-checkbox appearance="outline" class="w-100" color="warn" formControlName="status">
-                    Is Active
-                </mat-checkbox>
-
-                <button mat-flat-button color="warn" class="m-r-10" (click)="onCancel();">Cancel</button>
-                <button mat-raised-button color="primary" type="submit" [disabled]="networkForm.invalid">
-                    Save
-                </button>
-            </form>
+<div class="editor-page">
+    <header class="editor-page-heading">
+        <span class="editor-heading-icon" aria-hidden="true"><mat-icon>cell_tower</mat-icon></span>
+        <div>
+            <h1>{{ networkId != null ? 'Edit Network' : 'Create Network' }}</h1>
+            <p>Configure network and supplier details.</p>
         </div>
-    </mat-card-content>
-</mat-card>
+    </header>
+
+    <form [formGroup]="networkForm" (ngSubmit)="onSave()">
+        <mat-card class="editor-card">
+            <mat-card-title class="editor-section-title">Basic Details</mat-card-title>
+            <mat-card-content>
+                <div class="editor-fields-grid editor-fields-grid--two">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Base Network</mat-label>
+                        <mat-icon matPrefix>cell_tower</mat-icon>
+                        <mat-select formControlName="baseNetworkId" placeholder="Select Network">
+                            <mat-option [value]="null">-Select-</mat-option>
+                            <mat-option *ngFor="let item of networkCodesLookup" [value]="item.id">
+                                {{ item.name }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Supplier</mat-label>
+                        <mat-icon matPrefix>local_shipping</mat-icon>
+                        <mat-select formControlName="supplierId" placeholder="Select Supplier">
+                            <mat-option [value]="null">-Select-</mat-option>
+                            <mat-option *ngFor="let item of supplierLookup" [value]="item.id">
+                                {{ item.name }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Network Name</mat-label>
+                        <mat-icon matPrefix>router</mat-icon>
+                        <input matInput formControlName="networkName" placeholder="Enter your Network Name">
+                        <mat-error *ngIf="networkForm.get('networkName')?.hasError('required')">
+                            Network Name is required.
+                        </mat-error>
+                        <mat-error *ngIf="networkForm.get('networkName')?.hasError('minlength')">
+                            Network Name must be at least 2 characters long.
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>SKU Code</mat-label>
+                        <mat-icon matPrefix>qr_code_2</mat-icon>
+                        <input matInput formControlName="skuCode" placeholder="Enter SKU Code">
+                        <mat-error *ngIf="networkForm.get('skuCode')?.hasError('required')">
+                            SKU CODE is required.
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <footer class="editor-form-footer">
+            <mat-checkbox color="warn" formControlName="status">Is Active</mat-checkbox>
+            <div class="editor-form-actions">
+                <button type="button" mat-stroked-button class="editor-cancel-button"
+                    (click)="onCancel()">
+                    <mat-icon>close</mat-icon> Cancel
+                </button>
+                <button mat-flat-button color="primary" class="editor-save-button" type="submit"
+                    [disabled]="networkForm.invalid">
+                    <mat-icon>save</mat-icon> Save
+                </button>
+            </div>
+        </footer>
+    </form>
+</div>

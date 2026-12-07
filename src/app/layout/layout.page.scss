@@ -1,12 +1,3 @@
-:host {
-    display: block;
-    min-height: 100vh;
-}
-
-* {
-    box-sizing: border-box;
-}
-
 /* Dashboard screen: matching Leap-Tel login brand */
 .dashboard-shell {
     min-height: 100vh;
@@ -14,6 +5,11 @@
     background: #f5f6f8;
     color: #141923;
     overflow: hidden;
+}
+
+.dashboard-shell {
+.sidebar-backdrop {
+    display: none;
 }
 
 .dashboard-sidebar {
@@ -47,6 +43,7 @@
     width: 45px;
     height: 54px;
     flex: 0 0 45px;
+    object-fit: contain;
 }
 
 .dashboard-brand .brand-name {
@@ -63,7 +60,7 @@
     color: #ddd;
     font-size: 10px;
     display: block;
-    
+
 }
 
 .dashboard-nav {
@@ -152,19 +149,6 @@
 .sidebar-collapsed .dashboard-nav .nav-item {
     justify-content: center;
     padding: 14px 8px;
-}
-
-.sidebar-wave {
-    position: absolute;
-    bottom: -30px;
-    left: -30px;
-    right: -60px;
-    height: 140px;
-    border-top: 2px solid #e50914;
-    border-radius: 50%;
-    transform: rotate(-12deg);
-    opacity: .45;
-    box-shadow: 0 -14px 0 -12px #e50914, 0 -30px 0 -28px #e50914;
 }
 
 .nav-group {
@@ -298,6 +282,11 @@
     cursor: pointer;
 }
 
+.dashboard-search .search-expand-toggle,
+.dashboard-search .search-close {
+    display: none;
+}
+
 .dashboard-search button:hover {
     background: #e9ebf0;
     color: #b00009;
@@ -345,7 +334,7 @@
     color: #7c8492;
     font-size: 10px;
     display: block;
-    
+
 }
 
 .profile-chip>i {
@@ -870,32 +859,8 @@
 
 @media(max-width:850px) {
     .dashboard-sidebar {
-        width: 78px;
-        min-width: 78px;
-    }
-
-    .dashboard-brand {
-        justify-content: center;
-        padding: 18px 12px;
-    }
-
-    .dashboard-brand .brand-name-wrap,
-    .dashboard-nav button span,
-    .nav-chevron {
-        display: none;
-    }
-
-    .dashboard-nav {
-        padding: 6px 9px;
-    }
-
-    .dashboard-nav button {
-        justify-content: center;
-        padding: 13px 8px;
-    }
-
-    .dashboard-nav button i:first-child {
-        font-size: 20px;
+        width: 220px;
+        min-width: 220px;
     }
 
     .dashboard-hero {
@@ -927,51 +892,223 @@
     }
 }
 
-@media(max-width:560px) {
+@media(max-width:768px) {
+    .dashboard-shell {
+        overflow: visible;
+        min-height: 100dvh;
+    }
+
     .dashboard-sidebar {
-        width: 62px;
-        min-width: 62px;
+        position: fixed;
+        inset: 64px auto 0 0;
+        z-index: 1200;
+        width: min(84vw, 292px);
+        min-width: min(84vw, 292px);
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        box-shadow: 16px 0 40px #1018282e;
+        transform: translateX(0);
+        transition: transform .24s ease;
+    }
+
+    .dashboard-sidebar.sidebar-collapsed {
+        width: min(84vw, 292px);
+        min-width: min(84vw, 292px);
+        transform: translateX(-105%);
+    }
+
+    .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1100;
+        border: 0;
+        padding: 0;
+        background: rgb(13 20 34 / 48%);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
     }
 
     .dashboard-brand {
-        padding: 16px 7px;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 20px 14px;
+        min-height: 100px;
+    }
+
+    .dashboard-brand .brand-name-wrap {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        min-width: 0;
     }
 
     .dashboard-brand .brand-logo-icon {
-        width: 38px;
-        height: 46px;
-        flex-basis: 38px;
+        width: 46px;
+        height: 54px;
+        flex-basis: 46px;
+    }
+
+    .dashboard-brand .brand-name {
+        font-size: 28px;
+        line-height: 1;
+    }
+
+    .dashboard-brand .brand-tagline {
+        font-size: 9px;
+        line-height: 1.2;
+        white-space: nowrap;
     }
 
     .dashboard-nav {
-        padding: 5px;
+        padding: 6px 12px;
     }
 
     .dashboard-nav button {
-        padding: 12px 4px;
+        justify-content: flex-start;
+        padding: 13px 14px;
+    }
+
+    .dashboard-nav button span,
+    .nav-chevron {
+        display: inline-flex;
+    }
+
+    .dashboard-main {
+        width: 100%;
+        min-width: 0;
     }
 
     .dashboard-topbar {
-        height: 65px;
-        padding: 0 12px;
+        position: sticky;
+        top: 0;
+        z-index: 10000;
+        height: 64px;
+        padding: 0 14px;
         gap: 10px;
+    }
+
+    .sidebar-toggle {
+        display: grid;
+        width: 32px;
+        min-width: 32px;
+        padding: 0;
+        place-items: center;
     }
 
     .dashboard-search {
         width: auto;
-        flex: 1;
-        height: 38px;
-        padding: 0 12px;
+        min-width: 0;
+        flex: 1 1 auto;
+        height: 40px;
+        padding: 0 11px;
+    }
+
+    .dashboard-search input {
+        min-width: 0;
         font-size: 13px;
     }
 
+    .topbar-spacer {
+        display: none;
+    }
+
     .profile-chip {
-        padding-left: 10px;
+        padding-left: 6px;
+        gap: 0;
+        border-left: 0;
+    }
+
+    .profile-menu {
+        flex: 0 0 auto;
+        margin-left: auto;
+    }
+
+    .profile-chip .profile-details,
+    .profile-chip>i {
+        display: none;
+    }
+
+    .profile-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .dashboard-content {
+        width: 100%;
+        max-width: 100%;
+        padding: 16px 14px 26px;
+    }
+}
+
+@media(max-width:560px) {
+    .dashboard-topbar {
+        padding: 0 8px;
         gap: 6px;
     }
 
-    .profile-chip>div:not(.profile-avatar),
-    .profile-chip>i {
+    .dashboard-search {
+        position: relative;
+        width: 42px;
+        min-width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        margin-left: auto;
+        justify-content: center;
+        padding: 0;
+        border-color: transparent;
+        background: transparent;
+    }
+
+    .dashboard-search > i,
+    .dashboard-search input,
+    .dashboard-search > button[aria-label="Search"],
+    .dashboard-search .search-close {
+        display: none;
+    }
+
+    .dashboard-search .search-expand-toggle {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        border: 1px solid #dfe3eb;
+        background: #f4f6fa;
+        color: #485366;
+    }
+
+    .dashboard-search.mobile-search-expanded {
+        position: absolute;
+        top: 11px;
+        right: 10px;
+        left: 10px;
+        z-index: 10001;
+        width: auto;
+        min-width: 0;
+        height: 42px;
+        flex: 1 1 auto;
+        justify-content: initial;
+        padding: 0 8px 0 12px;
+        border-color: #cbd2df;
+        background: #fff;
+        box-shadow: 0 6px 20px #10182824;
+    }
+
+    .dashboard-search.mobile-search-expanded > i,
+    .dashboard-search.mobile-search-expanded input,
+    .dashboard-search.mobile-search-expanded > button[aria-label="Search"],
+    .dashboard-search.mobile-search-expanded .search-close {
+        display: grid;
+    }
+
+    .dashboard-search.mobile-search-expanded input {
+        display: block;
+    }
+
+    .dashboard-search.mobile-search-expanded .search-expand-toggle {
         display: none;
     }
 
@@ -979,9 +1116,8 @@
         display: none;
     }
 
-    .profile-avatar {
-        width: 34px;
-        height: 34px;
+    .profile-menu {
+        margin-left: 0;
     }
 
     .notification-btn {
@@ -990,7 +1126,7 @@
     }
 
     .dashboard-content {
-        padding: 12px;
+        padding: 14px 11px 22px;
     }
 
     .dashboard-hero {
@@ -1059,4 +1195,13 @@
     .sidebar-collapsed .dashboard-brand {
         padding: 12px 6px;
     }
+
+    .dashboard-search {
+        gap: 7px;
+    }
+
+    .dashboard-search button {
+        flex: 0 0 30px;
+    }
+}
 }

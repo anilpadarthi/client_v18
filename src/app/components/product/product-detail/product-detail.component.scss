@@ -218,36 +218,6 @@
   }
 }
 
-.custom-table {
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-
-  thead {
-    background: #667eea;
-    color: white;
-
-    th {
-      font-weight: 600;
-      padding: 16px;
-    }
-  }
-
-  tbody tr {
-    border-bottom: 1px solid #f0f0f0;
-    transition: background 0.3s;
-
-    &:hover {
-      background-color: #f8f9fa;
-    }
-
-    td {
-      padding: 14px 16px;
-    }
-  }
-}
-
 h4 {
   font-size: 18px;
   font-weight: 700;

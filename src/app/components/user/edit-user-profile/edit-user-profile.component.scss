@@ -1,0 +1,18 @@
+@use '../../common/editor-form' as *;
+
+.profile-document-list {
+  display: grid;
+  gap: 14px;
+}
+
+.profile-document-entry {
+  padding: 18px;
+  border: 1px solid #e9edf2;
+  border-radius: 9px;
+  background: #fbfcfe;
+}
+
+.document-image-upload-row {
+  margin: 0;
+  padding-top: 8px;
+}

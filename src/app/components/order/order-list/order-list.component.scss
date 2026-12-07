@@ -1,27 +1,366 @@
+:host {
+    display: block;
+}
+
+.order-list-page {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.order-list-page .app-page-heading {
+    padding: 2px 6px;
+}
+
+.order-list-page .app-page-heading-copy p {
+    line-height: 1.25;
+}
+
+.order-filters-card,
+.order-table-card,
+.order-empty-card {
+    overflow: hidden;
+    border: 1px solid #e8ebf2;
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgba(27, 39, 70, .1);
+    margin: 0 !important;
+}
+
+:host ::ng-deep .order-filters-card .mat-mdc-card-content {
+    padding: 16px 22px 12px !important;
+}
+
+.order-filter-grid {
+    margin: 0 -10px;
+    row-gap: 12px;
+}
+
+.order-filter-item {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 0 10px;
+}
+
+.order-filter-item mat-form-field {
+    width: 100%;
+}
+
+:host ::ng-deep .order-filter-item .mat-mdc-form-field-icon-prefix {
+    align-self: center;
+    padding: 0 8px 0 2px;
+}
+
+:host ::ng-deep .order-filter-item .mat-mdc-form-field-icon-prefix mat-icon {
+    width: 20px;
+    height: 20px;
+    color: #697386;
+    font-size: 20px;
+    line-height: 20px;
+}
+
+:host ::ng-deep .order-filter-item .mat-mdc-text-field-wrapper,
+:host ::ng-deep .order-filter-item .mat-mdc-form-field-flex {
+    height: 38px;
+}
+
+:host ::ng-deep .order-filter-item .mat-mdc-form-field-infix {
+    min-height: 38px !important;
+    padding: 6px 0 !important;
+}
+
+:host ::ng-deep .order-filter-item .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+}
+
+.order-vat-filter {
+    display: flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 10px;
+}
+
+.order-vat-filter mat-checkbox {
+    color: #202633;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.order-filter-actions {
+    justify-content: flex-start;
+    gap: 12px;
+    margin: 0 4px;
+}
+
+.order-download-button {
+    border: 1px solid #20a348 !important;
+    background: #20a348 !important;
+    color: #fff !important;
+}
+
+.order-download-button:hover {
+    border-color: #16883a !important;
+    background: #16883a !important;
+}
+
+.order-advanced-toggle {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    gap: 4px;
+    border: 0;
+    background: transparent;
+    color: #1747c8;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 650;
+    padding: 0 8px;
+}
+
+.order-advanced-toggle mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+}
+
+.outstanding-metrics {
+    margin: 0;
+    row-gap: 12px;
+}
+
 .bulk-approve-section {
-    margin: 16px 0;
-    padding: 12px;
-    background-color: #f5f5f5;
-    border-radius: 8px;
-    text-align: center;
+    margin: 0;
+    border: 1px solid #e8ebf2;
 }
 
 .bulk-approve-section button {
-    min-width: 300px;
+    max-width: 100%;
 }
 
-.table-responsive td,
-.table-responsive mat-cell {
-    white-space: nowrap;
-    padding: 5px !important;
+:host ::ng-deep .order-table-card .mat-mdc-card-content.order-table-content {
+    padding: 8px 10px 12px !important;
 }
 
+.order-table-scroll {
+    max-width: 100%;
+    border: 0 !important;
+    border-radius: 12px;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
 
+:host ::ng-deep .order-sales-table {
+    width: 100%;
+    min-width: 1080px;
+    table-layout: fixed;
+}
 
-.advance-filter-link {
-    margin-top: 1em;
-    color: blue;
-    cursor: pointer;
-    text-decoration:underline !important;
-    
+:host ::ng-deep .order-sales-table .mat-mdc-header-row {
+    height: 38px;
+}
+
+:host ::ng-deep .order-sales-table .mat-mdc-header-cell {
+    padding: 0 12px !important;
+    font-size: 13px !important;
+}
+
+:host ::ng-deep .order-sales-table .mat-mdc-cell {
+    padding: 7px 10px !important;
+    font-size: 13px !important;
+}
+
+:host ::ng-deep .order-sales-table .mat-column-actions,
+:host ::ng-deep .order-sales-table .mat-column-select {
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    text-align: center;
+}
+
+:host ::ng-deep .order-sales-table .mat-column-actions,
+:host ::ng-deep .order-row-actions-cell {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+    text-align: center !important;
+    vertical-align: middle;
+}
+
+:host ::ng-deep .order-sales-table .mat-column-orderId {
+    width: 76px;
+    min-width: 76px;
+    font-weight: 700;
+}
+
+:host ::ng-deep .order-sales-table .mat-column-date {
+    width: 136px;
+    min-width: 136px;
+}
+
+:host ::ng-deep .order-sales-table .mat-column-user {
+    width: 82px;
+    min-width: 82px;
+}
+
+:host ::ng-deep .order-sales-table .mat-column-area {
+    width: 115px;
+    min-width: 115px;
+}
+
+:host ::ng-deep .order-sales-table .mat-column-shop {
+    width: 165px;
+    min-width: 165px;
+}
+
+:host ::ng-deep .order-sales-table .mat-column-expected,
+:host ::ng-deep .order-sales-table .mat-column-collected {
+    width: 88px;
+    min-width: 88px;
+    text-align: center;
+}
+
+:host ::ng-deep .order-sales-table .mat-column-status {
+    width: 96px;
+    min-width: 96px;
+    text-align: center;
+}
+
+:host ::ng-deep .order-sales-table .mat-column-paymentMethod {
+    width: 100px;
+    min-width: 100px;
+    text-align: center;
+}
+
+:host ::ng-deep .order-sales-table .mat-column-courier {
+    width: 90px;
+    min-width: 90px;
+    text-align: center;
+}
+
+:host ::ng-deep .order-row-menu-button {
+    display: inline-flex !important;
+    width: 32px !important;
+    height: 32px !important;
+    align-items: center;
+    justify-content: center;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #d5000b !important;
+    vertical-align: middle;
+}
+
+:host ::ng-deep .order-row-menu-button mat-icon {
+    font-size: 21px;
+}
+
+.order-date-values {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.order-id-cell {
+    font-weight: 700;
+}
+
+.order-status-badge {
+    display: inline-flex;
+    min-width: 70px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #eef0f4;
+    color: #535b68;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 4px 10px;
+}
+
+.order-status-badge--pending {
+    background: #fff0b3;
+    color: #986000;
+}
+
+.order-status-badge--shipped {
+    background: #3caf50;
+    color: #fff;
+}
+
+:host ::ng-deep .order-sales-paginator {
+    background: transparent;
+}
+
+:host ::ng-deep .order-sales-paginator .mat-mdc-paginator-outer-container {
+    justify-content: flex-end;
+}
+
+:host ::ng-deep .order-empty-card .mat-mdc-card-content {
+    padding: 20px !important;
+}
+
+:host ::ng-deep .order-empty-card .zero-records img {
+    height: 70px;
+}
+
+@media (max-width: 991px) {
+    :host ::ng-deep .order-filters-card .mat-mdc-card-content {
+        padding: 16px 14px 12px !important;
+    }
+
+    .order-vat-filter {
+        padding-top: 0;
+        align-items: center;
+    }
+
+    .order-filter-actions {
+        gap: 9px;
+    }
+}
+
+@media (max-width: 575px) {
+    .order-list-page {
+        gap: 11px;
+    }
+
+    .order-list-page .app-page-heading {
+        padding: 0 2px;
+    }
+
+    :host ::ng-deep .order-filters-card .mat-mdc-card-content {
+        padding: 14px 12px !important;
+    }
+
+    .order-filter-grid {
+        margin: 0 -7px;
+        row-gap: 7px;
+    }
+
+    .order-filter-item,
+    .order-vat-filter {
+        padding-right: 7px;
+        padding-left: 7px;
+    }
+
+    .order-filter-actions {
+        gap: 7px;
+        margin: 0;
+    }
+
+    .order-filter-actions .app-action-button {
+        min-width: 0;
+        padding: 0 11px !important;
+    }
+
+    .order-advanced-toggle {
+        padding: 0 4px;
+    }
+
+    :host ::ng-deep .order-table-card .mat-mdc-card-content.order-table-content {
+        padding: 6px 6px 10px !important;
+    }
+
+    :host ::ng-deep .order-sales-paginator .mat-mdc-paginator-container {
+        justify-content: flex-end;
+        padding: 0;
+    }
 }

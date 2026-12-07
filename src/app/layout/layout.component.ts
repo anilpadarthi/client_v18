@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, HostListener, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { WebstorgeService } from '../services/web-storage.service';
 import { navItems } from './sidebar/sidebar-data';
@@ -26,7 +26,7 @@ interface ProfileUser {
 @Component({
   selector: 'app-layout',
   templateUrl: './layout.component.html',
-  styleUrl: './layout.component.scss'
+  styleUrl: './layout-host.component.scss'
 })
 
 // export class LayoutComponent implements OnInit {
@@ -221,14 +221,17 @@ export class LayoutComponent {
   sidebarOpen = true;
   expandedMenu: string | null = null;
   profileMenuOpen = false;
+  mobileSearchOpen = false;
   sidebarMenus: NavItem[] = [];
   loggedInUser: ProfileUser | null = null;
   private searchRefreshId = 0;
+  private isMobileViewport = typeof window !== 'undefined' && window.innerWidth <= 768;
 
   constructor(
     public webstorgeService: WebstorgeService,
     private router: Router
   ) {
+    this.sidebarOpen = !this.isMobileViewport;
     this.loggedInUser = this.webstorgeService.getUserInfo();
     if (this.loggedInUser) {
       switch (this.loggedInUser.userRoleId) {
@@ -243,6 +246,7 @@ export class LayoutComponent {
         case 9: this.sidebarMenus = RetailerItems; break;
         default: this.sidebarMenus = navItems; break;
       }
+      this.syncExpandedMenu(this.router.url);
     }
     else {
       this.logout();
@@ -272,8 +276,33 @@ export class LayoutComponent {
     this.expandedMenu = this.expandedMenu === menu ? null : menu;
   }
 
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    if (typeof window === 'undefined') return;
+    if (window.innerWidth > 560) this.mobileSearchOpen = false;
+    const isMobileViewport = window.innerWidth <= 768;
+    if (isMobileViewport !== this.isMobileViewport) {
+      this.isMobileViewport = isMobileViewport;
+      this.sidebarOpen = !isMobileViewport;
+    }
+  }
+
   collapseExpandedMenus(): void {
     this.expandedMenu = null;
+    this.closeSidebarOnMobile();
+  }
+
+  closeSidebarOnMobile(): void {
+    if (this.isMobileViewport) this.sidebarOpen = false;
+  }
+
+  openMobileSearch(input: HTMLInputElement): void {
+    this.mobileSearchOpen = true;
+    setTimeout(() => input.focus());
+  }
+
+  closeMobileSearch(): void {
+    this.mobileSearchOpen = false;
   }
 
   isBootstrapIcon(iconName: string): boolean {
@@ -336,6 +365,18 @@ export class LayoutComponent {
       (activePath === itemPath || activePath.startsWith(`${itemPath}/`));
   }
 
+  private syncExpandedMenu(url: string): void {
+    const activePath = this.normalizeRoute(url);
+    const activeGroup = this.sidebarMenus.find(item =>
+      item.children?.some(child => {
+        const childPath = this.normalizeRoute(child.route || '');
+        return childPath &&
+          (activePath === childPath || activePath.startsWith(`${childPath}/`));
+      })
+    );
+    this.expandedMenu = activeGroup?.displayName || null;
+  }
+
   private normalizeRoute(route: string): string {
     return route.split(/[?#]/, 1)[0].replace(/^\/+|\/+$/g, '').toLowerCase();
   }
@@ -363,6 +404,8 @@ export class LayoutComponent {
     const query = searchText.trim();
     if (!query) return;
 
+    this.mobileSearchOpen = false;
+    this.closeSidebarOnMobile();
     this.searchRefreshId += 1;
     void this.router.navigate(['/global-search'], {
       queryParams: { q: query, refresh: this.searchRefreshId },

@@ -7,6 +7,7 @@
         <div class="row justify-content-between">
 
             <mat-form-field appearance="outline" class="col-lg-3">
+                <mat-icon matPrefix aria-hidden="true">calendar_month</mat-icon>
                 <mat-label>From Month</mat-label>
                 <input matInput [matDatepicker]="picker" [(ngModel)]="fromDate" placeholder="Choose a Month" />
                 <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
@@ -15,8 +16,12 @@
 
 
             <div class="col-lg-6 space-between-buttons">
-                <button mat-flat-button color="primary" (click)="onFilter()">Submit</button>
-                <button mat-flat-button color="primary" (click)="onClear()">Clear</button>
+                <button mat-flat-button color="primary" (click)="onFilter()">
+                    <mat-icon>send</mat-icon> Submit
+                </button>
+                <button mat-flat-button color="primary" (click)="onClear()">
+                    <mat-icon>refresh</mat-icon> Clear
+                </button>
             </div>
         </div>
 

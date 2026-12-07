@@ -1,66 +1,87 @@
-<div class="page-title">
-  <h1>{{ userId != null ? 'Edit User' : 'Create User' }}</h1>
-  <span class="page-title__info"></span>
+<div class="user-editor-page">
+  <header class="user-editor-heading">
+    <span class="user-editor-heading-icon" aria-hidden="true">
+      <mat-icon>person_add</mat-icon>
+    </span>
+    <div>
+      <h1>{{ userId != null ? 'Edit User' : 'Create User' }}</h1>
+      <p>Add a new user to the system with required details.</p>
+    </div>
+  </header>
 
-  <form [formGroup]="userForm" (ngSubmit)="onSave()">
-    <mat-card class="cardWithShadow theme-card section-card">
-      <mat-card-title class="section-title">Basic Details</mat-card-title>
+  <form class="user-editor-form" [formGroup]="userForm" (ngSubmit)="onSave()">
+    <mat-card class="user-editor-card">
+      <mat-card-title class="user-editor-section-title">Basic Details</mat-card-title>
       <mat-card-content>
-        <div class="col-lg-12">
-          <div class="col-lg-12 d-flex align-items-center m-b-16">
-            <img *ngIf="userImagePreview" [src]="userImagePreview" class="rounded-image" alt="User Image Preview" />
-            <button mat-flat-button color="primary" class="m-l-16 input-file-button">
-              <input type="file" accept="image/*" (change)="imageUpload($event)" />
-            </button>
+        <div class="user-image-upload-row">
+          <img *ngIf="userImagePreview" [src]="userImagePreview" class="user-image-preview"
+            alt="User image preview">
+          <div class="user-image-upload-control">
+            <label class="user-file-button" for="userImageFile">
+              <mat-icon>upload</mat-icon>
+              Choose File
+            </label>
+            <input id="userImageFile" class="visually-hidden-file" type="file" accept="image/*"
+              (change)="imageUpload($event)">
+            <span class="user-file-hint">JPG, PNG (Max 2 MB)</span>
           </div>
         </div>
-        <div class="col-lg-12">
-          <mat-form-field appearance="outline" class="col-lg-4">
+
+        <div class="user-fields-grid">
+          <mat-form-field appearance="outline">
             <mat-label>First Name</mat-label>
-            <input matInput formControlName="firstName" />
+            <mat-icon matPrefix>person_outline</mat-icon>
+            <input matInput formControlName="firstName">
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="col-lg-4">
+          <mat-form-field appearance="outline">
             <mat-label>Last Name</mat-label>
-            <input matInput formControlName="lastName" />
+            <mat-icon matPrefix>person_outline</mat-icon>
+            <input matInput formControlName="lastName">
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="col-lg-4">
+          <mat-form-field appearance="outline">
             <mat-label>User Name</mat-label>
-            <input matInput formControlName="userName" />
+            <mat-icon matPrefix>account_circle</mat-icon>
+            <input matInput formControlName="userName">
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="col-lg-4">
+          <mat-form-field appearance="outline">
             <mat-label>Nick Name</mat-label>
-            <input matInput formControlName="nickName" />
+            <mat-icon matPrefix>badge</mat-icon>
+            <input matInput formControlName="nickName">
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="col-lg-4">
+          <mat-form-field appearance="outline">
             <mat-label>User Role</mat-label>
+            <mat-icon matPrefix>groups</mat-icon>
             <mat-select formControlName="userRoleId" placeholder="Select Role">
               <mat-option [value]="null">-Select-</mat-option>
-              <mat-option *ngFor="let item of userRoleLookup" [value]="item.id">
-                <span>{{ item.name }}</span>
-              </mat-option>
+              <mat-option *ngFor="let item of userRoleLookup" [value]="item.id">{{ item.name }}</mat-option>
             </mat-select>
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="col-lg-4">
+          <mat-form-field appearance="outline">
             <mat-label>Email</mat-label>
-            <input matInput type="email" formControlName="email" />
+            <mat-icon matPrefix>mail_outline</mat-icon>
+            <input matInput type="email" formControlName="email">
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="col-lg-4">
+          <mat-form-field appearance="outline">
             <mat-label>Mobile</mat-label>
-            <input matInput type="tel" formControlName="mobile" />
-          </mat-form-field>
-          <mat-form-field appearance="outline" class="col-lg-4">
-            <mat-label>Password</mat-label>
-            <input matInput type="text" formControlName="password" />
+            <mat-icon matPrefix>smartphone</mat-icon>
+            <input matInput type="tel" formControlName="mobile">
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="col-lg-4">
+          <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <mat-icon matPrefix>lock_outline</mat-icon>
+            <input matInput type="text" formControlName="password">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
             <mat-label>Gender</mat-label>
+            <mat-icon matPrefix>wc</mat-icon>
             <mat-select formControlName="gender">
               <mat-option value="male">Male</mat-option>
               <mat-option value="female">Female</mat-option>
@@ -68,22 +89,25 @@
             </mat-select>
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="col-lg-4">
+          <mat-form-field appearance="outline">
             <mat-label>Date of Birth</mat-label>
-            <input matInput [matDatepicker]="dobPicker" formControlName="dob" />
+            <mat-icon matPrefix>event</mat-icon>
+            <input matInput [matDatepicker]="dobPicker" formControlName="dob">
             <mat-datepicker-toggle matSuffix [for]="dobPicker"></mat-datepicker-toggle>
             <mat-datepicker #dobPicker></mat-datepicker>
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="col-lg-4">
+          <mat-form-field appearance="outline">
             <mat-label>Date of Joining</mat-label>
-            <input matInput [matDatepicker]="dojPicker" formControlName="doj" />
+            <mat-icon matPrefix>event</mat-icon>
+            <input matInput [matDatepicker]="dojPicker" formControlName="doj">
             <mat-datepicker-toggle matSuffix [for]="dojPicker"></mat-datepicker-toggle>
             <mat-datepicker #dojPicker></mat-datepicker>
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="col-lg-4" color="warn">
+          <mat-form-field appearance="outline">
             <mat-label>Locality</mat-label>
+            <mat-icon matPrefix>location_on</mat-icon>
             <mat-select formControlName="locality" placeholder="Select Locality">
               <mat-option value="">-Select-</mat-option>
               <mat-option value="London">London</mat-option>
@@ -91,8 +115,9 @@
             </mat-select>
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="col-lg-4" color="warn">
+          <mat-form-field appearance="outline">
             <mat-label>Designation</mat-label>
+            <mat-icon matPrefix>work_outline</mat-icon>
             <mat-select formControlName="designation" placeholder="Select Designation">
               <mat-option value="">-Select-</mat-option>
               <mat-option value="Business Development Officer">Business Development Officer</mat-option>
@@ -100,30 +125,29 @@
               <mat-option value="Retail Sales Executive">Retail Sales Executive</mat-option>
             </mat-select>
           </mat-form-field>
-          
-          <mat-checkbox class="col-lg-4" formControlName="isSponsor">Sponsorship</mat-checkbox>
 
-          <mat-form-field appearance="outline" class="col-lg-12">
+          <mat-form-field appearance="outline" class="address-field">
             <mat-label>Address</mat-label>
-            <textarea matInput formControlName="address" cols="3"></textarea>
+            <mat-icon matPrefix>location_on</mat-icon>
+            <textarea matInput formControlName="address" rows="1"></textarea>
           </mat-form-field>
+        </div>
 
-          <!-- MComm Access -->
-          <mat-checkbox class="col-lg-6" formControlName="isMcomAccess">MComm Access</mat-checkbox>
-
-          <!-- Leap Access -->
-          <mat-checkbox class="col-lg-6" formControlName="isLeapAccess">Leap Access</mat-checkbox>
-
+        <div class="user-access-options">
+          <mat-checkbox formControlName="isSponsor">Sponsorship</mat-checkbox>
+          <mat-checkbox formControlName="isMcomAccess">MComm Access</mat-checkbox>
+          <mat-checkbox formControlName="isLeapAccess">Leap Access</mat-checkbox>
         </div>
       </mat-card-content>
     </mat-card>
 
-    <mat-card class="cardWithShadow theme-card section-card m-t-16">
-      <mat-card-title class="section-title">Salary Settings</mat-card-title>
-      <mat-card-content>
-        <div class="col-lg-12" formGroupName="userSalarySettings">
-          <mat-form-field appearance="outline" class="col-lg-6" color="warn">
+    <mat-card class="user-editor-card">
+      <mat-card-title class="user-editor-section-title">Salary Settings</mat-card-title>
+      <mat-card-content formGroupName="userSalarySettings">
+        <div class="user-fields-grid salary-fields-grid">
+          <mat-form-field appearance="outline">
             <mat-label>Salary Type</mat-label>
+            <mat-icon matPrefix>payments</mat-icon>
             <mat-select formControlName="salaryBasis" placeholder="Salary Type">
               <mat-option value="">-Select-</mat-option>
               <mat-option value="Daily">Daily</mat-option>
@@ -132,13 +156,15 @@
             </mat-select>
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="col-lg-6">
+          <mat-form-field appearance="outline">
             <mat-label>Salary Rate</mat-label>
-            <input matInput formControlName="salaryRate" type="number" />
+            <mat-icon matPrefix>currency_pound</mat-icon>
+            <input matInput formControlName="salaryRate" type="number">
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="col-lg-6" color="warn">
+          <mat-form-field appearance="outline">
             <mat-label>Travel Type</mat-label>
+            <mat-icon matPrefix>directions_car</mat-icon>
             <mat-select formControlName="travelType" placeholder="Travel Type">
               <mat-option value="">-Select-</mat-option>
               <mat-option value="Daily">Daily</mat-option>
@@ -146,15 +172,18 @@
             </mat-select>
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="col-lg-6">
+          <mat-form-field appearance="outline">
             <mat-label>Travel Rate</mat-label>
-            <input matInput formControlName="travelRate" type="number" />
+            <mat-icon matPrefix>currency_pound</mat-icon>
+            <input matInput formControlName="travelRate" type="number">
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="col-lg-3">
+          <mat-form-field appearance="outline">
             <mat-label>Effective From</mat-label>
-            <input matInput formControlName="effectiveDate" [matDatepicker]="monthPicker" placeholder="Choose a Month" />
-            <mat-datepicker-toggle matIconSuffix [for]="monthPicker"></mat-datepicker-toggle>
+            <mat-icon matPrefix>event</mat-icon>
+            <input matInput formControlName="effectiveDate" [matDatepicker]="monthPicker"
+              placeholder="Choose a Month">
+            <mat-datepicker-toggle matSuffix [for]="monthPicker"></mat-datepicker-toggle>
             <mat-datepicker #monthPicker startView="year" (yearSelected)="chosenYearHandler($event)"
               (monthSelected)="chosenMonthHandler($event, monthPicker)" panelClass="month-picker">
             </mat-datepicker>
@@ -163,76 +192,89 @@
       </mat-card-content>
     </mat-card>
 
-
-    <mat-card class="cardWithShadow theme-card section-card">
-      <mat-card-title class="section-title">User Documents</mat-card-title>
+    <mat-card class="user-editor-card user-documents-card">
+      <mat-card-title class="user-documents-heading">
+        <div>
+          <h2 class="user-editor-section-title">User Documents</h2>
+          <p>Upload user related documents (e.g., ID Proof, Address Proof, etc.).</p>
+        </div>
+        <button type="button" mat-stroked-button color="primary" class="user-add-document-button"
+          (click)="addDocument()">
+          <mat-icon>add</mat-icon>
+          Add More
+        </button>
+      </mat-card-title>
       <mat-card-content>
-        <div class="col-lg-12">
-          <div class="row">
-            <div class="col-lg-12 text-right">
-              <button mat-flat-button color="primary" (click)="addDocument()">
-                <mat-icon>add</mat-icon> Add More
-              </button>
+        <div *ngIf="userDocuments.length" formArrayName="userDocuments" class="user-documents-list">
+          <div *ngFor="let document of userDocuments.controls; let i = index" [formGroupName]="i"
+            class="user-document-entry">
+            <div class="user-fields-grid document-fields-grid">
+              <mat-form-field appearance="outline">
+                <mat-label>Document Type</mat-label>
+                <mat-icon matPrefix>description</mat-icon>
+                <mat-select formControlName="documentType" id="{{ 'documentType' + i }}"
+                  placeholder="Select Document">
+                  <mat-option [value]="0">-Select-</mat-option>
+                  <mat-option *ngFor="let item of documentTypeLookUp" [value]="item.id">{{ item.name }}</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Document Number</mat-label>
+                <mat-icon matPrefix>badge</mat-icon>
+                <input matInput formControlName="documentNumber" id="{{ 'documentNumber' + i }}">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Valid From</mat-label>
+                <mat-icon matPrefix>event</mat-icon>
+                <input matInput [matDatepicker]="pickerFrom" formControlName="validFrom"
+                  id="{{ 'validFrom' + i }}">
+                <mat-datepicker-toggle matSuffix [for]="pickerFrom"></mat-datepicker-toggle>
+                <mat-datepicker #pickerFrom></mat-datepicker>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Valid To</mat-label>
+                <mat-icon matPrefix>event</mat-icon>
+                <input matInput [matDatepicker]="pickerTo" formControlName="validTo" id="{{ 'validTo' + i }}">
+                <mat-datepicker-toggle matSuffix [for]="pickerTo"></mat-datepicker-toggle>
+                <mat-datepicker #pickerTo></mat-datepicker>
+              </mat-form-field>
             </div>
-          </div>
 
-          <div *ngIf="userDocuments.controls" class="p-t-10">
-            <div formArrayName="userDocuments" *ngFor="let t of userDocuments.controls; let i = index">
-              <div class="col-lg-12" [formGroupName]="i">
-                <mat-form-field appearance="outline" class="col-lg-6">
-                  <mat-label>Document Type</mat-label>
-                  <mat-select formControlName='documentType' id="{{'documentType'+i}}" placeholder="Select Document">
-                    <mat-option [value]="0">-Select-</mat-option>
-                    <mat-option *ngFor="let item of documentTypeLookUp" [value]="item.id">
-                      <span>{{ item.name }}</span>
-                    </mat-option>
-                  </mat-select>
-                </mat-form-field>
-
-                <mat-form-field appearance="outline" class="col-lg-6">
-                  <mat-label>Document Number</mat-label>
-                  <input matInput  placeholder="Document Number" formControlName='documentNumber'
-                    id="{{'documentNumber'+i}}" />
-                </mat-form-field>
-
-                <mat-form-field appearance="outline" class="col-lg-6">
-                  <mat-label>Valid From</mat-label>
-                  <input matInput [matDatepicker]="pickerFrom" formControlName='validFrom' id="{{'validFrom'+i}}">
-                  <mat-datepicker-toggle matSuffix [for]="pickerFrom"></mat-datepicker-toggle>
-                  <mat-datepicker #pickerFrom></mat-datepicker>
-                </mat-form-field>
-
-                <mat-form-field appearance="outline" class="col-lg-6">
-                  <mat-label>Valid To</mat-label>
-                  <input matInput [matDatepicker]="pickerTo" formControlName='validTo' id="{{'validTo'+i}}">
-                  <mat-datepicker-toggle matSuffix [for]="pickerTo"></mat-datepicker-toggle>
-                  <mat-datepicker #pickerTo></mat-datepicker>
-                </mat-form-field>
-
-                <div class="col-lg-12">
-                  <div class="col-lg-12 image-preview rounded-image">
-                    <img *ngIf="getDocumentPreview(i)" [src]="getDocumentPreview(i)" class="rounded-image"
-                      alt="User Image Preview"> <br />
-                  </div>
-                  <div appearance="fill" class="m-15">
-                    <input type="file" accept="image/*" id="documentImage-{{ i }}"
-                      (change)="onDocumentImageSelected($event, i)" />
-                  </div>
-                </div>
-                <button type="button" mat-flat-button color="warn" class="m-t-10 float-right"
-                  (click)="removeDocument(i);">Remove</button>
-              </div>
+            <div class="document-upload-row">
+              <img *ngIf="getDocumentPreview(i)" [src]="getDocumentPreview(i)" class="document-image-preview"
+                alt="Document image preview">
+              <label class="user-file-button secondary-file-button" for="documentImage-{{ i }}">
+                <mat-icon>upload</mat-icon>
+                Upload Document
+              </label>
+              <input class="visually-hidden-file" type="file" accept="image/*" id="documentImage-{{ i }}"
+                (change)="onDocumentImageSelected($event, i)">
+              <button type="button" mat-button color="warn" (click)="removeDocument(i)">
+                <mat-icon>delete_outline</mat-icon>
+                Remove
+              </button>
             </div>
           </div>
         </div>
       </mat-card-content>
     </mat-card>
 
-    <mat-checkbox appearance="outline" class="w-100" color="warn" formControlName="status">
-      Is Active
-    </mat-checkbox>
-    <button mat-flat-button color="warn" class="m-r-10" (click)="onCancel();">Cancel</button>
-    <button mat-raised-button color="primary" type="submit" [disabled]="userForm.invalid">
-      Save
-    </button>
+    <footer class="user-editor-footer">
+      <mat-checkbox color="warn" formControlName="status">Is Active</mat-checkbox>
+      <div class="user-editor-actions">
+        <button type="button" mat-stroked-button class="user-cancel-button" (click)="onCancel()">
+          <mat-icon>close</mat-icon>
+          Cancel
+        </button>
+        <button mat-flat-button color="primary" class="user-save-button editor-save-button" type="submit"
+          [disabled]="userForm.invalid">
+          <mat-icon>save</mat-icon>
+          {{ userId != null ? 'Update User' : 'Save User' }}
+        </button>
+      </div>
+    </footer>
   </form>
+</div>

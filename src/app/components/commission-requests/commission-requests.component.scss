@@ -1,3 +1,88 @@
+.commission-requests-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.commission-filter-card {
+  display: grid;
+  min-height: 128px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  border: 1px solid #e6e9ef;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(30, 42, 63, .1);
+}
+
+.commission-filter-card.agent-view {
+  grid-template-columns: minmax(260px, 1fr) auto;
+}
+
+.commission-filter-field {
+  min-width: 0;
+}
+
+.commission-filter-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: #202633;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.commission-filter-label mat-icon {
+  width: 21px;
+  height: 21px;
+  color: #30394a;
+  font-size: 21px;
+}
+
+.commission-filter-control {
+  width: 100%;
+}
+
+.commission-filter-actions {
+  gap: 12px;
+  transform: translateY(15px);
+}
+
+.commission-filter-actions .app-action-button {
+  min-width: 132px;
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.commission-table-card {
+  overflow: hidden;
+  border: 1px solid #e6e9ef;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(30, 42, 63, .11);
+}
+
+.commission-table-content {
+  padding: 16px 10px 24px !important;
+}
+
+.commission-table-scroll {
+  max-height: min(60vh, 560px);
+  overflow: auto;
+  border: 1px solid #dfe3eb;
+  border-radius: 10px;
+}
+
+.commission-table-card mat-paginator {
+  margin-top: 8px;
+  border-radius: 0 0 10px 10px;
+  background: transparent;
+}
+
 .loading-overlay {
   display: flex;
   justify-content: center;
@@ -28,6 +113,11 @@
   color: #fff !important;
 }
 
+.status-reviewed {
+  background-color: #e0e0e0 !important;
+  color: #202633 !important;
+}
+
 .status-text {
   font-weight: 600;
   padding: 8px 12px;
@@ -37,34 +127,43 @@
 }
 
 .action-link {
-  button {
-    margin-right: 8px;
-    font-size: 12px;
-
-    mat-icon {
-      margin-right: 4px;
-      font-size: 16px;
-      height: 16px;
-      width: 16px;
-    }
-  }
+  text-align: center;
+  white-space: nowrap;
 }
 
-.space-between-buttons {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-  flex-wrap: wrap;
+.commission-row-action {
+  min-height: 40px;
+  margin: 2px 3px !important;
+  padding: 0 15px !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+  font-size: 14px;
+  font-weight: 600;
+}
 
-  @media (max-width: 768px) {
-    flex-direction: column;
+.commission-row-action mat-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 4px;
+  font-size: 18px;
+}
 
-    .col-lg-2,
-    .col-lg-3,
-    .col-lg-6 {
-      width: 100%;
-    }
-  }
+.commission-row-action--review {
+  border-color: #cfe0ff !important;
+  background: #f3f7ff !important;
+  color: #1556aa !important;
+}
+
+.commission-row-action--approve {
+  border-color: #bee6c8 !important;
+  background: #f1faf3 !important;
+  color: #16803c !important;
+}
+
+.commission-row-action--deny {
+  border-color: #f1b6bb !important;
+  background: #fff5f5 !important;
+  color: #bd0010 !important;
 }
 
 .table-responsive {
@@ -72,11 +171,57 @@
   -webkit-overflow-scrolling: touch;
 }
 
+.commission-table-scroll {
+  width: 100%;
+}
+
 mat-chip {
   font-weight: 600;
+  min-width: 94px;
   min-height: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border-radius: 999px;
   padding: 0 12px;
+}
+
+@media (max-width: 1100px) {
+  .commission-filter-card,
+  .commission-filter-card.agent-view {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px 20px;
+  }
+
+  .commission-filter-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .commission-requests-page {
+    gap: 14px;
+  }
+
+  .commission-filter-card,
+  .commission-filter-card.agent-view {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .commission-filter-actions {
+    grid-column: auto;
+    justify-content: stretch;
+  }
+
+  .commission-filter-actions .app-action-button {
+    flex: 1 1 120px;
+  }
+
+  .commission-table-content {
+    padding: 10px 8px 18px !important;
+  }
 }

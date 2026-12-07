@@ -1,35 +1,46 @@
-<div class="page-title">
-    <h1>Suppliers</h1>
-    <span class="page-title__info"></span>
-    <mat-card class="cardWithShadow theme-card">
+<div class="page-title app-list-page app-list-page--single">
+    <header class="app-page-heading">
+        <div class="app-page-heading-icon" aria-hidden="true">
+            <mat-icon>local_shipping</mat-icon>
+        </div>
+        <div class="app-page-heading-copy">
+            <h1>Suppliers</h1>
+            <p>Manage suppliers and stock transactions.</p>
+        </div>
+    </header>
+    <mat-card class="cardWithShadow theme-card app-list-filter-card">
         <mat-card-content>
-            <div class="row space-between-buttons">
-                <div class="col-lg-4">
-                    <mat-form-field appearance="outline" class="w-100">
-                        <mat-label>Search Supplier</mat-label>
-                        <input matInput #searchInput placeholder="Search Network" [(ngModel)]="searchText"
-                            (keyup.enter)="onSearchEntered(searchInput.value)" (change)="onFilter()" />
-                        <mat-icon matSuffix>search</mat-icon>
-                    </mat-form-field>
-                </div>
-                <div class="col-lg-8 ">
-                    <button mat-flat-button class="bg-primary text-white" (click)="loadData()" title="Refresh">
-                        <mat-icon>filter_list</mat-icon> Filter
+            <div class="app-list-filter-grid">
+                <mat-form-field appearance="outline" class="app-list-field--search" subscriptSizing="dynamic">
+                    <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+                    <input matInput #searchInput placeholder="Search Supplier" [(ngModel)]="searchText"
+                        (keyup.enter)="onSearchEntered(searchInput.value)" (change)="onFilter()" />
+                </mat-form-field>
+                <div class="app-list-actions">
+                    <button mat-flat-button type="button" class="app-action-button app-action-button--primary"
+                        (click)="loadData()" title="Refresh">
+                        <mat-icon aria-hidden="true">filter_alt</mat-icon> Filter
                     </button>
-                    <button mat-flat-button class="bg-error text-white" (mousedown)="onReset()">
-                        <mat-icon>clear_all</mat-icon> Clear
+                    <button mat-flat-button type="button" class="app-action-button app-action-button--danger"
+                        (mousedown)="onReset()">
+                        <mat-icon aria-hidden="true">refresh</mat-icon> Clear
                     </button>
-                    <button mat-flat-button color="primary" (click)="addoreditclick(null)" class="card-container-right">
-                        <mat-icon>add</mat-icon>
+                    <button mat-flat-button type="button" class="app-action-button app-action-button--success"
+                        (click)="addoreditclick(null)">
+                        <mat-icon aria-hidden="true">person_add</mat-icon>
                         Add
                     </button>
-                     <button mat-flat-button color="primary" (click)="addTransaction()" class="card-container-right">
-                        <mat-icon>add</mat-icon>
+                    <button mat-flat-button type="button" class="app-action-button app-action-button--success"
+                        (click)="addTransaction()">
+                        <mat-icon aria-hidden="true">add_card</mat-icon>
                         Add Transaction
                     </button>
                 </div>
             </div>
-
+        </mat-card-content>
+    </mat-card>
+    <mat-card class="cardWithShadow theme-card app-list-results-card">
+        <mat-card-content>
             <div class="table-responsive table-max-scroll example-container">
                 <table mat-table [dataSource]="supplierList" class="w-100 custom-table">
 

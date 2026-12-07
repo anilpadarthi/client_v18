@@ -1,7 +1,7 @@
-<div class="page-title">
+<div class="page-title report-page-shell">
     <h1>Cheque Status</h1>
-    <span class="page-title__info"></span>
-    <mat-card class="cardWithShadow theme-card">
+    <span class="page-title__info">Review and analyze report data.</span>
+    <mat-card class="cardWithShadow theme-card report-filter-card">
         <mat-card-content>
             <div class="row space-between-buttons">
                 <div class="col-lg-4">
@@ -16,13 +16,17 @@
                     <button mat-flat-button class="bg-primary text-white" (click)="loadData()" title="Refresh">
                         <mat-icon>filter_list</mat-icon> Filter
                     </button>
-                    <button mat-flat-button class="bg-error text-white" (mousedown)="onReset()">
+                    <button mat-flat-button class="bg-error text-white report-clear-button" (mousedown)="onReset()">
                         <mat-icon>clear_all</mat-icon> Clear
                     </button>
                    
                 </div>
             </div>
+        </mat-card-content>
+    </mat-card>
 
+    <mat-card class="cardWithShadow theme-card report-results-card">
+        <mat-card-content>
             <div class="table-responsive table-max-scroll example-container">
                 <table mat-table [dataSource]="chequeList" class="w-100 custom-table">
                     <ng-container matColumnDef="ShopId">

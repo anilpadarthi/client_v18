@@ -1,87 +1,108 @@
-<div class="page-title">
-  <h1>Allocate Agents</h1>
-  <span class="page-title__info"></span>
-  <mat-card class="cardWithShadow theme-card">
-    <mat-card-content>
-      <div class="row">
-        <mat-form-field appearance="outline" class="col-lg-3 w-100">
-          <mat-label>Manger</mat-label>
-          <mat-select [(ngModel)]="selectedManagerId" (selectionChange)="onFilter()">
+<div class="allocate-areas-page">
+  <header class="allocate-page-heading">
+    <div class="allocate-page-icon" aria-hidden="true">
+      <mat-icon>groups</mat-icon>
+    </div>
+    <div class="allocate-heading-copy">
+      <h1>Allocate Agents</h1>
+      <p>Assign and manage agents for managers.</p>
+    </div>
+  </header>
+
+  <section class="allocate-filter-card" aria-label="Agent allocation filters">
+    <div class="filter-field-group">
+      <div class="filter-field-label">
+        <mat-icon aria-hidden="true">manage_accounts</mat-icon>
+        <span>Manager</span>
+      </div>
+      <mat-form-field appearance="outline" class="allocation-field ng-custom-fileds" subscriptSizing="dynamic">
+        <mat-select [(ngModel)]="selectedManagerId" (selectionChange)="onFilter()" aria-label="Manager"
+          placeholder="Select Manager">
+          <mat-option>
             <ngx-mat-select-search [formControl]="managerFilterCtrl" placeholderLabel="Search here..."
               noEntriesFoundLabel="No matching found">
             </ngx-mat-select-search>
-            <mat-option [value]="null">All</mat-option>
-            <mat-option *ngFor="let item of filteredManagers" [value]="item.id">
-              <span>{{item.name}}</span>
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-        <mat-form-field appearance="outline" class="col-lg-3 w-100">
-          <mat-label>Search Agent</mat-label>
-          <input matInput #searchInput placeholder="Search Agent" [(ngModel)]="searchText"
-            (keyup.enter)="onSearchEntered(searchInput.value)" (change)="onFilter()" />
-          <mat-icon matSuffix>search</mat-icon>
-        </mat-form-field>
-        <div class="col-lg-6 space-between-buttons">
-          <button mat-flat-button color="primary" (click)="proceedToAllocate()">Proceed To
-            Allocate</button>
-          <button mat-flat-button color="primary" class="m-l-10" (click)="onReset()">Clear</button>
-        </div>
+          </mat-option>
+          <mat-option [value]="null">All</mat-option>
+          <mat-option *ngFor="let item of filteredManagers" [value]="item.id">
+            {{ item.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="filter-field-group">
+      <div class="filter-field-label">
+        <mat-icon aria-hidden="true">search</mat-icon>
+        <span>Search Agent</span>
       </div>
+      <mat-form-field appearance="outline" class="allocation-field ng-custom-fileds" subscriptSizing="dynamic">
+        <input matInput #searchInput placeholder="Search Agent" aria-label="Search Agent" [(ngModel)]="searchText"
+          (keyup.enter)="onSearchEntered(searchInput.value)" (change)="onFilter()" />
+        <mat-icon matSuffix aria-hidden="true">search</mat-icon>
+      </mat-form-field>
+    </div>
 
+    <div class="allocation-actions">
+      <button mat-stroked-button type="button" class="clear-button" (click)="onReset()">
+        <mat-icon aria-hidden="true">refresh</mat-icon>
+        <span>Clear</span>
+      </button>
+      <button mat-flat-button color="primary" type="button" class="proceed-button" (click)="proceedToAllocate()">
+        <mat-icon aria-hidden="true">send</mat-icon>
+        <span>Proceed To Allocate</span>
+      </button>
+    </div>
+  </section>
 
+  <section class="allocate-table-card" aria-label="Agents to allocate">
+    <div class="allocate-table-scroll" role="region" aria-label="Agent allocation table" tabindex="0">
+      <table mat-table [dataSource]="agentList" class="allocate-area-table custom-table">
+        <ng-container matColumnDef="select">
+          <th mat-header-cell *matHeaderCellDef class="select-column">
+            <mat-checkbox aria-label="Select all agents" (change)="selectAll($event)" [checked]="isAllSelected()">
+            </mat-checkbox>
+          </th>
+          <td mat-cell *matCellDef="let element" class="select-column">
+            <mat-checkbox [attr.aria-label]="'Select agent ' + element.userName" [(ngModel)]="element.selected"
+              (change)="onRowSelect(element)">
+            </mat-checkbox>
+          </td>
+        </ng-container>
 
-      <div class="table-responsive table-max-scroll example-container">
-        <table mat-table [dataSource]="agentList" class="w-100 custom-table">
+        <ng-container matColumnDef="agentId">
+          <th mat-header-cell *matHeaderCellDef class="id-column">ID</th>
+          <td mat-cell *matCellDef="let element" class="id-column">
+            {{ element.userId }}
+          </td>
+        </ng-container>
 
-          <ng-container matColumnDef="select">
-            <th mat-header-cell *matHeaderCellDef>
-              <mat-checkbox (change)="selectAll($event)" [checked]="isAllSelected()">
-              </mat-checkbox>
-            </th>
-            <td mat-cell *matCellDef="let element">
-              <mat-checkbox [(ngModel)]="element.selected" (change)="onRowSelect(element)">
-              </mat-checkbox>
-            </td>
-          </ng-container>
+        <ng-container matColumnDef="agentName">
+          <th mat-header-cell *matHeaderCellDef>AGENT</th>
+          <td mat-cell *matCellDef="let element">
+            {{ element.userName }}
+          </td>
+        </ng-container>
 
-          <ng-container matColumnDef="agentId">
-            <th mat-header-cell *matHeaderCellDef>ID</th>
-            <td mat-cell *matCellDef="let element">
-              {{ element.userId }}
-            </td>
-          </ng-container>
-          <ng-container matColumnDef="agentName">
-            <th mat-header-cell *matHeaderCellDef>AGENT</th>
-            <td mat-cell *matCellDef="let element">
-              {{ element.userName }}
-            </td>
-          </ng-container>
+        <ng-container matColumnDef="assingedTo">
+          <th mat-header-cell *matHeaderCellDef>ASSIGNED TO</th>
+          <td mat-cell *matCellDef="let element">{{ element.assignedTo || '-' }}</td>
+        </ng-container>
 
+        <ng-container matColumnDef="action">
+          <th mat-header-cell *matHeaderCellDef class="action-column">ACTION</th>
+          <td mat-cell *matCellDef="let element" class="action-column">
+            <button type="button" mat-stroked-button class="history-button"
+              (click)="viewAllocationHistory(element.userId)">
+              <mat-icon aria-hidden="true">history</mat-icon>
+              <span>View History</span>
+            </button>
+          </td>
+        </ng-container>
 
-
-          <ng-container matColumnDef="assingedTo">
-            <th mat-header-cell *matHeaderCellDef>ASSIGNED TO</th>
-            <td mat-cell *matCellDef="let element" class="f-s-14">{{ element.assignedTo }}</td>
-          </ng-container>
-
-          <ng-container matColumnDef="action">
-            <th mat-header-cell *matHeaderCellDef>ACTION</th>
-            <td mat-cell *matCellDef="let element" class="f-s-14">
-              <a class="m-r-10 cursor-pointer" (click)="viewAllocationHistory(element.userId)">
-                View History
-              </a>
-            </td>
-          </ng-container>
-
-          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
-          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-        </table>
-      </div>
-
-
-
-
-    </mat-card-content>
-  </mat-card>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+  </section>
 </div>

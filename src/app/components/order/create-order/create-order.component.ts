@@ -68,6 +68,10 @@ export class CreateOrderComponent implements OnInit, AfterViewInit {
   isAdmin = false;
   userRole = '';
   isRedemed = false;
+  loggedInUser: any = null;
+  selectedCategoryId: number | null = null;
+  selectedSubCategoryId: number | null = null;
+  activeNewArrivals = false;
 
   includedPaymentMethods = [
     "Against Commission",
@@ -93,8 +97,8 @@ export class CreateOrderComponent implements OnInit, AfterViewInit {
   displayedColumns: string[] = [
     'productName',
     'productCode',
-    'quantity',
     'salePrice',
+    'quantity',
     'netAmount',
     //'total',
     'action'
@@ -116,6 +120,46 @@ export class CreateOrderComponent implements OnInit, AfterViewInit {
     }
   }
 
+  get profileName(): string {
+    return this.loggedInUser?.userName?.trim() ||
+      this.loggedInUser?.fullName?.trim() ||
+      'Mahesh';
+  }
+
+  get profileInitials(): string {
+    return this.profileName
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part: string) => part.charAt(0))
+      .join('')
+      .toUpperCase() || 'M';
+  }
+
+  getCategoryIcon(categoryName: string): string {
+    const name = (categoryName || '').toLowerCase();
+    if (name.includes('adaptor')) return 'power';
+    if (name.includes('audio')) return 'headphones';
+    if (name.includes('battery')) return 'battery_full';
+    if (name.includes('bike')) return 'pedal_bike';
+    if (name.includes('body') || name.includes('spray')) return 'spray';
+    if (name.includes('bundle')) return 'layers';
+    if (name.includes('cable')) return 'cable';
+    if (name.includes('car')) return 'directions_car';
+    if (name.includes('liquid')) return 'water_drop';
+    if (name.includes('cutlery')) return 'restaurant';
+    if (name.includes('extension')) return 'cable';
+    if (name.includes('gift') || name.includes('extra')) return 'redeem';
+    if (name.includes('fan')) return 'toys_fan';
+    if (name.includes('flash') || name.includes('memory')) return 'sim_card';
+    return 'category';
+  }
+
+  selectCategory(categoryId: number): void {
+    this.selectedCategoryId = categoryId;
+    this.selectedSubCategoryId = null;
+    this.activeNewArrivals = false;
+  }
+
   ngAfterViewInit() {
     // Ensure sidenav updates correctly after view initialization
     setTimeout(() => {
@@ -125,6 +169,7 @@ export class CreateOrderComponent implements OnInit, AfterViewInit {
 
 
   ngOnInit(): void {
+    this.loggedInUser = this.webstorgeService.getUserInfo();
     let id = Number(this.route.snapshot.paramMap.get('id'));
     this.requestType = this.route.snapshot.paramMap.get('type');
     this.userRole = this.webstorgeService.getUserRole();
@@ -230,6 +275,9 @@ export class CreateOrderComponent implements OnInit, AfterViewInit {
 
 
   loadProducts(categoryId: number, subCategoryId: number) {
+    this.selectedCategoryId = categoryId;
+    this.selectedSubCategoryId = subCategoryId;
+    this.activeNewArrivals = false;
     this.isDisplayProducts = true;
     this.isDisplayCatgories = false;
     this.isDisplaySubCatgories = false;
@@ -252,6 +300,9 @@ export class CreateOrderComponent implements OnInit, AfterViewInit {
   }
 
   loadSubCategories(item: any) {
+    this.selectedCategoryId = item.categoryId;
+    this.selectedSubCategoryId = null;
+    this.activeNewArrivals = false;
     this.isDisplayProducts = false;
     this.isDisplayCatgories = false;
     this.isDisplaySubCatgories = true;
@@ -558,6 +609,9 @@ export class CreateOrderComponent implements OnInit, AfterViewInit {
   }
 
   loadNewArrivals() {
+    this.selectedCategoryId = null;
+    this.selectedSubCategoryId = null;
+    this.activeNewArrivals = true;
     this.isDisplayProducts = true;
     this.isDisplayCatgories = false;
     this.isDisplaySubCatgories = false;
@@ -583,7 +637,9 @@ export class CreateOrderComponent implements OnInit, AfterViewInit {
   }
 
   onSearchChange() {
-
+    this.selectedCategoryId = null;
+    this.selectedSubCategoryId = null;
+    this.activeNewArrivals = false;
     this.isDisplayProducts = true;
     this.isDisplayCatgories = false;
     this.isDisplaySubCatgories = false;

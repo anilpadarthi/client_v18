@@ -1,11 +1,12 @@
-<div class="page-title">
+<div class="page-title report-page-shell">
   <h1>Download Reports</h1>
-  <span class="page-title__info"></span>
-  <mat-card class="cardWithShadow theme-card">
+  <span class="page-title__info">Review and analyze report data.</span>
+  <mat-card class="cardWithShadow theme-card report-filter-card">
     <mat-card-content>
       <div class="row">
         <div class="col-lg-3">
           <mat-form-field appearance="outline">
+            <mat-icon matPrefix aria-hidden="true">calendar_today</mat-icon>
             <mat-label>From Date</mat-label>
             <input matInput [matDatepicker]="fromPicker" [(ngModel)]="fromDate" placeholder="Choose From Date" />
             <mat-datepicker-toggle matIconSuffix [for]="fromPicker"></mat-datepicker-toggle>
@@ -14,6 +15,7 @@
         </div>
         <div class="col-lg-3">
           <mat-form-field appearance="outline">
+            <mat-icon matPrefix aria-hidden="true">calendar_today</mat-icon>
             <mat-label>To Date</mat-label>
             <input matInput [matDatepicker]="toPicker" [(ngModel)]="toDate" placeholder="Choose To Date" />
             <mat-datepicker-toggle matIconSuffix [for]="toPicker"></mat-datepicker-toggle>
@@ -22,6 +24,7 @@
         </div>
 
         <mat-form-field appearance="outline" class="col-lg-2">
+                    <mat-icon matPrefix aria-hidden="true">description</mat-icon>
                     <mat-label>Report Type</mat-label>
                     <mat-select [(ngModel)]="selectedReportType">
                         <mat-option value="">All</mat-option>
@@ -30,6 +33,7 @@
                 </mat-form-field>
 
         <mat-form-field appearance="outline" class="col-lg-3" *ngIf="isAdminOrManager">
+          <mat-icon matPrefix aria-hidden="true">groups</mat-icon>
           <mat-label>Agent</mat-label>
           <mat-select [(ngModel)]="selectedUserId" placeholder="Select Agent">
             <ngx-mat-select-search [formControl]="userFilterCtrl" placeholderLabel="Search here..."
@@ -43,11 +47,19 @@
         </mat-form-field>
 
         <div class="col-lg-3 col-xl-12 space-between-buttons">
-          <button mat-flat-button color="primary" (click)="onFilter()">Filter</button>
-          <button mat-flat-button color="primary" (click)="onClear()">Clear</button>
+          <button mat-flat-button color="primary" (click)="onFilter()">
+            <mat-icon>filter_alt</mat-icon> Filter
+          </button>
+          <button mat-flat-button color="primary" class="report-clear-button" (click)="onClear()">
+            <mat-icon>refresh</mat-icon> Clear
+          </button>
         </div>
       </div>
+    </mat-card-content>
+  </mat-card>
 
+  <mat-card class="cardWithShadow theme-card report-results-card">
+    <mat-card-content>
       <div *ngIf="resultList?.length > 0" class="table-responsive table-max-scroll example-container">
         <table mat-table [dataSource]="resultList" class="w-100 custom-table">
 

@@ -1,11 +1,16 @@
-<div class="page-title">
-    <h1>Network Usage Report</h1>
-    <span class="page-title__info"></span>
-    <mat-card class="cardWithShadow theme-card">
+<div class="page-title app-list-page app-list-page--single">
+    <header class="app-page-heading">
+        <div class="app-page-heading-icon" aria-hidden="true"><mat-icon>network_check</mat-icon></div>
+        <div class="app-page-heading-copy">
+            <h1>Network Usage Report</h1>
+            <p>Review and analyze network usage.</p>
+        </div>
+    </header>
+    <mat-card class="cardWithShadow theme-card app-list-filter-card">
         <mat-card-content>
-            <div class="row justify-content-between">
-                <mat-form-field appearance="outline" class="col-lg-3">
-                    <mat-label>Choose a Month</mat-label>
+            <div class="app-list-filter-grid">
+                <mat-form-field appearance="outline" class="app-list-field--search" subscriptSizing="dynamic">
+                    <mat-icon matPrefix aria-hidden="true">calendar_month</mat-icon>
                     <input matInput [(ngModel)]="selectedMonth" [matDatepicker]="monthPicker"
                         placeholder="Choose a Month" />
                     <mat-datepicker-toggle matIconSuffix [for]="monthPicker"></mat-datepicker-toggle>
@@ -13,11 +18,22 @@
                         (monthSelected)="chosenMonthHandler($event, monthPicker)" panelClass="month-picker">
                     </mat-datepicker>
                 </mat-form-field>
-                <div class="col-lg-9 space-between-buttons">
-                    <button mat-flat-button color="primary" (click)="onFilter()">Submit</button>
-                    <button mat-flat-button color="primary" (click)="onClear()">Clear</button>
+                <div class="app-list-actions">
+                    <button mat-flat-button type="button" class="app-action-button app-action-button--primary"
+                        (click)="onFilter()">
+                        <mat-icon aria-hidden="true">filter_alt</mat-icon> Submit
+                    </button>
+                    <button mat-flat-button type="button" class="app-action-button app-action-button--danger"
+                        (click)="onClear()">
+                        <mat-icon aria-hidden="true">refresh</mat-icon> Clear
+                    </button>
                 </div>
             </div>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card class="cardWithShadow theme-card app-list-results-card">
+        <mat-card-content>
             <p *ngIf="networkUsageList?.length > 0" class="info-msg">** Accounts are calculated from 1st to 1st **</p>
             <div *ngIf="networkUsageList?.length > 0" class="table-responsive table-max-scroll example-container ">
                 <table mat-table [dataSource]="networkUsageList" class="w-100 custom-table">
@@ -49,8 +65,12 @@
                     <tr mat-footer-row *matFooterRowDef="displayedColumns; sticky: true"></tr>
                 </table>
             </div>
-            <div class="zero-records p-b-8" *ngIf="networkUsageList?.length == 0"><img src="/assets/images/landingpage/background/no-records.svg" />
-                <span>No records found</span></div>
+            <div class="report-empty-state" *ngIf="networkUsageList?.length == 0" role="status">
+                <div class="report-empty-illustration" aria-hidden="true">
+                    <mat-icon>find_in_page</mat-icon>
+                </div>
+                <h2>No Records Found</h2>
+            </div>
         </mat-card-content>
     </mat-card>
 </div>

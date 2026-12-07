@@ -1,10 +1,11 @@
-<div class="page-title">
+<div class="page-title report-page-shell">
     <h1>Supplier Report</h1>
-    <span class="page-title__info"></span>
-    <mat-card class="cardWithShadow theme-card">
+    <span class="page-title__info">Review and analyze report data.</span>
+    <mat-card class="cardWithShadow theme-card report-filter-card">
         <mat-card-content>
             <div class="row justify-content-between">
                 <mat-form-field appearance="outline" class="col-lg-3">
+                    <mat-icon matPrefix aria-hidden="true">calendar_month</mat-icon>
                     <mat-label>Choose a Month</mat-label>
                     <input matInput [(ngModel)]="selectedMonth" [matDatepicker]="monthPicker"
                         placeholder="Choose a Month" />
@@ -15,6 +16,7 @@
                 </mat-form-field>
 
                 <mat-form-field appearance="outline" class="col-lg-3">
+                    <mat-icon matPrefix aria-hidden="true">local_shipping</mat-icon>
                     <mat-label>Supplier</mat-label>
                     <mat-select [(ngModel)]="selectedSupplierId" placeholder="Select Supplier">
                         <ngx-mat-select-search [formControl]="supplierFilterCtrl" placeholderLabel="Search here..."
@@ -28,10 +30,14 @@
                 </mat-form-field>
                 <div class="col-lg-6 space-between-buttons">
                     <button mat-flat-button color="primary" (click)="onFilter()">Submit</button>
-                    <button mat-flat-button color="primary" (click)="onClear()">Clear</button>
+                    <button mat-flat-button color="primary" class="report-clear-button" (click)="onClear()">Clear</button>
                 </div>
             </div>
+        </mat-card-content>
+    </mat-card>
 
+    <mat-card class="cardWithShadow theme-card report-results-card">
+        <mat-card-content>
             <p *ngIf="mergedDataSource?.length > 0" class="info-msg">** accounts are calculated from 1st of the Month to
                 end of the Month **
             </p>

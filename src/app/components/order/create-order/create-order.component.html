@@ -1,139 +1,149 @@
-<mat-toolbar class="topbar">
-    <div class="d-flex align-items-center">
-        <div class="branding" *ngIf="!isMobile">
-            <a href="/home">
-                <img src="./assets/images/logos/logo.png" class="align-middle m-2 leap-logo" alt="logo" />
-            </a>
-        </div>
-        <button mat-icon-button (click)="toggleSidebar()" *ngIf="isMobile">
-            <mat-icon>menu_open</mat-icon>
-        </button>
-        <button mat-icon-button (click)="toggleSidebar()" class="hamburg" *ngIf="!isMobile">
-            <mat-icon>menu_open</mat-icon>
-        </button>
+<div class="create-order-page">
+    <mat-sidenav-container class="mainWrapper storefront-layout">
+        <!-- Sidebar Navigation -->
+        <mat-sidenav #sidenav mode="side" opened class="sidebarNav storefront-sidebar">
+            <div class="dashboard-brand"><img class="brand-logo-icon" src="assets/images/logos/logo.png"
+                    alt="Leap-Tel logo">
+                <div class="brand-name-wrap"><span class="brand-name">Leap<span>-Tel</span></span><span
+                        class="brand-tagline">The Telco You Can Trust</span></div>
+            </div>
+            <h3 class="sidebar-title storefront-sidebar-title d-flex justify-content-between align-items-center">
+                <mat-icon aria-hidden="true">category</mat-icon>
+                <span>Categories</span>
+                <button class="sidebar-title__close-btn" mat-icon-button (click)="toggleSidebar()" *ngIf="isMobile">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </h3>
+            <div class="storefront-category-list">
+                <mat-accordion>
+                    <mat-expansion-panel [class.active-category]="activeNewArrivals">
+                        <!-- New Arrival Category -->
+                        <mat-expansion-panel-header (click)="loadNewArrivals()">
+                            <mat-panel-title>
+                                <mat-icon aria-hidden="true">auto_awesome</mat-icon>
+                                <span>New Arrivals</span>
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                    </mat-expansion-panel>
+                    <mat-expansion-panel *ngFor="let item of categories"
+                        [class.active-category]="selectedCategoryId === item.categoryId">
+                        <!-- Main Category -->
+                        <mat-expansion-panel-header (opened)="selectCategory(item.categoryId)">
+                            <mat-panel-title>
+                                <mat-icon aria-hidden="true">{{ getCategoryIcon(item.categoryName) }}</mat-icon>
+                                <span>{{ item.categoryName }}</span>
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
 
-        <mat-form-field class="custom-search d-none-xs" [style.margin-left]="'12px'" [style.flex-grow]="'1'"
-            [style.max-width]="'300px'">
-            <mat-icon matPrefix>search</mat-icon>
-            <input matInput placeholder="Search" [(ngModel)]="seachProduct" (change)="onSearchChange()"
-                (keyup.enter)="onSearchChange()" />
-            <button mat-icon-button matSuffix (click)="clearSearch()">
-                <mat-icon>close</mat-icon>
-            </button>
-        </mat-form-field>
-    </div>
-    <div class="end-sction d-flex align-items-center">
-        <span class="flex-1-auto"></span>
-        <button mat-button class="flex-row-button icon-custom" (click)="viewCart()">
-            <mat-icon>shopping_cart</mat-icon>
-            <span *ngIf="cartItems.length> 0" class="cart-items-count">{{ cartItems.length }}</span>
+                        <!-- Subcategories -->
+                        <div *ngIf="item.subCategories.length > 0">
+                            <div class="subcategory" *ngFor="let sub of item.subCategories">
+                                <a mat-button
+                                    [class.active-subcategory]="selectedSubCategoryId === sub.subCategoryId"
+                                    (click)="loadProducts(sub.categoryId,sub.subCategoryId)">
+                                    {{ sub.subCategoryName }}
+                                </a>
+                            </div>
+                        </div>
+                    </mat-expansion-panel>
+                </mat-accordion>
+            </div>
+        </mat-sidenav>
 
-        </button>
-
-        <button mat-flat-button color="primary" class="m-r-10" (click)="viewCart()">
-            Checkout <label style="color: red; font-weight: bold;"> (£{{ netTotal | number: '1.2-2'}}) </label>
-        </button>
-
-        <button mat-flat-button color="primary" class="m-r-10"
-            *ngIf=" isHideTemporarly && !isMobile && isAdmin && commissionAmount > 0 && requestType != 'B'"
-            (click)="viewCart()">
-            Commission Amount (£{{ commissionAmount | number: '1.2-2'}})
-        </button>
-
-        <button mat-flat-button color="primary" class="m-r-10"
-            *ngIf="!isMobile && commissionAmount > 0 && requestType == 'B' " (click)="viewCart()">
-            Bonus Amount (£{{ commissionAmount | number: '1.2-2'}})
-        </button>
-    </div>
-
-</mat-toolbar>
-
-
-<mat-sidenav-container class="mainWrapper">
-    <!-- Sidebar Navigation -->
-    <mat-sidenav #sidenav mode="side" opened class="sidebarNav">
-        <h3 class="sidebar-title d-flex justify-content-between align-items-center">
-            <span>Categories</span>
-            <button class="sidebar-title__close-btn" mat-icon-button (click)="toggleSidebar()" *ngIf="isMobile">
-                <mat-icon>close</mat-icon>
-            </button>
-        </h3>
-        <mat-accordion>
-            <mat-expansion-panel>
-                <!-- New Arrival Category -->
-                <mat-expansion-panel-header (click)="loadNewArrivals()">
-                    <mat-panel-title>
-                        New Arrivals
-                    </mat-panel-title>
-                </mat-expansion-panel-header>
-            </mat-expansion-panel>
-            <mat-expansion-panel *ngFor="let item of categories">
-                <!-- Main Category -->
-                <mat-expansion-panel-header>
-                    <mat-panel-title>
-                        {{ item.categoryName }}
-                    </mat-panel-title>
-                </mat-expansion-panel-header>
-
-                <!-- Subcategories -->
-                <div *ngIf="item.subCategories.length > 0">
-                    <div class="subcategory" *ngFor="let sub of item.subCategories">
-
-                        <a mat-button (click)="loadProducts(sub.categoryId,sub.subCategoryId)">
-                            <mat-icon>arrow_right</mat-icon>
-                            {{ sub.subCategoryName }}
-                        </a>
+        <!-- Main Content -->
+        <mat-sidenav-content class="contentWrapper storefront-content">
+            <mat-toolbar class="topbar storefront-toolbar">
+                <div class="storefront-toolbar-start">
+                    <button mat-icon-button class="storefront-menu-toggle" aria-label="Toggle categories"
+                        (click)="toggleSidebar()" *ngIf="isMobile">
+                        <mat-icon>menu</mat-icon>
+                    </button>
+                    <button mat-icon-button class="storefront-menu-toggle hamburg" aria-label="Toggle categories"
+                        (click)="toggleSidebar()" *ngIf="!isMobile">
+                        <mat-icon>menu</mat-icon>
+                    </button>
+                </div>
+                <div class="dashboard-search storefront-search" role="search">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input type="search" placeholder="Search products here..."
+                        aria-label="Search products" [(ngModel)]="seachProduct"
+                        (keyup.enter)="onSearchChange()" />
+                    <button type="button" aria-label="Search" (click)="onSearchChange()">
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </button>
+                    <button *ngIf="seachProduct" type="button" class="search-close"
+                        aria-label="Clear search" (click)="clearSearch()">
+                        <i class="bi bi-x-lg" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="end-sction d-flex align-items-center">
+                    <span class="flex-1-auto"></span>
+                    <button mat-button class="flex-row-button icon-custom storefront-cart-button" (click)="viewCart()">
+                        <mat-icon>shopping_cart</mat-icon>
+                        <span *ngIf="cartItems.length> 0" class="cart-items-count">{{ cartItems.length }}</span>
+                    </button>
+                    <button mat-flat-button color="primary" class="storefront-checkout-button" (click)="viewCart()">
+                        Checkout <label> (£{{ netTotal | number: '1.2-2' }})</label>
+                    </button>
+                </div>
+            </mat-toolbar>
+            <div *ngIf="isMainView" class="storefront-catalog-view">
+                <header class="storefront-page-heading" *ngIf="!isDisplayProductDetails">
+                    <span class="storefront-heading-icon" aria-hidden="true">
+                        <mat-icon>{{ isDisplayProducts ? 'inventory_2' : 'grid_view' }}</mat-icon>
+                    </span>
+                    <div>
+                        <h1>{{ isDisplayCatgories ? 'Product Categories' : isDisplaySubCatgories ? 'Explore
+                            Subcategories' : 'Our Products' }}</h1>
+                        <p>{{ isDisplayCatgories ? 'Explore our wide range of quality products' : isDisplaySubCatgories
+                            ? 'Choose a category to explore available products.' : 'Discover products selected for your
+                            shop.' }}</p>
                     </div>
-                </div>
-            </mat-expansion-panel>
-        </mat-accordion>
-    </mat-sidenav>
-
-    <!-- Main Content -->
-    <mat-sidenav-content class="contentWrapper">
-        <div *ngIf="isMainView">
-            <!-- Categories -->
-            <div class="row" *ngIf="isDisplayCatgories">
-                <div class="col-sm-6 col-lg-3">
-                    <mat-card class="productcard overflow-hidden" (click)="loadNewArrivals()">
-                        <img src="/assets/images/logos/NewArrivals.jpg" alt="imgSrc" class="w-100 product-image"
+                </header>
+                <!-- Categories -->
+                <div class="storefront-card-grid" *ngIf="isDisplayCatgories">
+                    <mat-card class="productcard storefront-category-card" (click)="loadNewArrivals()">
+                        <img src="/assets/images/logos/NewArrivals.jpg" alt="New arrivals"
+                            class="storefront-category-image" mat-card-image />
+                        <div class="storefront-category-footer">
+                            <span class="storefront-category-icon"><mat-icon>auto_awesome</mat-icon></span>
+                            <h3>New Arrivals</h3>
+                            <span class="storefront-category-arrow"><mat-icon>arrow_forward</mat-icon></span>
+                        </div>
+                    </mat-card>
+                    <mat-card class="productcard storefront-category-card" *ngFor="let item of categories"
+                        (click)="loadSubCategories(item)">
+                        <img src="{{ item.image }}" alt="{{ item.categoryName }}" class="storefront-category-image"
                             mat-card-image />
-                        <h3 class="product-title">
-                            New Arrivals
-                        </h3>
+                        <div class="storefront-category-footer">
+                            <span class="storefront-category-icon"><mat-icon>category</mat-icon></span>
+                            <h3>{{ item.categoryName }}</h3>
+                            <span class="storefront-category-arrow"><mat-icon>arrow_forward</mat-icon></span>
+                        </div>
                     </mat-card>
                 </div>
-                <div class="col-sm-6 col-lg-3" *ngFor="let item of categories">
-                    <mat-card class="productcard overflow-hidden" (click)="loadSubCategories(item)">
-                        <img src="{{ item.image }}" alt="imgSrc" class="w-100 product-image" mat-card-image />
-                        <h3 class="product-title">
-                            {{ item.categoryName }}
-                        </h3>
-                    </mat-card>
-                </div>
-            </div>
-            <!-- Sub-Categories -->
-            <div class="row" *ngIf="isDisplaySubCatgories">
-                <div class="col-sm-6 col-lg-3" *ngFor="let item of subCategories">
-                    <mat-card class="productcard overflow-hidden"
+                <!-- Sub-Categories -->
+                <div class="storefront-card-grid" *ngIf="isDisplaySubCatgories">
+                    <mat-card class="productcard storefront-category-card" *ngFor="let item of subCategories"
                         (click)="loadProducts(item.categoryId, item.subCategoryId)">
-                        <img src="{{ item.image }}" alt="imgSrc" class="w-100 product-image" mat-card-image />
-                        <h3 class="product-title">
-                            {{ item.subCategoryName }}
-                        </h3>
+                        <img src="{{ item.image }}" alt="{{ item.subCategoryName }}" class="storefront-category-image"
+                            mat-card-image />
+                        <div class="storefront-category-footer">
+                            <span class="storefront-category-icon"><mat-icon>inventory_2</mat-icon></span>
+                            <h3>{{ item.subCategoryName }}</h3>
+                            <span class="storefront-category-arrow"><mat-icon>arrow_forward</mat-icon></span>
+                        </div>
                     </mat-card>
                 </div>
-            </div>
-            <!-- Products -->
-            <div class="row" *ngIf="isDisplayProducts">
-                <div class="col-sm-6 col-lg-3" *ngFor="let item of products">
-                    <mat-card class="productcard overflow-hidden">
-                        <img src="{{ item.productImage }}" alt="imgSrc" class="w-100 product-image" mat-card-image
-                            (click)="viewProductDetails(item)" />
+                <!-- Products -->
+                <div class="storefront-card-grid" *ngIf="isDisplayProducts">
+                    <mat-card class="productcard storefront-product-card" *ngFor="let item of products">
+                        <img src="{{ item.productImage }}" alt="{{ item.productName }}" class="storefront-product-image"
+                            mat-card-image (click)="viewProductDetails(item)" />
                         <h3 class="product-title text-center" title="{{item.productName}}"> {{
                             item.productName }}
                         </h3>
-                        <div class="w-100 d-flex justify-content-between">
+                        <div class="storefront-product-pricing">
                             <p class="product-code"> {{ item.productCode }}</p>
                             <p class="sale-price text-right">
                                 <ng-container *ngIf="item.hasPriceStructure; else normalPrice">
@@ -146,8 +156,8 @@
                                 </ng-template>
                             </p>
                         </div>
-                        <div class="d-flex">
-                            <div class="d-flex quantity-container">
+                        <div class="storefront-product-controls">
+                            <div class="d-flex quantity-container storefront-quantity-container">
                                 <button mat-icon-button color="primary" (click)="decreaseQuantity(item)">
                                     <mat-icon>remove</mat-icon>
                                 </button>
@@ -164,145 +174,175 @@
                     </mat-card>
                 </div>
             </div>
-        </div>
 
-        <div *ngIf="isCartView">
-            <h2>Cart Items</h2>
-            <mat-card class="m-t-12" *ngIf="cartItems.length > 0">
-                <div class="table-responsive table-max-scroll example-container">
-                    <table mat-table [dataSource]="cartItems" class="w-100 custom-table">
-                        <ng-container matColumnDef="productName">
-                            <th mat-header-cell *matHeaderCellDef>Name</th>
-                            <td mat-cell *matCellDef="let element">
-                                {{ element.productName }}
-                            </td>
-                            <td mat-footer-cell *matFooterCellDef></td>
-                        </ng-container>
-                        <ng-container matColumnDef="productCode">
-                            <th mat-header-cell *matHeaderCellDef>Code</th>
-                            <td mat-cell *matCellDef="let element">
-                                {{ element.productCode }}
-                            </td>
-                            <td mat-footer-cell *matFooterCellDef></td>
-                        </ng-container>
-                        <ng-container matColumnDef="quantity" class="text-center">
-                            <th mat-header-cell *matHeaderCellDef>Quantity</th>
-                            <td mat-cell *matCellDef="let element" class="text-center">
-                                <input type="number" min="1" matInput #quantityInput class="item-qty"
-                                    value="{{ element.qty }}"
-                                    (change)="updateCartItemQuantity(element,quantityInput.value)" />
-                            </td>
-                            <td mat-footer-cell *matFooterCellDef></td>
-                        </ng-container>
-                        <ng-container matColumnDef="salePrice">
-                            <th mat-header-cell *matHeaderCellDef>Price</th>
-                            <td mat-cell *matCellDef="let element">
-                                £{{ element.salePrice | number: '1.2-2' }}
-                            </td>
-                            <td mat-footer-cell *matFooterCellDef>Sub Total</td>
-                        </ng-container>
+            <div *ngIf="isCartView" class="storefront-cart-view">
+                <header class="storefront-page-heading">
+                    <span class="storefront-heading-icon" aria-hidden="true"><mat-icon>shopping_bag</mat-icon></span>
+                    <div>
+                        <h1>Cart Items</h1>
+                        <p>Review your order before checkout.</p>
+                    </div>
+                </header>
+                <mat-card class="m-t-12 storefront-cart-items-card" *ngIf="cartItems.length > 0">
+                    <div class="table-responsive table-max-scroll example-container">
+                        <table mat-table [dataSource]="cartItems" class="w-100 custom-table storefront-cart-table">
+                            <ng-container matColumnDef="productName">
+                                <th mat-header-cell *matHeaderCellDef>Product</th>
+                                <td mat-cell *matCellDef="let element" class="cart-product-cell">
+                                    <div class="cart-product-content">
+                                        <img *ngIf="element.productImage" [src]="element.productImage"
+                                            [alt]="element.productName" class="cart-product-image">
+                                        <span class="cart-product-name" [title]="element.productName">
+                                            {{ element.productName }}
+                                        </span>
+                                    </div>
+                                </td>
+                                <td mat-footer-cell *matFooterCellDef></td>
+                            </ng-container>
+                            <ng-container matColumnDef="productCode">
+                                <th mat-header-cell *matHeaderCellDef>Code</th>
+                                <td mat-cell *matCellDef="let element">
+                                    {{ element.productCode }}
+                                </td>
+                                <td mat-footer-cell *matFooterCellDef></td>
+                            </ng-container>
+                            <ng-container matColumnDef="quantity" class="text-center">
+                                <th mat-header-cell *matHeaderCellDef>Quantity</th>
+                                <td mat-cell *matCellDef="let element" class="text-center">
+                                    <div class="cart-quantity-control">
+                                        <button mat-icon-button type="button" aria-label="Decrease quantity"
+                                            (click)="decreaseQuantity(element)">
+                                            <mat-icon>remove</mat-icon>
+                                        </button>
+                                        <input type="number" min="1" matInput #quantityInput class="item-qty"
+                                            [value]="element.qty"
+                                            (change)="updateCartItemQuantity(element,quantityInput.value)" />
+                                        <button mat-icon-button type="button" aria-label="Increase quantity"
+                                            (click)="increaseQuantity(element)">
+                                            <mat-icon>add</mat-icon>
+                                        </button>
+                                    </div>
+                                </td>
+                                <td mat-footer-cell *matFooterCellDef></td>
+                            </ng-container>
+                            <ng-container matColumnDef="salePrice">
+                                <th mat-header-cell *matHeaderCellDef>Unit Price</th>
+                                <td mat-cell *matCellDef="let element">
+                                    £{{ element.salePrice | number: '1.2-2' }}
+                                </td>
+                                <td mat-footer-cell *matFooterCellDef>Sub Total</td>
+                            </ng-container>
 
-                        <ng-container matColumnDef="netAmount">
-                            <th mat-header-cell *matHeaderCellDef>Item Total</th>
-                            <td mat-cell *matCellDef="let element">
-                                £{{ element.netAmount | number: '1.2-2' }}
-                            </td>
-                            <td mat-footer-cell *matFooterCellDef> £{{ netTotal | number: '1.2-2'}} </td>
-                        </ng-container>
+                            <ng-container matColumnDef="netAmount">
+                                <th mat-header-cell *matHeaderCellDef>Item Total</th>
+                                <td mat-cell *matCellDef="let element">
+                                    £{{ element.netAmount | number: '1.2-2' }}
+                                </td>
+                                <td mat-footer-cell *matFooterCellDef> £{{ netTotal | number: '1.2-2'}} </td>
+                            </ng-container>
 
-                        <!-- <ng-container matColumnDef="total">
+                            <!-- <ng-container matColumnDef="total">
                             <th mat-header-cell *matHeaderCellDef>Total</th>
                             <td mat-cell *matCellDef="let element">
                                 £{{ (element.netAmount + element.vatAmount) | number: '1.2-2' }}
                             </td>
                             <td mat-footer-cell *matFooterCellDef> £{{ subTotal | number: '1.2-2'}} </td>
                         </ng-container> -->
-                        <ng-container matColumnDef="action">
-                            <th mat-header-cell *matHeaderCellDef></th>
-                            <td mat-cell *matCellDef="let element" class="action-link">
-                                <a class="m-r-10 cursor-pointer" (click)="removeCartItem(element)">
-                                    <mat-icon>delete</mat-icon>
-                                </a>
-                            </td>
-                            <td mat-footer-cell *matFooterCellDef></td>
-                        </ng-container>
-                        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
-                        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-                        <tr mat-footer-row *matFooterRowDef="displayedColumns; sticky: true"></tr>
-                    </table>
-                </div>
-            </mat-card>
-
-            <div class="order-summary-card mat-elevation-z2 p-3">
-                <h2 class="summary-title">Order Summary</h2>
-
-                <div class="table-responsive">
-                    <table class="order-summary-table w-100">
-                        <tbody>
-                            <tr>
-                                <td class="label small text-muted">Sub Total</td>
-                                <td class="value text-right">£{{ netTotal | number : "1.2-2" }}</td>
-                            </tr>
-                            <tr>
-                                <td class="label small text-muted">Delivery Charges</td>
-                                <td class="value text-right">£{{ deliveryCharges | number : "1.2-2" }}</td>
-                            </tr>
-                            <tr>
-                                <td class="label small text-muted">Gross Total</td>
-                                <td class="value text-right">£{{ (netTotal + deliveryCharges) | number : "1.2-2" }}</td>
-                            </tr>
-                            <tr>
-                                <td class="label small text-muted">VAT ({{ vatPercentage }}%)</td>
-                                <td class="value text-right">£{{ totalVatAmount | number : "1.2-2" }}</td>
-                            </tr>
-
-                            <tr *ngIf="isAdmin && discountAmount > 0">
-                                <td class="label small text-muted">Discount ({{ discountPercentage }})</td>
-                                <td class="value text-right text-danger">- £{{ discountAmount | number : "1.2-2" }}</td>
-                            </tr>
-
-                            <tr *ngIf="isAdmin">
-                                <td class="label small text-muted">Discount (%)</td>
-                                <td class="value text-right">
-                                    <input type="number" matInput class="item-qty" style="max-width:120px; width:100%"
-                                        [(ngModel)]="discountPercentage" (change)="updateCalculations()">
+                            <ng-container matColumnDef="action">
+                                <th mat-header-cell *matHeaderCellDef>Actions</th>
+                                <td mat-cell *matCellDef="let element" class="action-link">
+                                    <a class="m-r-10 cursor-pointer" (click)="removeCartItem(element)">
+                                        <mat-icon>delete</mat-icon>
+                                    </a>
                                 </td>
-                            </tr>
+                                <td mat-footer-cell *matFooterCellDef></td>
+                            </ng-container>
+                            <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+                            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+                            <tr mat-footer-row *matFooterRowDef="displayedColumns; sticky: true"></tr>
+                        </table>
+                    </div>
+                </mat-card>
 
-                            <tr class="grand-row">
-                                <td class="label h6">Grand Total</td>
-                                <td class="value text-right h5 font-weight-bold">£{{ grandTotal | number : "1.2-2" }}
-                                </td>
-                            </tr>
+                <div class="order-summary-card mat-elevation-z2 p-3">
+                    <h2 class="summary-title">
+                        <span class="summary-title-icon" aria-hidden="true"><mat-icon>shopping_bag</mat-icon></span>
+                        Order Summary
+                    </h2>
 
-                            <tr *ngIf="isHideTemporarly && commissionAmount > 0 && isAdmin && requestType == 'COD'">
-                                <td colspan="2">
-                                    <mat-form-field appearance="outline" class="w-100">
-                                        <mat-label>Wallet Commission</mat-label>
-                                        <mat-select placeholder="Select Commission Cheque"
-                                            (selectionChange)="onChequeNumberChange($event)">
-                                            <mat-option [value]="null">-Select-</mat-option>
-                                            <mat-option *ngFor="let item of availableCommissionChequeNumbers"
-                                                [value]="item.id">{{item.id}} - £{{ item.name }}</mat-option>
-                                        </mat-select>
-                                    </mat-form-field>
-                                </td>
-                            </tr>
+                    <div class="order-summary-table-wrap">
+                        <table class="order-summary-table w-100">
+                            <tbody>
+                                <tr>
+                                    <td class="label small text-muted">Sub Total</td>
+                                    <td class="value text-right">£{{ netTotal | number : "1.2-2" }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="label small text-muted">Delivery Charges</td>
+                                    <td class="value text-right">£{{ deliveryCharges | number : "1.2-2" }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="label small text-muted">Gross Total</td>
+                                    <td class="value text-right">£{{ (netTotal + deliveryCharges) | number : "1.2-2" }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="label small text-muted">VAT ({{ vatPercentage }}%)</td>
+                                    <td class="value text-right">£{{ totalVatAmount | number : "1.2-2" }}</td>
+                                </tr>
 
-                            <tr *ngIf="requestType == 'COD'">
-                                <td colspan="2">
-                                    <mat-form-field appearance="outline" class="w-100">
-                                        <mat-label>Payment Method</mat-label>
-                                        <mat-select [(ngModel)]="selectedPaymentMethodId" (selectionChange)="onPaymentMethodChange($event)" [disabled]="userRole == 'Retailer'">
-                                            <mat-option [value]="null">All</mat-option>
-                                            <mat-option *ngFor="let subCategory of paymentMethodLookup"
-                                                [value]="subCategory.id">{{subCategory.name}}</mat-option>
-                                        </mat-select>
-                                    </mat-form-field>
-                                </td>
-                            </tr>
+                                <tr *ngIf="isAdmin && discountAmount > 0">
+                                    <td class="label small text-muted">Discount ({{ discountPercentage }})</td>
+                                    <td class="value text-right text-danger">- £{{ discountAmount | number : "1.2-2" }}
+                                    </td>
+                                </tr>
 
-                            <!-- <tr *ngIf="isEditAddress">
+                                <tr *ngIf="isAdmin">
+                                    <td class="label small text-muted">Discount (%)</td>
+                                    <td class="value text-right">
+                                        <input type="number" matInput class="item-qty"
+                                            style="max-width:120px; width:100%" [(ngModel)]="discountPercentage"
+                                            (change)="updateCalculations()">
+                                    </td>
+                                </tr>
+
+                                <tr class="grand-row">
+                                    <td class="label h6">Grand Total</td>
+                                    <td class="value text-right h5 font-weight-bold">£{{ grandTotal | number : "1.2-2"
+                                        }}
+                                    </td>
+                                </tr>
+
+                                <tr *ngIf="isHideTemporarly && commissionAmount > 0 && isAdmin && requestType == 'COD'">
+                                    <td colspan="2">
+                                        <mat-form-field appearance="outline" class="w-100">
+                                            <mat-label>Wallet Commission</mat-label>
+                                            <mat-select placeholder="Select Commission Cheque"
+                                                (selectionChange)="onChequeNumberChange($event)">
+                                                <mat-option [value]="null">-Select-</mat-option>
+                                                <mat-option *ngFor="let item of availableCommissionChequeNumbers"
+                                                    [value]="item.id">{{item.id}} - £{{ item.name }}</mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </td>
+                                </tr>
+
+                                <tr *ngIf="requestType == 'COD'">
+                                    <td colspan="2">
+                                        <mat-form-field appearance="outline" class="w-100">
+                                            <mat-label>Payment Method</mat-label>
+                                            <mat-select [(ngModel)]="selectedPaymentMethodId"
+                                                (selectionChange)="onPaymentMethodChange($event)"
+                                                [disabled]="userRole == 'Retailer'">
+                                                <mat-option [value]="null">All</mat-option>
+                                                <mat-option *ngFor="let subCategory of paymentMethodLookup"
+                                                    [value]="subCategory.id">{{subCategory.name}}</mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </td>
+                                </tr>
+
+                                <!-- <tr *ngIf="isEditAddress">
                                 <td colspan="2">
                                     <div class="row address-details">
                                         <mat-form-field appearance="outline" class="w-100">
@@ -325,35 +365,41 @@
                                     </div>
                                 </td>
                             </tr> -->
-                            <tr>
-                                <td colspan="2">
-                                    <div class="float-right">
-                                        <button mat-flat-button color="warn" class="mr-2" (click)="editAddress()">Verify
-                                            Shop</button>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div class="col-lg-12 m-t-12">
-                    <div class=" space-between-buttons">
-                        <button mat-stroked-button color="primary" (click)="continueShopping()">Continue
-                            Shopping</button>
-                        <button mat-flat-button color="primary" *ngIf="isAddressUpdated" (click)="createOrder()">
+                                <tr class="summary-verify-row">
+                                    <td colspan="2">
+                                        <button mat-stroked-button color="warn" class="summary-verify-button"
+                                            (click)="editAddress()">
+                                            <mat-icon>check_circle_outline</mat-icon>
+                                            Verify Shop
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="summary-actions">
+                        <button mat-flat-button color="primary" class="summary-place-order-button"
+                            *ngIf="isAddressUpdated" (click)="createOrder()">
+                            <mat-icon>shopping_cart</mat-icon>
                             Place Order
                         </button>
-                    </div>
 
+                    </div>
                 </div>
+
+                <div class="storefront-cart-actions">
+                    <button mat-stroked-button color="primary" (click)="continueShopping()">
+                        <mat-icon>arrow_back</mat-icon>
+                        Continue Shopping
+                    </button>
+                </div>
+
             </div>
 
-
-        </div>
-
-        <div *ngIf="isDisplayProductDetails">
-            <app-product-detail [selectedProduct]="selectedProduct" (notifyParent)="addToCart($event)"
-                (backToList)="onBackFromDetails()"></app-product-detail>
-        </div>
-    </mat-sidenav-content>
-</mat-sidenav-container>
+            <div *ngIf="isDisplayProductDetails" class="storefront-product-details-view">
+                <app-product-detail [selectedProduct]="selectedProduct" (notifyParent)="addToCart($event)"
+                    (backToList)="onBackFromDetails()"></app-product-detail>
+            </div>
+        </mat-sidenav-content>
+    </mat-sidenav-container>
+</div>

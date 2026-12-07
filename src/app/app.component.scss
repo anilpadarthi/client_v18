@@ -15,22 +15,45 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 132px;
-  min-height: 132px;
-  gap: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+  min-width: 156px;
+  min-height: 166px;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
-.loading-spinner {
-  --mdc-circular-progress-active-indicator-color: #c90a15;
+.loading-logo-spinner {
+  display: block;
+  width: 116px;
+  height: 116px;
+  object-fit: contain;
+  animation: loading-logo-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes loading-logo-pulse {
+  0%, 100% {
+    transform: scale(.94);
+    opacity: .84;
+  }
+
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-logo-spinner {
+    animation: none;
+  }
 }
 
 .loading-text {
-  color: #343a40;
+  color: #fff;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.2px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
 }

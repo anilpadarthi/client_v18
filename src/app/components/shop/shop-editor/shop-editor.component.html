@@ -1,23 +1,30 @@
-<div class="page-title">
-    <h1>{{ shopId != null ? 'Edit Shop' : 'Create Shop' }}</h1>
-    <span class="page-title__info"></span>
+<div class="editor-page">
+    <header class="editor-page-heading">
+        <span class="editor-heading-icon" aria-hidden="true"><mat-icon>storefront</mat-icon></span>
+        <div>
+            <h1>{{ shopId != null ? 'Edit Shop' : 'Create Shop' }}</h1>
+            <p>Manage shop, contact and delivery details.</p>
+        </div>
+    </header>
     <form [formGroup]="shopForm" (ngSubmit)="onSave()">
-        <mat-card class="cardWithShadow theme-card section-card">
-            <mat-card-title class="section-title">Basic Details</mat-card-title>
+        <mat-card class="editor-card">
+            <mat-card-title class="editor-section-title">Basic Details</mat-card-title>
             <mat-card-content>
-                <div class="row">
-                    <div class="col-lg-12">
-                        <div class="d-flex align-items-center m-b-16">
-                            <img *ngIf="shopImagePreview" [src]="shopImagePreview" class="rounded-image"
+                <div class="editor-fields-grid">
+                    <div class="editor-image-upload-row">
+                            <img *ngIf="shopImagePreview" [src]="shopImagePreview" class="editor-image-preview"
                                 alt="Shop Image Preview" />
-                            <button mat-flat-button color="primary" type="button" class="m-l-16 input-file-button">
-                                <input type="file" accept="image/*" (change)="imageUpload($event)" />
-                            </button>
-                        </div>
+                            <label class="editor-upload-button" for="shopImageFile">
+                                <mat-icon>upload</mat-icon> Choose Image
+                            </label>
+                            <input id="shopImageFile" class="editor-hidden-file" type="file" accept="image/*"
+                                (change)="imageUpload($event)">
+                            <span class="editor-file-hint">JPG, PNG</span>
                     </div>
 
-                    <mat-form-field appearance="outline" class="col-lg-6">
+                    <mat-form-field appearance="outline">
                         <mat-label>Area</mat-label>
+                        <mat-icon matPrefix>map</mat-icon>
                         <mat-select formControlName="areaId" placeholder="Select Area">
                             <ngx-mat-select-search [formControl]="areaFilterCtrl" placeholderLabel="Search here..."
                                 noEntriesFoundLabel="No matching found">
@@ -32,8 +39,9 @@
                         </mat-error>
                     </mat-form-field>
 
-                    <mat-form-field appearance="outline" class="col-lg-6">
+                    <mat-form-field appearance="outline">
                         <mat-label>Post Code </mat-label>
+                        <mat-icon matPrefix>location_on</mat-icon>
                         <input type="text" matInput formControlName="postCode" [matAutocomplete]="autoPostCode"
                             placeholder="e.g., E1, SW1A" />
                         <mat-autocomplete #autoPostCode="matAutocomplete">
@@ -45,8 +53,9 @@
                             Post code is required
                         </mat-error>
                     </mat-form-field>
-                    <mat-form-field appearance="outline" class="col-lg-12">
-                        <mat-label>Pick Address From Here <span class="required"></span></mat-label>
+                    <mat-form-field appearance="outline" class="editor-field--full">
+                        <mat-label>Pick Address From Here</mat-label>
+                        <mat-icon matPrefix>search</mat-icon>
                         <input matInput formControlName="searchAddress" type="text"
                             (click)="populatePostCodeAddressList()" [matAutocomplete]="autoCompleteAddress"
                             placeholder="Pick address from here.." />
@@ -58,29 +67,33 @@
                         </mat-autocomplete>
                     </mat-form-field>
 
-                    <mat-form-field appearance="outline" class="col-lg-6">
-                        <mat-label>Shop Name <span class="required"></span></mat-label>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Shop Name</mat-label>
+                        <mat-icon matPrefix>storefront</mat-icon>
                         <input matInput formControlName="shopName" required />
                         <mat-error *ngIf="shopForm.get('shopName')?.hasError('required')">
                             Shop name is required
                         </mat-error>
                     </mat-form-field>
 
-                    <mat-form-field appearance="outline" class="col-lg-6" *ngIf="isAdmin">
+                    <mat-form-field appearance="outline" *ngIf="isAdmin">
                         <mat-label>Password</mat-label>
+                        <mat-icon matPrefix>lock_outline</mat-icon>
                         <input matInput formControlName="password" />
                     </mat-form-field>
 
-                    <mat-form-field appearance="outline" class="col-lg-3">
+                    <mat-form-field appearance="outline">
                         <mat-label>Shop Owner Name</mat-label>
+                        <mat-icon matPrefix>person_outline</mat-icon>
                         <input matInput formControlName="shopOwnerName" />
                         <mat-error *ngIf="shopForm.get('shopOwnerName')?.hasError('required')">
                             Shop owner name is required
                         </mat-error>
                     </mat-form-field>
 
-                    <mat-form-field appearance="outline" class="col-lg-3">
+                    <mat-form-field appearance="outline">
                         <mat-label>Shop Email</mat-label>
+                        <mat-icon matPrefix>mail_outline</mat-icon>
                         <input matInput type="email" formControlName="shopEmail" />
                         <mat-error *ngIf="shopForm.get('shopEmail')?.hasError('required')">
                             Shop email is required
@@ -90,8 +103,9 @@
                         </mat-error>
                     </mat-form-field>
 
-                    <mat-form-field appearance="outline" class="col-lg-3">
+                    <mat-form-field appearance="outline">
                         <mat-label>Shop Phone</mat-label>
+                        <mat-icon matPrefix>phone</mat-icon>
                         <input matInput formControlName="shopPhone" type="tel" inputmode="numeric" maxlength="20"
                             (input)="onPhoneInput($event, shopForm.get('shopPhone'))" />
                         <mat-error *ngIf="shopForm.get('shopPhone')?.hasError('required')">
@@ -102,16 +116,18 @@
                         </mat-error>
                     </mat-form-field>
 
-                    <mat-form-field appearance="outline" class="col-lg-3">
+                    <mat-form-field appearance="outline">
                         <mat-label>City</mat-label>
+                        <mat-icon matPrefix>location_city</mat-icon>
                         <input matInput formControlName="city" />
                         <mat-error *ngIf="shopForm.get('city')?.hasError('required')">
                             City is required
                         </mat-error>
                     </mat-form-field>
 
-                    <mat-form-field appearance="outline" class="col-lg-3">
+                    <mat-form-field appearance="outline">
                         <mat-label>Payment Method</mat-label>
+                        <mat-icon matPrefix>payments</mat-icon>
                         <mat-select formControlName="paymentMode">
                             <mat-option value="Cash">Cash</mat-option>
                             <mat-option value="Cheque">Cheque</mat-option>
@@ -122,105 +138,122 @@
                         </mat-select>
                     </mat-form-field>
 
-                    <mat-form-field appearance="outline" class="col-lg-3">
+                    <mat-form-field appearance="outline">
                         <mat-label>Payable Name</mat-label>
+                        <mat-icon matPrefix>account_balance_wallet</mat-icon>
                         <input matInput formControlName="payableName" />
                     </mat-form-field>
 
-                    <mat-form-field appearance="outline" class="col-lg-3">
+                    <mat-form-field appearance="outline">
                         <mat-label>Topup SystemId</mat-label>
+                        <mat-icon matPrefix>sim_card</mat-icon>
                         <input matInput type="tel" formControlName="topupSystemId" />
                     </mat-form-field>
-                    <mat-form-field appearance="outline" class="col-lg-3">
+                    <mat-form-field appearance="outline">
                         <mat-label>Vat No </mat-label>
+                        <mat-icon matPrefix>receipt_long</mat-icon>
                         <input matInput formControlName="vatNumber" />
                     </mat-form-field>
 
 
-                    <mat-form-field appearance="outline" class="col-lg-3">
+                    <mat-form-field appearance="outline">
                         <mat-label>Competitor</mat-label>
+                        <mat-icon matPrefix>compare_arrows</mat-icon>
                         <input matInput type="tel" formControlName="competitor" />
                     </mat-form-field>
 
-                    <mat-form-field appearance="outline" class="col-lg-3">
+                    <mat-form-field appearance="outline">
                         <mat-label>Language</mat-label>
+                        <mat-icon matPrefix>translate</mat-icon>
                         <input matInput formControlName="language" />
                     </mat-form-field>
 
-                    <mat-form-field appearance="outline" class="col-lg-3">
+                    <mat-form-field appearance="outline">
                         <mat-label>Agent Name</mat-label>
+                        <mat-icon matPrefix>person</mat-icon>
                         <input matInput formControlName="agentName" readonly />
                     </mat-form-field>
 
 
-                    <mat-form-field appearance="outline" class="col-lg-12">
+                    <mat-form-field appearance="outline" class="editor-field--full">
                         <mat-label>Address Line 1 </mat-label>
+                        <mat-icon matPrefix>home</mat-icon>
                         <textarea matInput formControlName="addressLine1" rows="3"></textarea>
                         <mat-error *ngIf="shopForm.get('addressLine1')?.hasError('required')">
                             Address line 1 is required
                         </mat-error>
                     </mat-form-field>
 
-                    <mat-form-field appearance="outline" class="col-lg-6">
+                    <mat-form-field appearance="outline">
                         <mat-label>Address Line 2 </mat-label>
+                        <mat-icon matPrefix>home</mat-icon>
                         <textarea matInput formControlName="addressLine2" rows="5"></textarea>
                     </mat-form-field>
 
-                    <mat-form-field appearance="outline" class="col-lg-6">
+                    <mat-form-field appearance="outline">
                         <mat-label>Delivery Instructions</mat-label>
+                        <mat-icon matPrefix>local_shipping</mat-icon>
                         <textarea matInput formControlName="deliveryInstructions" rows="5"></textarea>
                     </mat-form-field>
 
 
-                    <mat-form-field appearance="outline" class="col-lg-6">
+                    <mat-form-field appearance="outline">
                         <mat-label>Latitude</mat-label>
+                        <mat-icon matPrefix>my_location</mat-icon>
                         <input matInput type="tel" formControlName="latitude" />
                     </mat-form-field>
-                    <mat-form-field appearance="outline" class="col-lg-6">
+                    <mat-form-field appearance="outline">
                         <mat-label>Longitude </mat-label>
+                        <mat-icon matPrefix>location_on</mat-icon>
                         <input matInput formControlName="longitude" />
                     </mat-form-field>
 
-                    <mat-form-field appearance="outline" class="col-lg-12">
+                    <mat-form-field appearance="outline" class="editor-field--full">
                         <mat-label>Comments</mat-label>
+                        <mat-icon matPrefix>comment</mat-icon>
                         <textarea matInput formControlName="comments" rows="5"></textarea>
                     </mat-form-field>
 
-                    <mat-checkbox class="col-lg-4" formControlName="isMobileShop">Mobile Shop</mat-checkbox>
-                    <mat-checkbox class="col-lg-4" *ngIf="isAdmin" formControlName="byPassCommissionCheque">Bypass
-                        Commission Cheque</mat-checkbox>
-                    <mat-checkbox class="col-lg-4" *ngIf="isAdmin" formControlName="byPassBonusRedemption">Bypass Bonus
-                        Redemption</mat-checkbox>
-                    <div class="col-lg-10">
-                        <button *ngIf=" !hasMobilShopCommission && !hasPendingCommissionRequest && shopId" mat-flat-button color="primary" type="button"
-                            class="m-r-10"
+                    <div class="editor-checkbox-row">
+                        <mat-checkbox formControlName="isMobileShop">Mobile Shop</mat-checkbox>
+                        <mat-checkbox *ngIf="isAdmin" formControlName="byPassCommissionCheque">
+                            Bypass Commission Cheque
+                        </mat-checkbox>
+                        <mat-checkbox *ngIf="isAdmin" formControlName="byPassBonusRedemption">
+                            Bypass Bonus Redemption
+                        </mat-checkbox>
+                    </div>
+                    <div class="editor-field--full">
+                        <button *ngIf="!hasMobilShopCommission && !hasPendingCommissionRequest && shopId"
+                            mat-stroked-button color="primary" type="button"
                             (click)="requestToMobileShopCommissionChange()">
-                             Request Mobile Shop Commission
+                            Request Mobile Shop Commission
                         </button>
-                        <p *ngIf="hasPendingCommissionRequest && shopId" class="warning-text"> (*) A commission change request is under review.
-                            </p>
+                        <p *ngIf="hasPendingCommissionRequest && shopId" class="warning-text">
+                            (*) A commission change request is under review.
+                        </p>
                     </div>
 
                 </div>
             </mat-card-content>
         </mat-card>
-        <!-- Education Details Section -->
-        <mat-card class="cardWithShadow theme-card section-card m-t-16">
-            <mat-card-title class="section-title">Contacts</mat-card-title>
-            <mat-card-content>
-                <div class="row">
-                    <div class="col-lg-12 text-right m-b-16">
-                        <button mat-flat-button color="primary" type="button" (click)="addContact()">
-                            <mat-icon>add</mat-icon> Add Contact
-                        </button>
-                    </div>
+        <mat-card class="editor-card">
+            <mat-card-title class="editor-card-title-row">
+                <div>
+                    <h2 class="editor-section-title">Contacts</h2>
+                    <p class="editor-card-description">Add the people to contact for this shop.</p>
                 </div>
-
-                <div *ngIf="shopContacts.controls">
+                <button type="button" mat-stroked-button color="primary" (click)="addContact()">
+                    <mat-icon>add</mat-icon> Add Contact
+                </button>
+            </mat-card-title>
+            <mat-card-content>
+                <div *ngIf="shopContacts.controls" class="editor-contact-list">
                     <div formArrayName="shopContacts" *ngFor="let t of shopContacts.controls; let i = index">
-                        <div class="row" [formGroupName]="i">
-                            <mat-form-field appearance="outline" class="col-lg-2">
+                        <div class="editor-contact-row" [formGroupName]="i">
+                            <mat-form-field appearance="outline">
                                 <mat-label>Contact Type </mat-label>
+                                <mat-icon matPrefix>contacts</mat-icon>
                                 <mat-select formControlName='contactType' id="{{'contactType'+i}}"
                                     placeholder="Select Contact">
                                     <mat-option value="">-Select-</mat-option>
@@ -233,8 +266,9 @@
                                 </mat-error>
                             </mat-form-field>
 
-                            <mat-form-field appearance="outline" class="col-lg-2">
+                            <mat-form-field appearance="outline">
                                 <mat-label>Contact Name </mat-label>
+                                <mat-icon matPrefix>person_outline</mat-icon>
                                 <input matInput required placeholder="Contact Name" formControlName='contactName'
                                     id="{{'contactName'+i}}" />
                                 <mat-error *ngIf="t.get('contactName')?.hasError('required')">
@@ -242,8 +276,9 @@
                                 </mat-error>
                             </mat-form-field>
 
-                            <mat-form-field appearance="outline" class="col-lg-3">
+                            <mat-form-field appearance="outline">
                                 <mat-label>Contact Email </mat-label>
+                                <mat-icon matPrefix>mail_outline</mat-icon>
                                 <input matInput type="email" required placeholder="Contact Email" formControlName='contactEmail'
                                     id="{{'contactEmail'+i}}" />
                                 <mat-error *ngIf="t.get('contactEmail')?.hasError('required')">
@@ -254,8 +289,9 @@
                                 </mat-error>
                             </mat-form-field>
 
-                            <mat-form-field appearance="outline" class="col-lg-3">
+                            <mat-form-field appearance="outline">
                                 <mat-label>Contact Number </mat-label>
+                                <mat-icon matPrefix>phone</mat-icon>
                                 <input matInput type="tel" required placeholder="Contact Number" inputmode="numeric" maxlength="20"
                                     formControlName='contactNumber' (input)="onPhoneInput($event, t.get('contactNumber'))"
                                     id="{{'contactNumber'+i}}" />
@@ -266,7 +302,7 @@
                                     Enter at least 10 digits after +44
                                 </mat-error>
                             </mat-form-field>
-                            <button type="button" mat-flat-button color="warn"
+                            <button type="button" mat-stroked-button color="warn"
                                 (click)="removeContact(i);">Remove</button>
                         </div>
                     </div>
@@ -304,18 +340,20 @@
                 </div>
             </mat-card-content>
         </mat-card> -->
-        <div class="col-lg-12 space-between-buttons">
-            <mat-checkbox appearance="outline" *ngIf="isAdmin" class="w-100" color="warn" formControlName="status">
-                Is Active
-            </mat-checkbox>
-            <button mat-flat-button color="warn" type="button" class="m-r-10" (click)="onCancel();">Cancel</button>
-            <button mat-raised-button color="primary" type="submit">
-                Save
-            </button>
-            <button mat-flat-button color="primary" type="button" class="m-r-10" (click)="sendActivationEmail();">
-                <mat-icon>email</mat-icon> Activation Email
-            </button>
-
-        </div>
+        <footer class="editor-form-footer">
+            <mat-checkbox *ngIf="isAdmin" color="warn" formControlName="status">Is Active</mat-checkbox>
+            <div class="editor-form-actions">
+                <button type="button" mat-stroked-button class="editor-cancel-button"
+                    (click)="onCancel()">
+                    <mat-icon>close</mat-icon> Cancel
+                </button>
+                <button mat-flat-button color="primary" class="editor-save-button" type="submit">
+                    <mat-icon>save</mat-icon> Save
+                </button>
+                <button mat-flat-button color="primary" type="button" (click)="sendActivationEmail()">
+                    <mat-icon>email</mat-icon> Activation Email
+                </button>
+            </div>
+        </footer>
     </form>
 </div>

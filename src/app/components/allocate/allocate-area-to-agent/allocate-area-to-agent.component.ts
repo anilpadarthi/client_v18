@@ -93,7 +93,7 @@ export class AllocateAreaToAgentComponent implements OnInit {
   }
 
   isAllSelected() {
-    return this.selectedRows.length === this.areaList.length;
+    return this.areaList.length > 0 && this.selectedRows.length === this.areaList.length;
   }
 
   selectAll(event: any) {

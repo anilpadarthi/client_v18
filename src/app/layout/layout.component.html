@@ -1,4 +1,6 @@
 <main class="dashboard-shell">
+  <button *ngIf="sidebarOpen" type="button" class="sidebar-backdrop"
+    aria-label="Close navigation menu" (click)="sidebarOpen = false"></button>
   <aside class="dashboard-sidebar" [class.sidebar-collapsed]="!sidebarOpen">
     <div class="dashboard-brand"><img class="brand-logo-icon" src="assets/images/logos/logo.png" alt="Leap-Tel logo"><div class="brand-name-wrap"><span class="brand-name">Leap<span>-Tel</span></span><span class="brand-tagline">The Telco You Can Trust</span></div></div>
     <nav class="dashboard-nav">
@@ -55,7 +57,8 @@
             </a>
             <ng-template #internalSubMenuItem>
               <a class="nav-subitem" [routerLink]="routeLink(child.route)" routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: false }" [class.active]="isMenuActive(child)">
+                [routerLinkActiveOptions]="{ exact: false }" [class.active]="isMenuActive(child)"
+                (click)="closeSidebarOnMobile()">
                 <span class="nav-child-dot" aria-hidden="true"></span>
                 <span class="nav-label">{{ child.displayName }}</span>
               </a>
@@ -64,17 +67,27 @@
         </div>
       </div>
     </nav>
-    <div class="sidebar-wave"></div>
   </aside>
   <section class="dashboard-main">
     <header class="dashboard-topbar">
-      <button class="sidebar-toggle" type="button" (click)="sidebarOpen=!sidebarOpen"><i class="bi bi-list"></i></button>
-      <div class="dashboard-search" role="search">
+      <button class="sidebar-toggle" type="button" aria-label="Toggle navigation"
+        [attr.aria-expanded]="sidebarOpen" (click)="sidebarOpen=!sidebarOpen">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+      <div class="dashboard-search" [class.mobile-search-expanded]="mobileSearchOpen" role="search">
         <i class="bi bi-search" aria-hidden="true"></i>
+        <button *ngIf="!mobileSearchOpen" type="button" class="search-expand-toggle"
+          aria-label="Expand search" (click)="openMobileSearch(searchInput)">
+          <i class="bi bi-search" aria-hidden="true"></i>
+        </button>
         <input #searchInput type="search" placeholder="Search here..." aria-label="Search shops"
           (keydown.enter)="onSearchEnter(searchInput.value)">
         <button type="button" aria-label="Search" (click)="onSearchEnter(searchInput.value)">
           <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+        <button *ngIf="mobileSearchOpen" type="button" class="search-close"
+          aria-label="Close search" (click)="closeMobileSearch()">
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
         </button>
       </div>
       <div class="topbar-spacer"></div><button class="notification-btn" aria-label="Notifications"><i class="bi bi-bell"></i><span></span></button>

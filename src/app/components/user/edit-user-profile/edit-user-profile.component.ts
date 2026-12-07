@@ -52,6 +52,8 @@ export class EditUserProfileComponent {
       dob: ['', [Validators.required]],
       doj: ['', [Validators.required]],
       address: ['', [Validators.required]],
+      userRoleId: [null],
+      status: [null],
       userImage: null as File | null,
       userDocuments: this.fb.array([this.createChild()]),
     });
@@ -110,15 +112,16 @@ export class EditUserProfileComponent {
       formBody.append('dob', this.datePipe.transform(this.userForm.value.dob, 'yyyy-MM-dd') || '');
       formBody.append('doj', this.datePipe.transform(this.userForm.value.doj, 'yyyy-MM-dd') || '');
       formBody.append('address', this.userForm.value.address);
+      formBody.append('userRoleId', this.userForm.value.userRoleId?.toString() || '');
+      const status = this.userForm.value.status;
+      formBody.append('status', status === true || status === 1 || status === '1' ? '1' : '0');
       formBody.append('userImageFile', this.selectedUserImage);
       formBody.append('userDocuments', this.userForm.value.userDocuments);
-
 
       if (this.userId != null) {
         this.userService.updateUser(formBody).subscribe((res) => {
           if (res.statusCode == 200) {
             this.toasterService.showMessage("Updated successfully.");
-            this.router.navigate(['/users']);
           }
           else {
             this.toasterService.showMessage(res.data);

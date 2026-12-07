@@ -34,6 +34,17 @@ export class OpenAccessoriesComponent implements OnInit, AfterViewInit {
   subCategories: any[] = [];
   products: any[] = [];
   selectedProduct: any = null;
+  searchText = '';
+  selectedCategoryId: number | null = null;
+  selectedSubCategoryId: number | null = null;
+
+  get visibleProducts(): any[] {
+    const search = this.searchText.trim().toLowerCase();
+    if (!search) return this.products;
+    return this.products.filter((item: any) =>
+      `${item.productName || ''} ${item.productCode || ''}`.toLowerCase().includes(search)
+    );
+  }
 
   constructor(
     private orderService: OrderService,
@@ -79,6 +90,8 @@ export class OpenAccessoriesComponent implements OnInit, AfterViewInit {
   }
 
   loadProducts(categoryId: number, subCategoryId: number) {
+    this.selectedCategoryId = categoryId;
+    this.selectedSubCategoryId = subCategoryId;
     this.isDisplayProducts = true;
     this.isDisplayCatgories = false;
     this.isDisplaySubCatgories = false;
@@ -96,6 +109,8 @@ export class OpenAccessoriesComponent implements OnInit, AfterViewInit {
   }
 
   loadSubCategories(item: any) {
+    this.selectedCategoryId = item.categoryId;
+    this.selectedSubCategoryId = null;
     this.isDisplayProducts = false;
     this.isDisplayCatgories = false;
     this.isDisplaySubCatgories = true;
@@ -105,7 +120,37 @@ export class OpenAccessoriesComponent implements OnInit, AfterViewInit {
     this.subCategories = item.subCategories;
   }
 
+  selectCategory(categoryId: number): void {
+    this.selectedCategoryId = categoryId;
+    this.selectedSubCategoryId = null;
+  }
+
+  clearSearch(): void {
+    this.searchText = '';
+  }
+
+  getCategoryIcon(categoryName: string): string {
+    const name = (categoryName || '').toLowerCase();
+    if (name.includes('adaptor')) return 'power';
+    if (name.includes('audio')) return 'headphones';
+    if (name.includes('battery')) return 'battery_full';
+    if (name.includes('bike')) return 'pedal_bike';
+    if (name.includes('body') || name.includes('spray')) return 'spray';
+    if (name.includes('bundle')) return 'layers';
+    if (name.includes('cable')) return 'cable';
+    if (name.includes('car')) return 'directions_car';
+    if (name.includes('liquid')) return 'water_drop';
+    if (name.includes('cutlery')) return 'restaurant';
+    if (name.includes('extension')) return 'cable';
+    if (name.includes('gift') || name.includes('extra')) return 'redeem';
+    if (name.includes('fan')) return 'toys_fan';
+    if (name.includes('flash') || name.includes('memory')) return 'sim_card';
+    return 'category';
+  }
+
   loadNewArrivals() {
+    this.selectedCategoryId = null;
+    this.selectedSubCategoryId = null;
     this.isDisplayProducts = true;
     this.isDisplayCatgories = false;
     this.isDisplaySubCatgories = false;

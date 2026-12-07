@@ -1,13 +1,14 @@
-<div class="page-title">
+<div class="page-title report-page-shell">
     <h1>Commission Statements</h1>
-    <span class="page-title__info"></span>
-    <mat-card class="cardWithShadow theme-card">
+    <span class="page-title__info">Review and analyze report data.</span>
+    <mat-card class="cardWithShadow theme-card report-filter-card">
         <mat-card-content>
             <!-- <div class="col-lg-12 loading-indicator" *ngIf="isLoading">
             <mat-spinner></mat-spinner>
         </div> -->
             <div class="row">
                 <mat-form-field appearance="outline" class="col-lg-3">
+                    <mat-icon matPrefix aria-hidden="true">calendar_month</mat-icon>
                     <mat-label>From Month</mat-label>
                     <input matInput [(ngModel)]="fromMonth" [matDatepicker]="fromPicker" placeholder="Choose a Month" />
                     <mat-datepicker-toggle matIconSuffix [for]="fromPicker"></mat-datepicker-toggle>
@@ -16,6 +17,7 @@
                     </mat-datepicker>
                 </mat-form-field>
                 <mat-form-field appearance="outline" class="col-lg-3" *ngIf="filterMode === 'History'">
+                    <mat-icon matPrefix aria-hidden="true">calendar_month</mat-icon>
                     <mat-label>To Month</mat-label>
                     <input matInput [(ngModel)]="toMonth" [matDatepicker]="toPicker" placeholder="Choose a Month" />
                     <mat-datepicker-toggle matIconSuffix [for]="toPicker"></mat-datepicker-toggle>
@@ -24,6 +26,7 @@
                     </mat-datepicker>
                 </mat-form-field>
                 <mat-form-field appearance="outline" class="col-sm-3">
+                    <mat-icon matPrefix aria-hidden="true">person</mat-icon>
                     <mat-label>User</mat-label>
                     <mat-select [(ngModel)]="selectedUserId" placeholder="Select User">
                         <ngx-mat-select-search [formControl]="userFilterCtrl" placeholderLabel="Search here..."
@@ -36,6 +39,7 @@
                     </mat-select>
                 </mat-form-field>
                 <mat-form-field appearance="outline" class="col-sm-3">
+                    <mat-icon matPrefix aria-hidden="true">location_on</mat-icon>
                     <mat-label>Area</mat-label>
                     <mat-select [(ngModel)]="selectedAreaId" placeholder="Select Area" (selectionChange)="areaChange()">
                         <ngx-mat-select-search [formControl]="areaFilterCtrl" placeholderLabel="Search here..."
@@ -48,6 +52,7 @@
                     </mat-select>
                 </mat-form-field>
                 <mat-form-field appearance="outline" class="col-sm-3">
+                    <mat-icon matPrefix aria-hidden="true">storefront</mat-icon>
                     <mat-label>Shop</mat-label>
                     <mat-select [(ngModel)]="selectedShopId" placeholder="Select Shop">
                         <ngx-mat-select-search [formControl]="shopFilterCtrl" placeholderLabel="Search here..."
@@ -60,6 +65,7 @@
                     </mat-select>
                 </mat-form-field>
                 <mat-form-field appearance="outline" class="col-sm-3">
+                    <mat-icon matPrefix aria-hidden="true">tune</mat-icon>
                     <mat-label>Mode</mat-label>
                     <mat-select [(ngModel)]="filterMode">
                       <mat-option value="All">All</mat-option>
@@ -73,7 +79,8 @@
 
             <div class="row col-sm-12 space-between-buttons">
                
-                <button mat-flat-button color="primary" (click)="onReset()">Clear
+                <button mat-flat-button color="primary" class="report-clear-button" (click)="onReset()">
+                    <mat-icon>refresh</mat-icon> Clear
                 </button>
 
                 <button  mat-flat-button color="primary" (click)="exportToPDF('NONVAT')">Download PDF
@@ -92,16 +99,17 @@
     </mat-card>
 </div>
 
-<div class="page-title">
+<div class="page-title report-page-shell">
     <h1>Download Commission File</h1>
-    <span class="page-title__info"></span>
-    <mat-card class="cardWithShadow theme-card">
+    <span class="page-title__info">Review and analyze report data.</span>
+    <mat-card class="cardWithShadow theme-card report-filter-card">
         <mat-card-content>
             <!-- <div class="col-lg-12 loading-indicator" *ngIf="isLoading">
             <mat-spinner></mat-spinner>
         </div> -->
             <div class="row">
                 <mat-form-field appearance="outline" class="col-lg-3">
+                    <mat-icon matPrefix aria-hidden="true">calendar_month</mat-icon>
                     <mat-label>From Month</mat-label>
                     <input matInput [(ngModel)]="monthDate" [matDatepicker]="fromPicker1" placeholder="Choose a Month" />
                     <mat-datepicker-toggle matIconSuffix [for]="fromPicker1"></mat-datepicker-toggle>
@@ -111,6 +119,7 @@
                 </mat-form-field>
                 
                 <mat-form-field appearance="outline" class="col-sm-3">
+                    <mat-icon matPrefix aria-hidden="true">tune</mat-icon>
                     <mat-label>Mode</mat-label>
                     <mat-select [(ngModel)]="filterExcelMode">
                       <mat-option value="All">All</mat-option>

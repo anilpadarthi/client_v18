@@ -35,8 +35,10 @@
       <tr mat-footer-row *matFooterRowDef="displayedColumns; sticky: true"></tr>
     </table>
   </div>
-  <div class="zero-records p-b-8" *ngIf="dataSource?.length == 0"><img
-      src="/assets/images/landingpage/background/no-records.svg" />
-    <span>No records found</span>
+  <div class="report-empty-state" *ngIf="dataSource?.length == 0" role="status">
+    <div class="report-empty-illustration" aria-hidden="true">
+      <mat-icon>find_in_page</mat-icon>
+    </div>
+    <h2>No Records Found</h2>
   </div>
 </mat-dialog-content>

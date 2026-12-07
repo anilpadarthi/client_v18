@@ -1,0 +1,171 @@
+.imei-search-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.imei-search-card {
+  overflow: hidden;
+  border: 1px solid #e3e7ed;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(30, 42, 63, .07);
+}
+
+.imei-search-content {
+  padding: 26px 30px;
+}
+
+.imei-search-panel {
+  padding: 22px;
+  border: 1px solid #e6eaf0;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff 60%, #fff8f8);
+}
+
+.imei-search-intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.imei-search-intro-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff0f1;
+  color: #d5000b;
+}
+
+.imei-search-intro h2,
+.imei-search-results-heading h2 {
+  margin: 0;
+  color: #202633;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.imei-search-intro p,
+.imei-search-results-heading p {
+  margin: 4px 0 0;
+  color: #697386;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.imei-search-input {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.imei-search-input textarea {
+  min-height: 112px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.imei-search-input mat-icon[matPrefix] {
+  margin-right: 10px;
+  color: #697386;
+}
+
+.imei-search-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: -4px 0 16px;
+  color: #697386;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.imei-search-hint mat-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  color: #7d8796;
+  font-size: 16px;
+}
+
+.imei-search-actions {
+  gap: 10px;
+}
+
+.imei-search-results {
+  margin-top: 24px;
+}
+
+.imei-search-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.imei-search-result-count {
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #f3f5f8;
+  color: #4b5565;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.imei-search-empty {
+  margin-top: 20px;
+  padding: 22px 12px;
+  border: 1px dashed #dce1e8;
+  border-radius: 10px;
+  background: #fafbfc;
+}
+
+.imei-search-empty img {
+  max-width: 130px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.imei-search-empty span {
+  display: block;
+  margin-top: 8px;
+  color: #596477;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .imei-search-content {
+    padding: 14px;
+  }
+
+  .imei-search-panel {
+    padding: 16px;
+  }
+
+  .imei-search-intro {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .imei-search-intro h2 {
+    font-size: 15px;
+  }
+
+  .imei-search-intro p {
+    font-size: 12px;
+  }
+
+  .imei-search-actions {
+    justify-content: stretch;
+  }
+
+  .imei-search-results-heading {
+    align-items: flex-start;
+  }
+}

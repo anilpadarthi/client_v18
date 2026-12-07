@@ -1,182 +1,217 @@
-<div class="page-title">
-    <h1>Sales</h1>
-    <span class="page-title__info"></span>
-    <mat-card class="cardWithShadow theme-card">
+<main class="order-list-page">
+    <header class="app-page-heading">
+        <div class="app-page-heading-icon" aria-hidden="true">
+            <i class="bi bi-bar-chart-fill"></i>
+        </div>
+        <div class="app-page-heading-copy">
+            <h1>Sales</h1>
+            <p>Manage and monitor accessories sales.</p>
+        </div>
+    </header>
+
+    <mat-card class="cardWithShadow theme-card order-filters-card">
         <mat-card-content>
+            <div class="row order-filter-grid">
+                <div class="col-lg-3 col-md-6 col-12 order-filter-item">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                        <mat-icon matPrefix aria-hidden="true">verified</mat-icon>
+                        <mat-select [(ngModel)]="selectedStatusId" placeholder="Select Status">
+                            <mat-option [value]="null">All</mat-option>
+                            <mat-option *ngFor="let category of statusLookup"
+                                [value]="category.id">{{category.name}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
 
-            <div class="row">
-                <!-- Basic Filters -->
-                <mat-form-field appearance="outline" class="col-lg-3 col-xs-12">
-                    <mat-label>Status</mat-label>
-                    <mat-select [(ngModel)]="selectedStatusId">
-                        <mat-option [value]="null">All</mat-option>
-                        <mat-option *ngFor="let category of statusLookup"
-                            [value]="category.id">{{category.name}}</mat-option>
-                    </mat-select>
-                </mat-form-field>
+                <div class="col-lg-3 col-md-6 col-12 order-filter-item">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                        <mat-icon matPrefix aria-hidden="true">credit_card</mat-icon>
+                        <mat-select [(ngModel)]="selectedPaymentMethodId" placeholder="Select Payment Method">
+                            <mat-option [value]="null">All</mat-option>
+                            <mat-option *ngFor="let subCategory of paymentMethodLookup"
+                                [value]="subCategory.id">{{subCategory.name}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
 
-                <mat-form-field appearance="outline" class="col-lg-3 col-xs-12">
-                    <mat-label>Payment Method</mat-label>
-                    <mat-select [(ngModel)]="selectedPaymentMethodId">
-                        <mat-option [value]="null">All</mat-option>
-                        <mat-option *ngFor="let subCategory of paymentMethodLookup"
-                            [value]="subCategory.id">{{subCategory.name}}</mat-option>
-                    </mat-select>
-                </mat-form-field>
+                <div class="col-lg-3 col-md-6 col-12 order-filter-item">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                        <mat-icon matPrefix aria-hidden="true">tag</mat-icon>
+                        <input matInput placeholder="Enter Order Number" [(ngModel)]="orderNumberSearch" autocomplete="off"
+                            (change)="onFilter()" (keyup.enter)="onFilter()">
+                    </mat-form-field>
+                </div>
 
-                <mat-form-field appearance="outline" class="col-lg-3 col-xs-12">
-                    <mat-label>Order Number</mat-label>
-                    <input matInput placeholder="OrderId" [(ngModel)]="orderNumberSearch" autocomplete="off"
-                        (change)="onFilter()" (keyup.enter)="onFilter()">
-                </mat-form-field>
+                <div class="col-lg-3 col-md-6 col-12 order-filter-item">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                        <mat-icon matPrefix aria-hidden="true">storefront</mat-icon>
+                        <input matInput placeholder="Enter Shop Id / Name" [(ngModel)]="shopNameSearch" autocomplete="off"
+                            (change)="onFilter()" (keyup.enter)="onFilter()">
+                    </mat-form-field>
+                </div>
 
-                <mat-form-field appearance="outline" class="col-lg-3 col-xs-12">
-                    <mat-label>Shop Id / Name</mat-label>
-                    <input matInput [(ngModel)]="shopNameSearch" autocomplete="off" (change)="onFilter()"
-                        (keyup.enter)="onFilter()">
-                </mat-form-field>
+                <div class="col-lg-3 col-md-6 col-12 order-filter-item">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                        <mat-icon matPrefix aria-hidden="true">local_shipping</mat-icon>
+                        <input matInput placeholder="Enter Track Number" [(ngModel)]="trackNumberSearch" autocomplete="off"
+                            (change)="onFilter()" (keyup.enter)="onFilter()">
+                    </mat-form-field>
+                </div>
 
-                <mat-form-field appearance="outline" class="col-lg-3 col-xs-12">
-                    <mat-label>Track Number</mat-label>
-                    <input matInput placeholder="Track Number" [(ngModel)]="trackNumberSearch" autocomplete="off"
-                        (change)="onFilter()" (keyup.enter)="onFilter()">
-                </mat-form-field>
+                <div class="col-lg-3 col-md-6 col-12 order-filter-item" *ngIf="isAdmin && showAdvancedFilters">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                        <mat-icon matPrefix aria-hidden="true">manage_accounts</mat-icon>
+                        <mat-select [(ngModel)]="selectedManagerId" (selectionChange)="managerChange()"
+                            placeholder="Select Manager">
+                            <ngx-mat-select-search [formControl]="managerFilterCtrl" placeholderLabel="Search here..."
+                                noEntriesFoundLabel="No matching found"></ngx-mat-select-search>
+                            <mat-option [value]="null">All</mat-option>
+                            <mat-option *ngFor="let subCategory of filteredManagers"
+                                [value]="subCategory.id">{{subCategory.name}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
 
-                <mat-form-field appearance="outline" class="col-lg-3 col-xs-12" *ngIf="isAdmin && showAdvancedFilters">
-                    <mat-label>Manager</mat-label>
-                    <mat-select [(ngModel)]="selectedManagerId" (selectionChange)="managerChange()">
-                        <ngx-mat-select-search [formControl]="managerFilterCtrl" placeholderLabel="Search here..."
-                            noEntriesFoundLabel="No matching found"></ngx-mat-select-search>
-                        <mat-option [value]="null">All</mat-option>
-                        <mat-option *ngFor="let subCategory of filteredManagers"
-                            [value]="subCategory.id">{{subCategory.name}}</mat-option>
-                    </mat-select>
-                </mat-form-field>
-
-                <mat-form-field appearance="outline" class="col-lg-3 col-xs-12"
+                <div class="col-lg-3 col-md-6 col-12 order-filter-item"
                     *ngIf="userRole != 'Agent' && userRole != 'Retailer' && showAdvancedFilters">
-                    <mat-label>Agent</mat-label>
-                    <mat-select [(ngModel)]="selectedAgentId">
-                        <ngx-mat-select-search [formControl]="userFilterCtrl" placeholderLabel="Search here..."
-                            noEntriesFoundLabel="No matching found"></ngx-mat-select-search>
-                        <mat-option [value]="null">All</mat-option>
-                        <mat-option *ngFor="let subCategory of filteredUsers"
-                            [value]="subCategory.id">{{subCategory.name}}</mat-option>
-                    </mat-select>
-                </mat-form-field>
-
-                <mat-form-field appearance="outline" class="col-lg-3 col-xs-12" *ngIf="showAdvancedFilters">
-                    <mat-label>Area</mat-label>
-                    <mat-select [(ngModel)]="selectedAreaId" (selectionChange)="areaChange()">
-                        <ngx-mat-select-search [formControl]="areaFilterCtrl" placeholderLabel="Search here..."
-                            noEntriesFoundLabel="No matching found"></ngx-mat-select-search>
-                        <mat-option [value]="null">All</mat-option>
-                        <mat-option *ngFor="let item of filteredAreas" [value]="item.id">{{item.name}}</mat-option>
-                    </mat-select>
-                </mat-form-field>
-
-                <mat-form-field appearance="outline" class="col-lg-3 col-xs-12" *ngIf="showAdvancedFilters">
-                    <mat-label>Shipping Type</mat-label>
-                    <mat-select [(ngModel)]="selectedShippingMethodId">
-                        <mat-option [value]="null">All</mat-option>
-                        <mat-option *ngFor="let subCategory of shippingMethodLookup"
-                            [value]="subCategory.id">{{subCategory.name}}</mat-option>
-                    </mat-select>
-                </mat-form-field>
-
-                <mat-form-field appearance="outline" class="col-lg-3 col-xs-12" *ngIf="showAdvancedFilters">
-                    <mat-label>From Date</mat-label>
-                    <input matInput [(ngModel)]="selectedFromDate" [matDatepicker]="fromPicker"
-                        placeholder="Choose From Date" />
-                    <mat-datepicker-toggle matIconSuffix [for]="fromPicker"></mat-datepicker-toggle>
-                    <mat-datepicker #fromPicker></mat-datepicker>
-                </mat-form-field>
-
-                <mat-form-field appearance="outline" class="col-lg-3 col-xs-12" *ngIf="showAdvancedFilters">
-                    <mat-label>To Date</mat-label>
-                    <input matInput [(ngModel)]="selectedToDate" [matDatepicker]="toPicker"
-                        placeholder="Choose To Date" />
-                    <mat-datepicker-toggle matIconSuffix [for]="toPicker"></mat-datepicker-toggle>
-                    <mat-datepicker #toPicker></mat-datepicker>
-                </mat-form-field>
-                <mat-checkbox color="primary" [(ngModel)]="isVat" class="col-lg-3 col-xs-12 m-3">IS VAT</mat-checkbox>
-            </div>
-
-            <!-- Buttons -->
-            <div class="row col-lg-12 col-xs-12 space-between-buttons m-b-10">
-
-                <button mat-flat-button class="bg-primary text-white" (click)="onFilter()">
-                    <mat-icon>filter_list</mat-icon> Filter
-                </button>
-                <button mat-flat-button class="bg-error text-white" (mousedown)="onClear()">
-                    <mat-icon>clear_all</mat-icon> Clear
-                </button>
-                <button mat-flat-button class="green-btn" *ngIf="isAdmin || isManager" (mousedown)="onExport()">
-                    <mat-icon>download</mat-icon> Download
-                </button>
-                <!-- <button mat-flat-button class="bg-primary text-white" *ngIf="isAdmin"
-                    (click)="loadOutstandingMetrics()">
-                    <mat-icon>filter_list</mat-icon> OutStanding
-                </button> -->
-                <a (click)="toggleAdvancedFilters()" class="advance-filter-link">
-                    {{ showAdvancedFilters ? 'Hide Filters' : 'Show Filters' }}
-                </a>
-            </div>
-
-
-            <div class="row outstanding-metrics" *ngIf="isAdmin && isShowOutstandingMetrics">
-                <div class="col-lg-4 col-12">
-                    <mat-card class="shadow-none text-center bg-light-primary  shadow-none link">
-                        <mat-card-content class="p-16">
-                            <img src="/assets/images/svgs/account-balance.svg" alt="users" width="40"
-                                class="rounded-circle" />
-                            <h4 class="mat-subtitle-2 f-w-600 text-primary m-t-8">
-                                Expected Amount
-                            </h4>
-                            <h4 class="m-t-4 mat-subtitle-1 f-w-600 text-primary m-t-8">
-                                £{{ totalOutstanding | number: '1.2-2'}}
-                            </h4>
-                        </mat-card-content>
-                    </mat-card>
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                        <mat-icon matPrefix aria-hidden="true">person</mat-icon>
+                        <mat-select [(ngModel)]="selectedAgentId" placeholder="Select Agent">
+                            <ngx-mat-select-search [formControl]="userFilterCtrl" placeholderLabel="Search here..."
+                                noEntriesFoundLabel="No matching found"></ngx-mat-select-search>
+                            <mat-option [value]="null">All</mat-option>
+                            <mat-option *ngFor="let subCategory of filteredUsers"
+                                [value]="subCategory.id">{{subCategory.name}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
                 </div>
-                <div class="col-lg-4 col-12">
-                    <mat-card class="shadow-none text-center bg-light-primary  shadow-none link">
-                        <mat-card-content class="p-16">
-                            <img src="/assets/images/svgs/account-balance.svg" alt="users" width="40"
-                                class="rounded-circle" />
-                            <h4 class="mat-subtitle-2 f-w-600 text-primary m-t-8">
-                                PPA
-                            </h4>
-                            <h4 class="m-t-4 mat-subtitle-1 f-w-600 text-primary m-t-8">
-                                £{{ totalPPAAmount | number: '1.2-2' }}
-                            </h4>
-                        </mat-card-content>
-                    </mat-card>
+
+                <div class="col-lg-3 col-md-6 col-12 order-filter-item" *ngIf="showAdvancedFilters">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                        <mat-icon matPrefix aria-hidden="true">location_on</mat-icon>
+                        <mat-select [(ngModel)]="selectedAreaId" (selectionChange)="areaChange()" placeholder="Select Area">
+                            <ngx-mat-select-search [formControl]="areaFilterCtrl" placeholderLabel="Search here..."
+                                noEntriesFoundLabel="No matching found"></ngx-mat-select-search>
+                            <mat-option [value]="null">All</mat-option>
+                            <mat-option *ngFor="let item of filteredAreas" [value]="item.id">{{item.name}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
                 </div>
-                <div class="col-lg-4 col-12">
-                    <mat-card class="shadow-none text-center bg-light-primary  shadow-none link">
-                        <mat-card-content class="p-16">
-                            <img src="/assets/images/svgs/account-balance.svg" alt="users" width="40"
-                                class="rounded-circle" />
-                            <h4 class="mat-subtitle-2 f-w-600 text-primary m-t-8">
-                                PPM
-                            </h4>
-                            <h4 class="m-t-4 mat-subtitle-1 f-w-600 text-primary m-t-8">
-                                £{{ totalPPMAmount | number: '1.2-2'}}
-                            </h4>
-                        </mat-card-content>
-                    </mat-card>
+
+                <div class="col-lg-3 col-md-6 col-12 order-filter-item" *ngIf="showAdvancedFilters">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                        <mat-icon matPrefix aria-hidden="true">local_shipping</mat-icon>
+                        <mat-select [(ngModel)]="selectedShippingMethodId" placeholder="Select Shipping Type">
+                            <mat-option [value]="null">All</mat-option>
+                            <mat-option *ngFor="let subCategory of shippingMethodLookup"
+                                [value]="subCategory.id">{{subCategory.name}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-12 order-filter-item" *ngIf="showAdvancedFilters">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                        <mat-icon matPrefix aria-hidden="true">calendar_month</mat-icon>
+                        <input matInput [(ngModel)]="selectedFromDate" [matDatepicker]="fromPicker"
+                            placeholder="Choose From Date" />
+                        <mat-datepicker-toggle matIconSuffix [for]="fromPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #fromPicker></mat-datepicker>
+                    </mat-form-field>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-12 order-filter-item" *ngIf="showAdvancedFilters">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                        <mat-icon matPrefix aria-hidden="true">calendar_month</mat-icon>
+                        <input matInput [(ngModel)]="selectedToDate" [matDatepicker]="toPicker"
+                            placeholder="Choose To Date" />
+                        <mat-datepicker-toggle matIconSuffix [for]="toPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #toPicker></mat-datepicker>
+                    </mat-form-field>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-12 order-vat-filter">
+                    <mat-checkbox color="primary" [(ngModel)]="isVat">IS VAT</mat-checkbox>
                 </div>
             </div>
+        </mat-card-content>
+    </mat-card>
 
-            <div *ngIf="isBulkApproveMode" class="bulk-approve-section">
-                <button mat-flat-button color="primary" (click)="approveSelected()" [disabled]="selectedOrders.length === 0">
-                    Approve All Selected ({{ selectedOrders.length }}) - Total: £ {{ totalSelectedExpected | number: '1.2-2' }}
-                </button>
-            </div>
+    <div class="app-filter-actions order-filter-actions">
+        <button mat-flat-button type="button" class="app-action-button app-action-button--primary"
+            (click)="onFilter()">
+            <mat-icon aria-hidden="true">filter_alt</mat-icon>Filter
+        </button>
+        <button mat-flat-button type="button" class="app-action-button app-action-button--danger"
+            (mousedown)="onClear()">
+            <mat-icon aria-hidden="true">refresh</mat-icon>Clear
+        </button>
+        <button mat-flat-button type="button" class="app-action-button order-download-button"
+            *ngIf="isAdmin || isManager" (mousedown)="onExport()">
+            <mat-icon aria-hidden="true">download</mat-icon>Download
+        </button>
+        <button type="button" class="order-advanced-toggle" (click)="toggleAdvancedFilters()"
+            [attr.aria-expanded]="showAdvancedFilters">
+            {{ showAdvancedFilters ? 'Hide Filters' : 'Show Filters' }}
+            <mat-icon aria-hidden="true">{{ showAdvancedFilters ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </button>
+    </div>
 
-            <div *ngIf="orderList.length > 0" class="table-responsive table-max-scroll example-container">
-                <table mat-table [dataSource]="orderList" class="w-100 custom-table">
+    <div class="row outstanding-metrics" *ngIf="isAdmin && isShowOutstandingMetrics">
+        <div class="col-lg-4 col-12">
+            <mat-card class="shadow-none text-center bg-light-primary link">
+                <mat-card-content class="p-16">
+                    <img src="/assets/images/svgs/account-balance.svg" alt="users" width="40"
+                        class="rounded-circle" />
+                    <h4 class="mat-subtitle-2 f-w-600 text-primary m-t-8">
+                        Expected Amount
+                    </h4>
+                    <h4 class="m-t-4 mat-subtitle-1 f-w-600 text-primary m-t-8">
+                        £{{ totalOutstanding | number: '1.2-2'}}
+                    </h4>
+                </mat-card-content>
+            </mat-card>
+        </div>
+        <div class="col-lg-4 col-12">
+            <mat-card class="shadow-none text-center bg-light-primary link">
+                <mat-card-content class="p-16">
+                    <img src="/assets/images/svgs/account-balance.svg" alt="users" width="40"
+                        class="rounded-circle" />
+                    <h4 class="mat-subtitle-2 f-w-600 text-primary m-t-8">
+                        PPA
+                    </h4>
+                    <h4 class="m-t-4 mat-subtitle-1 f-w-600 text-primary m-t-8">
+                        £{{ totalPPAAmount | number: '1.2-2' }}
+                    </h4>
+                </mat-card-content>
+            </mat-card>
+        </div>
+        <div class="col-lg-4 col-12">
+            <mat-card class="shadow-none text-center bg-light-primary link">
+                <mat-card-content class="p-16">
+                    <img src="/assets/images/svgs/account-balance.svg" alt="users" width="40"
+                        class="rounded-circle" />
+                    <h4 class="mat-subtitle-2 f-w-600 text-primary m-t-8">
+                        PPM
+                    </h4>
+                    <h4 class="m-t-4 mat-subtitle-1 f-w-600 text-primary m-t-8">
+                        £{{ totalPPMAmount | number: '1.2-2'}}
+                    </h4>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+
+    <div *ngIf="isBulkApproveMode" class="bulk-approve-section">
+        <button mat-flat-button color="primary" (click)="approveSelected()"
+            [disabled]="selectedOrders.length === 0">
+            Approve All Selected ({{ selectedOrders.length }}) - Total: £ {{ totalSelectedExpected | number: '1.2-2' }}
+        </button>
+    </div>
+
+    <mat-card *ngIf="orderList.length > 0" class="cardWithShadow theme-card order-table-card">
+        <mat-card-content class="order-table-content">
+            <div class="table-responsive table-max-scroll order-table-scroll">
+                <table mat-table [dataSource]="orderList" class="w-100 custom-table order-sales-table">
                     <ng-container matColumnDef="select" *ngIf="isBulkApproveMode">
                         <th mat-header-cell *matHeaderCellDef>
                             <mat-checkbox (change)="toggleAllSelection($event.checked)"></mat-checkbox>
@@ -188,9 +223,9 @@
                     <ng-container matColumnDef="actions">
                         <th mat-header-cell *matHeaderCellDef>
                         </th>
-                        <td mat-cell *matCellDef="let element" class="action-link option-list-btn">
-                            <button mat-icon-button [matMenuTriggerFor]="menu"
-                                aria-label="Example icon-button with a menu">
+                        <td mat-cell *matCellDef="let element" class="action-link option-list-btn order-row-actions-cell">
+                            <button mat-icon-button class="order-row-menu-button" [matMenuTriggerFor]="menu"
+                                aria-label="Order actions">
                                 <mat-icon>more_vert</mat-icon>
                             </button>
                             <mat-menu #menu="matMenu">
@@ -244,16 +279,18 @@
                         </td>
                     </ng-container>
                     <ng-container matColumnDef="orderId">
-                        <th mat-header-cell *matHeaderCellDef>OrderID</th>
-                        <td mat-cell *matCellDef="let element">
+                        <th mat-header-cell *matHeaderCellDef>Order ID</th>
+                        <td mat-cell *matCellDef="let element" class="order-id-cell">
                             {{ element.orderId }}
                         </td>
                     </ng-container>
                     <ng-container matColumnDef="date">
                         <th mat-header-cell *matHeaderCellDef>Date</th>
                         <td mat-cell *matCellDef="let element" class="no-wrap-column">
-                            <p>{{ element.createdDate | date: 'dd/MM/yyyy HH:mm' }} / </p>
-                            <p> {{ element.modifiedDate | date: 'dd/MM/yyyy HH:mm' }}</p>
+                            <div class="order-date-values">
+                                <span>{{ element.createdDate | date: 'dd/MM/yyyy HH:mm' }}</span>
+                                <span *ngIf="element.modifiedDate">{{ element.modifiedDate | date: 'dd/MM/yyyy HH:mm' }}</span>
+                            </div>
                         </td>
                     </ng-container>
                     <ng-container matColumnDef="user">
@@ -291,7 +328,11 @@
                     <ng-container matColumnDef="status">
                         <th mat-header-cell *matHeaderCellDef class="text-center">Status</th>
                         <td mat-cell *matCellDef="let element" class="text-center">
-                            {{ element.orderStatus }}
+                            <span class="order-status-badge"
+                                [class.order-status-badge--pending]="element.orderStatus?.toLowerCase() === 'pending'"
+                                [class.order-status-badge--shipped]="element.orderStatus?.toLowerCase() === 'shipped'">
+                                {{ element.orderStatus }}
+                            </span>
                         </td>
                     </ng-container>
                     <ng-container matColumnDef="paymentMethod">
@@ -310,15 +351,17 @@
                     <tr mat-row *matRowDef="let row; columns: displayedColumns" [ngClass]="row.colourName"></tr>
                 </table>
             </div>
-            <div *ngIf="orderList.length > 0">
-                <mat-paginator #paginator [length]="totalCount" [pageIndex]="pageNo" [pageSize]="pageSize"
-                    [pageSizeOptions]="pageOptions" [showFirstLastButtons]="true" (page)="handlePageEvent($event)">
-                </mat-paginator>
-            </div>
-            <div class="zero-records p-b-8" *ngIf="orderList?.length == 0"><img
-                    src="/assets/images/landingpage/background/no-records.svg" />
-                <span>No records found</span>
-            </div>
+            <mat-paginator #paginator class="order-sales-paginator" [length]="totalCount" [pageIndex]="pageNo"
+                [pageSize]="pageSize" [pageSizeOptions]="pageOptions" [showFirstLastButtons]="true"
+                (page)="handlePageEvent($event)">
+            </mat-paginator>
         </mat-card-content>
     </mat-card>
-</div>
+
+    <mat-card class="cardWithShadow theme-card order-empty-card" *ngIf="orderList?.length == 0">
+        <mat-card-content class="zero-records p-b-8">
+            <img src="/assets/images/landingpage/background/no-records.svg" alt="" />
+            <span>No records found</span>
+        </mat-card-content>
+    </mat-card>
+</main>

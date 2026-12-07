@@ -1,0 +1,86 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.on-field-sales-card {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #e8ebf0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(30, 42, 63, .08);
+}
+
+.on-field-sales-heading {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 10px;
+}
+
+.on-field-sales-heading mat-icon {
+  width: 28px;
+  height: 28px;
+  color: #e50914;
+  font-size: 28px;
+}
+
+.on-field-sales-heading h2 {
+  margin: 0;
+  color: #171b24;
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.on-field-sales-content {
+  display: block;
+  min-width: 0;
+  padding: 0 4px 4px;
+}
+
+.on-field-orders-scroll {
+  width: 100%;
+  max-height: min(38vh, 260px);
+  overflow: auto;
+  border: 1px solid #e5e8ee;
+  border-radius: 10px;
+}
+
+.on-field-sales-paginator {
+  margin-top: 6px;
+  border-radius: 0 0 10px 10px;
+  background: transparent;
+}
+
+.on-field-empty-state {
+  margin-top: 4px;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .on-field-sales-card {
+    padding: 6px;
+    border-radius: 12px;
+  }
+
+  .on-field-sales-heading {
+    min-height: 38px;
+    padding: 4px 8px 8px;
+  }
+
+  .on-field-sales-heading h2 {
+    font-size: 19px;
+  }
+
+  .on-field-orders-scroll {
+    max-height: 42vh;
+  }
+
+  .on-field-sales-content {
+    padding-right: 2px;
+    padding-left: 2px;
+  }
+}

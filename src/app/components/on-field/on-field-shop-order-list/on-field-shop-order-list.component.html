@@ -1,149 +1,162 @@
-<mat-card class="cardWithShadow theme-card">
-    <mat-card-header>
-        <mat-card-title>Sales</mat-card-title>
-    </mat-card-header>
+<mat-card class="on-field-sales-card">
+  <div class="on-field-sales-heading">
+    <mat-icon aria-hidden="true">bar_chart</mat-icon>
+    <h2>Sales</h2>
+  </div>
 
-    <mat-card-content>
-        <!-- <div class="row">
-            <mat-form-field appearance="outline" class="col-lg-2 col-xs-12">
-                <mat-label>Status</mat-label>
-                <mat-select [(ngModel)]="selectedStatusId">
-                    <mat-option [value]="null">All</mat-option>
-                    <mat-option *ngFor="let item of statusLookup" [value]="item.id">
-                        <span>{{item.name}}</span>
-                    </mat-option>
-                </mat-select>
-            </mat-form-field>
-           
-        </div>
-        <div class="row col-lg-12 space-between-buttons m-b-10">
-            <button mat-flat-button class="bg-primary text-white" (click)="onFilter()">
-                <mat-icon>filter_list</mat-icon>
-                Filter
+  <mat-card-content class="on-field-sales-content">
+    <div *ngIf="orderList.length > 0" class="on-field-orders-scroll" role="region" aria-label="Sales orders table"
+      tabindex="0">
+      <table mat-table [dataSource]="orderList" class="on-field-orders-table custom-table">
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="actions-column" aria-label="Order actions"></th>
+          <td mat-cell *matCellDef="let element" class="actions-column">
+            <button mat-icon-button [matMenuTriggerFor]="menu" [attr.aria-label]="'Actions for order ' + element.orderId"
+              *ngIf="canSendVAT !== 'yes'">
+              <mat-icon>more_vert</mat-icon>
             </button>
-            <button mat-flat-button class="bg-error text-white" (mousedown)="onClear()">
-                <mat-icon>clear_all</mat-icon> Clear
+            <button *ngIf="canSendVAT === 'yes'" mat-menu-item (click)="sendEmail(element.orderId)">
+              <mat-icon>mail</mat-icon>
+              VAT Invoice
             </button>
-        </div> -->
+            <mat-menu #menu="matMenu">
+              <button *ngIf="element.orderStatusId == 1" mat-menu-item (click)="editOrder(element.orderId)">
+                <mat-icon>edit</mat-icon>
+                Edit Order
+              </button>
+              <button mat-menu-item (click)="viewOrder(element.orderId)">
+                <mat-icon>visibility</mat-icon>
+                Order Details
+              </button>
+              <button *ngIf="userRole == 'Agent'" mat-menu-item (click)="markCCA(element.orderId)">
+                <mat-icon>currency_pound</mat-icon>
+                CCA
+              </button>
+              <button *ngIf="userRole == 'Manager'" mat-menu-item (click)="markCCM(element.orderId)">
+                <mat-icon>currency_pound</mat-icon>
+                CCM
+              </button>
+              <button mat-menu-item (click)="orderHistory(element.orderId)">
+                <mat-icon>history</mat-icon>
+                Order History
+              </button>
+              <button mat-menu-item (click)="paymentHistory(element.orderId)">
+                <mat-icon>payments</mat-icon>
+                Payment History
+              </button>
+              <button mat-menu-item (click)="addPayment(element)">
+                <mat-icon>currency_pound</mat-icon>
+                Add Payment
+              </button>
+              <button mat-menu-item (click)="downloadNonVAT(element.orderId)">
+                <mat-icon>description</mat-icon>
+                Delivery Note
+              </button>
+              <button *ngIf="hasVATInvoiceAccess" mat-menu-item (click)="sendEmail(element.orderId)">
+                <mat-icon>mail</mat-icon>
+                Send VAT Invoice
+              </button>
+            </mat-menu>
+          </td>
+        </ng-container>
 
-        <div *ngIf="orderList.length > 0" class="table-responsive table-scroll example-container">
-            <table mat-table [dataSource]="orderList" class="w-100 custom-table">
-                <ng-container matColumnDef="actions">
-                    <th mat-header-cell *matHeaderCellDef>
-                    </th>
-                    <td mat-cell *matCellDef="let element" class="action-link option-list-btn">
-                        <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
-                            *ngIf="canSendVAT !== 'yes'">
-                            <mat-icon>more_vert</mat-icon>
-                        </button>
-                        <button *ngIf="canSendVAT === 'yes'" mat-menu-item (click)="sendEmail(element.orderId)">
-                            <mat-icon>mail</mat-icon>
-                            VAT Invoice
-                        </button>
-                        <mat-menu #menu="matMenu">
-                            <button *ngIf="element.orderStatusId == 1" mat-menu-item
-                                (click)="editOrder(element.orderId)">
-                                <mat-icon>edit</mat-icon>
-                                Edit Order
-                            </button>
-                            <button mat-menu-item (click)="viewOrder(element.orderId)">
-                                <mat-icon>visibility</mat-icon>
-                                Order Details
-                            </button>
-                            <button *ngIf="userRole == 'Agent'" mat-menu-item (click)="markCCA(element.orderId)">
-                                <mat-icon>currency_pound</mat-icon>
-                                CCA
-                            </button>
-                            <button *ngIf="userRole == 'Manager'" mat-menu-item (click)="markCCM(element.orderId)">
-                                <mat-icon>currency_pound</mat-icon>
-                                CCM
-                            </button>
-                            <button mat-menu-item (click)="orderHistory(element.orderId)">
-                                <mat-icon>history</mat-icon>
-                                Order History
-                            </button>
-                            <button mat-menu-item (click)="paymentHistory(element.orderId)">
-                                <mat-icon>payments</mat-icon>
-                                Payment History
-                            </button>
-                            <button mat-menu-item (click)="addPayment(element)">
-                                <mat-icon>currency_pound</mat-icon>
-                                Add Payment
-                            </button>
-                            <button mat-menu-item (click)="downloadNonVAT(element.orderId)">
-                                <mat-icon>description</mat-icon>Delivery Note
-                            </button>
-                            <button *ngIf="hasVATInvoiceAccess" mat-menu-item (click)="sendEmail(element.orderId)">
-                                <mat-icon>mail</mat-icon>
-                                Send VAT Invoice
-                            </button>
-                        </mat-menu>
-                    </td>
-                </ng-container>
-                <ng-container matColumnDef="orderId">
-                    <th mat-header-cell *matHeaderCellDef>OrderID</th>
-                    <td mat-cell *matCellDef="let element">
-                        {{ element.orderId }}
-                    </td>
-                </ng-container>
-                <ng-container matColumnDef="date">
-                    <th mat-header-cell *matHeaderCellDef>Date</th>
-                    <td mat-cell *matCellDef="let element">
-                        {{ element.createdDate | date: 'dd/MM/yyyy' }}
-                    </td>
-                </ng-container>
-                <ng-container matColumnDef="user">
-                    <th mat-header-cell *matHeaderCellDef>User</th>
-                    <td mat-cell *matCellDef="let element">
-                        {{ element.userName }}
-                    </td>
-                </ng-container>
-                <ng-container matColumnDef="shop">
-                    <th mat-header-cell *matHeaderCellDef>Shop</th>
-                    <td mat-cell *matCellDef="let element">
-                        {{element.oldShopId}} - {{ element.shopName }}
-                    </td>
-                </ng-container>
-                <ng-container matColumnDef="expected">
-                    <th mat-header-cell *matHeaderCellDef>Expected</th>
-                    <td mat-cell *matCellDef="let element" class="text-right">
-                        £ {{ (element.isVAT == 1 ? element.totalWithVATAmount : element.totalWithOutVATAmount) | number:
-                        '1.2-2' }}
-                    </td>
-                </ng-container>
-                <ng-container matColumnDef="collected">
-                    <th mat-header-cell *matHeaderCellDef>Collected</th>
-                    <td mat-cell *matCellDef="let element" class="text-right">
-                        £ {{element.collectedAmount | number: '1.2-2' }}
-                    </td>
-                </ng-container>
-                <ng-container matColumnDef="status">
-                    <th mat-header-cell *matHeaderCellDef class="text-center">Status</th>
-                    <td mat-cell *matCellDef="let element" class="text-center">
-                        {{ element.orderStatus }}
-                    </td>
-                </ng-container>
-                <ng-container matColumnDef="paymentMethod">
-                    <th mat-header-cell *matHeaderCellDef class="text-center">Payment</th>
-                    <td mat-cell *matCellDef="let element" class="text-center">
-                        {{ element.paymentMethod }}
-                    </td>
-                </ng-container>
-                <ng-container matColumnDef="courier">
-                    <th mat-header-cell *matHeaderCellDef class="text-center">Courier</th>
-                    <td mat-cell *matCellDef="let element" class="text-center">
-                        {{ element.courier }}
-                    </td>
-                </ng-container>
-                <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
-                <tr mat-row *matRowDef="let row; columns: displayedColumns" [ngClass]="row.colourName"></tr>
-            </table>
-        </div>
-        <div *ngIf="orderList.length > 0">
-            <mat-paginator #paginator [length]="totalCount" [pageIndex]="pageNo" [pageSize]="pageSize"
-                [pageSizeOptions]="pageOptions" [showFirstLastButtons]="true" (page)="handlePageEvent($event)">
-            </mat-paginator>
-        </div>
-        <div class="zero-records p-b-8" *ngIf="orderList?.length == 0">No records found</div>
-    </mat-card-content>
+        <ng-container matColumnDef="orderId">
+          <th mat-header-cell *matHeaderCellDef class="order-id-column">ORDER ID</th>
+          <td mat-cell *matCellDef="let element" class="order-id-column">
+            <strong class="order-id-value">{{ element.orderId }}</strong>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef class="date-column">DATE</th>
+          <td mat-cell *matCellDef="let element" class="date-column">
+            <span class="order-detail-cell">
+              <mat-icon aria-hidden="true">calendar_today</mat-icon>
+              {{ element.createdDate | date: 'dd/MM/yyyy' }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="user">
+          <th mat-header-cell *matHeaderCellDef class="user-column">USER</th>
+          <td mat-cell *matCellDef="let element" class="user-column">
+            <span class="order-detail-cell">
+              <mat-icon aria-hidden="true">person_outline</mat-icon>
+              {{ element.userName }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="shop">
+          <th mat-header-cell *matHeaderCellDef class="shop-column">SHOP</th>
+          <td mat-cell *matCellDef="let element" class="shop-column">
+            <span class="order-detail-cell">
+              <mat-icon aria-hidden="true">storefront</mat-icon>
+              {{ element.oldShopId }} - {{ element.shopName }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="expected">
+          <th mat-header-cell *matHeaderCellDef class="amount-column">EXPECTED</th>
+          <td mat-cell *matCellDef="let element" class="amount-column">
+            £{{ (element.isVAT == 1 ? element.totalWithVATAmount : element.totalWithOutVATAmount) | number: '1.2-2' }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="collected">
+          <th mat-header-cell *matHeaderCellDef class="amount-column">COLLECTED</th>
+          <td mat-cell *matCellDef="let element" class="amount-column">
+            £{{ element.collectedAmount | number: '1.2-2' }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef class="center-column">STATUS</th>
+          <td mat-cell *matCellDef="let element" class="center-column">
+            <span class="status-chip" [ngClass]="{
+                'status-pending': element.orderStatus === 'Pending',
+                'status-hold': element.orderStatus === 'Hold',
+                'status-pps': element.orderStatus === 'PPS',
+                'status-paid': element.orderStatus === 'Paid',
+                'status-completed': element.orderStatus === 'Completed',
+                'status-delivered': element.orderStatus === 'Delivered',
+                'status-cancelled': element.orderStatus === 'Cancelled'
+              }">
+              {{ element.orderStatus }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="paymentMethod">
+          <th mat-header-cell *matHeaderCellDef class="center-column">PAYMENT</th>
+          <td mat-cell *matCellDef="let element" class="center-column">
+            <span class="payment-chip" [ngClass]="{
+                'payment-cod': element.paymentMethod === 'COD',
+                'payment-bonus': element.paymentMethod === 'Bonus',
+                'payment-ac': element.paymentMethod === 'AC',
+                'payment-mc': element.paymentMethod === 'MC'
+              }">
+              {{ element.paymentMethod }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="courier">
+          <th mat-header-cell *matHeaderCellDef class="center-column courier-column">COURIER</th>
+          <td mat-cell *matCellDef="let element" class="center-column courier-column">{{ element.courier || '-' }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+
+    <mat-paginator *ngIf="orderList.length > 0" class="on-field-sales-paginator" #paginator [length]="totalCount"
+      [pageIndex]="pageNo" [pageSize]="pageSize" [pageSizeOptions]="pageOptions" [showFirstLastButtons]="true"
+      (page)="handlePageEvent($event)">
+    </mat-paginator>
+
+    <div class="zero-records on-field-empty-state" *ngIf="orderList?.length == 0">No records found</div>
+  </mat-card-content>
 </mat-card>
