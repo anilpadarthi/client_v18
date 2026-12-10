@@ -1,0 +1,48 @@
+:host {
+  display: block;
+}
+
+.commission-cheque-filter {
+  display: grid;
+  width: 100%;
+  max-width: 960px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.commission-cheque-filter mat-form-field {
+  width: 100%;
+  margin: 0;
+}
+
+.commission-cheque-filter mat-icon[matSuffix] {
+  color: #bf000a;
+}
+
+.commission-cheque-filter__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.commission-cheque-filter__actions button {
+  min-height: 42px;
+  margin: 0;
+  border-radius: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.commission-cheque-filter__actions button mat-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  font-size: 20px;
+}
+
+@media (max-width: 640px) {
+  .commission-cheque-filter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

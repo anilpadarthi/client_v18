@@ -1,54 +1,121 @@
-<div class="page-title">
-    <h1>Bulk Uploads</h1>
-    <span class="page-title__info"></span>
-    <mat-card class="cardWithShadow theme-card">
+<div class="page-title app-list-page bulk-upload-page">
+    <header class="app-page-heading">
+        <div class="app-page-heading-icon" aria-hidden="true">
+            <mat-icon>cloud_upload</mat-icon>
+        </div>
+        <div class="app-page-heading-copy">
+            <h1>Bulk Uploads</h1>
+            <p>Upload data files in bulk using the template.</p>
+        </div>
+    </header>
+
+    <mat-card class="cardWithShadow theme-card app-list-filter-card bulk-upload-card">
         <mat-card-content>
-            <div class="row">
-                <mat-form-field appearance="outline" class="col-lg-4">
-                    <mat-label>Import File Type</mat-label>
-                    <mat-select [(ngModel)]="importFileType">
-                        <mat-option value=''>--Select--</mat-option>
-                        <mat-option value="Stock">Stock</mat-option>
-                        <mat-option value="DailyActivation">Daily Activation</mat-option>
-                        <mat-option value="Spam">Spam Activation</mat-option>
-                        <mat-option value="TrackNumber">Track Number</mat-option>
-                        <mat-option value="OrderStatus">Order Status</mat-option>
-                        <mat-option value="Target">Target</mat-option>
-                        <mat-option value="AccessoriesStock">Accessories Stock</mat-option>
-                        <mat-option value="ShopCommissionCheque">Commission Cheques</mat-option>
-                        <mat-option value="BankChequeWithdraw">Bank Cheques Withdraw</mat-option>
-                    </mat-select>
-                </mat-form-field>
-                <mat-form-field appearance="outline" class="col-lg-4">
-                    <mat-label>Date</mat-label>
-                    <input matInput [matDatepicker]="datePicker" [(ngModel)]="selectedDate" />
-                    <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
-                    <mat-datepicker #datePicker></mat-datepicker>
-                </mat-form-field>
-                <div class="col-lg-12 space-between-buttons">
-                    <button mat-flat-button color="primary" class="input-file-button">
-                        <input id="fileUpload" type="file" accept=".xlsx" (change)="onFileChange($event)" />
+            <div class="bulk-section-heading">
+                <span aria-hidden="true"></span>
+                <h2>Upload File</h2>
+            </div>
+
+            <div class="bulk-upload-content">
+                <div class="bulk-upload-main">
+                    <div class="bulk-upload-form">
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                            <mat-label>Import File Type</mat-label>
+                            <mat-select [(ngModel)]="importFileType">
+                                <mat-option value=''>Select Import File Type</mat-option>
+                                <mat-option value="Stock">Stock</mat-option>
+                                <mat-option value="DailyActivation">Daily Activation</mat-option>
+                                <mat-option value="Spam">Spam Activation</mat-option>
+                                <mat-option value="TrackNumber">Track Number</mat-option>
+                                <mat-option value="OrderStatus">Order Status</mat-option>
+                                <mat-option value="Target">Target</mat-option>
+                                <mat-option value="AccessoriesStock">Accessories Stock</mat-option>
+                                <mat-option value="ShopCommissionCheque">Commission Cheques</mat-option>
+                                <mat-option value="BankChequeWithdraw">Bank Cheques Withdraw</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                            <mat-label>Date</mat-label>
+                            <input matInput [matDatepicker]="datePicker" [(ngModel)]="selectedDate"
+                                placeholder="Choose Date" />
+                            <mat-datepicker-toggle matIconSuffix [for]="datePicker"></mat-datepicker-toggle>
+                            <mat-datepicker #datePicker></mat-datepicker>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="bulk-upload-dropzone" [class.is-dragging]="isDragging"
+                        (dragover)="onFileDragOver($event)" (dragleave)="onFileDragLeave($event)"
+                        (drop)="onFileDrop($event)">
+                        <mat-icon aria-hidden="true">cloud_upload</mat-icon>
+                        <p>Drag &amp; drop your file here, or <label for="fileUpload">Choose File</label></p>
+                        <span>Supported format: .xlsx</span>
+                        <strong *ngIf="importFile">{{ importFile.name }}</strong>
+                        <input id="fileUpload" type="file" accept=".xlsx" aria-label="Choose an Excel file"
+                            (change)="onFileChange($event)" />
+                    </div>
+
+                    <div class="app-list-actions bulk-upload-actions">
+                        <button mat-flat-button type="button" class="app-action-button app-action-button--primary"
+                            (click)="uploadFile()">
+                            <mat-icon aria-hidden="true">upload</mat-icon> Upload
+                        </button>
+                        <button mat-flat-button type="button" class="app-action-button app-action-button--success"
+                            (click)="downloadTemplate()">
+                            <mat-icon aria-hidden="true">download</mat-icon> Download Template
+                        </button>
+                        <button mat-flat-button type="button" class="app-action-button app-action-button--success"
+                            *ngIf="importFileType === 'Target'" (click)="downloadTargetFile()">
+                            <mat-icon aria-hidden="true">download</mat-icon> Download Targets
+                        </button>
+                    </div>
+                </div>
+
+                <aside class="bulk-upload-guidelines">
+                    <h3><mat-icon aria-hidden="true">description</mat-icon>Bulk Upload Guidelines</h3>
+                    <ul>
+                        <li><mat-icon aria-hidden="true">check_circle</mat-icon>Use the latest template for the selected import type.</li>
+                        <li><mat-icon aria-hidden="true">check_circle</mat-icon>Supported file format: .xlsx.</li>
+                        <li><mat-icon aria-hidden="true">check_circle</mat-icon>Ensure the data follows the template format.</li>
+                        <li><mat-icon aria-hidden="true">check_circle</mat-icon>Select the date required for the chosen import type.</li>
+                    </ul>
+                </aside>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card class="cardWithShadow theme-card app-list-filter-card bulk-service-card">
+        <mat-card-content>
+            <div class="bulk-section-heading">
+                <span aria-hidden="true"></span>
+                <h2>Windows Service Control</h2>
+            </div>
+
+            <div class="bulk-service-toolbar">
+                <div class="bulk-service-status">
+                    <mat-icon aria-hidden="true">desktop_windows</mat-icon>
+                    <strong>Status:</strong>
+                    <span class="bulk-service-status-pill"
+                        [class.is-running]="(status || '').toLowerCase().includes('running')">
+                        {{ status || 'Not checked' }}
+                    </span>
+                </div>
+
+                <div class="app-list-actions bulk-service-actions">
+                    <button mat-flat-button type="button" class="app-action-button app-action-button--secondary"
+                        (click)="startService()">
+                        <mat-icon aria-hidden="true">play_arrow</mat-icon> Start
                     </button>
-                    <button mat-flat-button color="primary" class="green-btn" (click)="uploadFile()">
-                        <mat-icon>upload</mat-icon> Upload
+                    <button mat-flat-button type="button" class="app-action-button app-action-button--danger"
+                        (click)="stopService()">
+                        <mat-icon aria-hidden="true">stop</mat-icon> Stop
                     </button>
-                    <button mat-flat-button color="primary" class="green-btn" (click)="downloadTemplate()">
-                        <mat-icon>download</mat-icon> Download Template
-                    </button>
-                    <button mat-flat-button color="primary" class="download-btn" *ngIf="importFileType === 'Target'"
-                        (click)="downloadTargetFile()">
-                        <mat-icon>download</mat-icon> Download Targets
+                    <button mat-flat-button type="button" class="app-action-button app-action-button--secondary"
+                        (click)="refreshStatus()">
+                        <mat-icon aria-hidden="true">refresh</mat-icon> Refresh
                     </button>
                 </div>
             </div>
         </mat-card-content>
     </mat-card>
-
-    <div class="card">
-        <h2>Windows Service Control</h2>
-        <p>Status: <b>{{ status }}</b></p>
-        <button (click)="startService()">Start</button>
-        <button (click)="stopService()">Stop</button>
-        <button (click)="refreshStatus()">Refresh</button>
-    </div>
 </div>

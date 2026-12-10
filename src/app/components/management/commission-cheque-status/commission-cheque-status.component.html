@@ -3,23 +3,22 @@
     <span class="page-title__info">Review and analyze report data.</span>
     <mat-card class="cardWithShadow theme-card report-filter-card">
         <mat-card-content>
-            <div class="row space-between-buttons">
-                <div class="col-lg-4">
-                    <mat-form-field appearance="outline" class="w-100">
-                        <mat-label>Search Cheque Number</mat-label>
-                        <input matInput #searchInput placeholder="Search Cheque Number" [(ngModel)]="searchText"
-                            (keyup.enter)="onSearchEntered(searchInput.value)" (change)="onFilter()" />
-                        <mat-icon matSuffix>search</mat-icon>
-                    </mat-form-field>
-                </div>
-                <div class="col-lg-8 ">
-                    <button mat-flat-button class="bg-primary text-white" (click)="loadData()" title="Refresh">
-                        <mat-icon>filter_list</mat-icon> Filter
+            <div class="commission-cheque-filter">
+                <mat-form-field appearance="outline">
+                    <mat-label>Search Cheque Number</mat-label>
+                    <input matInput #searchInput placeholder="Search Cheque Number" [(ngModel)]="searchText"
+                        (keyup.enter)="onSearchEntered(searchInput.value)" (change)="onFilter()" />
+                    <mat-icon matSuffix>search</mat-icon>
+                </mat-form-field>
+                <div class="commission-cheque-filter__actions">
+                    <button mat-flat-button color="primary" (click)="loadData()">
+                        <mat-icon>filter_list</mat-icon>
+                        Filter
                     </button>
-                    <button mat-flat-button class="bg-error text-white report-clear-button" (mousedown)="onReset()">
-                        <mat-icon>clear_all</mat-icon> Clear
+                    <button mat-flat-button class="report-clear-button" (click)="onReset()">
+                        <mat-icon>clear_all</mat-icon>
+                        Clear
                     </button>
-                   
                 </div>
             </div>
         </mat-card-content>

@@ -517,12 +517,12 @@
 .storefront-product-image {
   display: block;
   width: 100% !important;
-  height: 180px !important;
-  max-width: none !important;
-  max-height: none !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 180px !important;
   margin: 0 0 12px !important;
   border-radius: 11px;
-  background: #f7f8fa;
+  background: #fff;
   object-fit: contain !important;
   cursor: pointer;
 }
@@ -1043,6 +1043,16 @@
   .storefront-card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+
+  .storefront-card-grid.storefront-product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .storefront-product-image {
+    width: 100% !important;
+    height: 220px !important;
+    max-height: 220px !important;
   }
 
   .storefront-category-image {

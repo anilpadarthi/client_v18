@@ -1,3 +1,20 @@
-.balance{
-    color: red;
+.payment-dialog-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    min-width: 0;
+}
+
+.outstanding-balance {
+    font-size: 14px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+    .outstanding-balance {
+        font-size: 12px;
+    }
 }

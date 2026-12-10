@@ -1,0 +1,23 @@
+.accessories-outstanding-filter {
+  display: grid;
+  width: 100%;
+  max-width: 860px;
+  grid-template-columns: minmax(240px, 320px) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.accessories-outstanding-filter mat-form-field {
+  width: 100%;
+  margin: 0;
+}
+
+.accessories-outstanding-filter__actions {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .accessories-outstanding-filter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

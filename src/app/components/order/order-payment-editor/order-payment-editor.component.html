@@ -2,8 +2,11 @@
     <mat-spinner></mat-spinner>
 </div>
 
-<h2 mat-dialog-title class="modal-header-title">Add Payment <span class="balance">
-        Outstanding Balance: £ {{balanceAmount | number: '1.2-2'}}</span>
+<h2 mat-dialog-title class="modal-header-title">
+    <span class="payment-dialog-heading">
+        <span>Add Payment</span>
+        <span class="outstanding-balance">Outstanding Balance: £{{balanceAmount | number: '1.2-2'}}</span>
+    </span>
     <button mat-dialog-close class="modal-header-close-btn">
         <mat-icon>close</mat-icon>
     </button>

@@ -14,6 +14,7 @@ import { UserEditorComponent } from './components/user/user-editor/user-editor.c
 import { SupplierListComponent } from './components/supplier/supplier-list/supplier-list.component';
 import { SupplierEditorComponent } from './components/supplier/supplier-editor/supplier-editor.component';
 import { AuthGuard } from '../app/services/authguard';
+import { RoleGuard } from './services/role-guard';
 import { LayoutComponent } from './layout/layout.component';
 import { MonthlyActivationReportComponent } from './components/reports/monthly-activation-report/monthly-activation-report.component';
 import { HistoricalActivationReportComponent } from './components/reports/historical-activation-report/historical-activation-report.component';
@@ -96,6 +97,7 @@ const routes: Routes = [
     path: '',
     component: LayoutComponent,
     canActivate: [AuthGuard],
+    canActivateChild: [RoleGuard],
     children: [
       { path: '', redirectTo: 'home', pathMatch: 'full' },
       { path: 'home', component: HomeComponent },
@@ -211,12 +213,12 @@ const routes: Routes = [
 
     ],
   },
-  { path: 'retailer/shopportal/:id', component: ShopportalComponent, canActivate: [AuthGuard], },
-  { path: 'accessories/create-order/:id/:type', component: CreateOrderComponent, canActivate: [AuthGuard], },
-  { path: 'accessories/edit-order/:id', component: EditOrderComponent, canActivate: [AuthGuard], },
-  { path: 'accessories/sim-request', component: AgentSimOrderComponent, canActivate: [AuthGuard], },
-  { path: 'accessories/list', component: OpenAccessoriesComponent, canActivate: [AuthGuard], },
-  { path: 'retailer/accessories/create-order/:id/:type', component: CreateOrderComponent, canActivate: [AuthGuard], },
+  { path: 'retailer/shopportal/:id', component: ShopportalComponent, canActivate: [AuthGuard, RoleGuard], },
+  { path: 'accessories/create-order/:id/:type', component: CreateOrderComponent, canActivate: [AuthGuard, RoleGuard], },
+  { path: 'accessories/edit-order/:id', component: EditOrderComponent, canActivate: [AuthGuard, RoleGuard], },
+  { path: 'accessories/sim-request', component: AgentSimOrderComponent, canActivate: [AuthGuard, RoleGuard], },
+  { path: 'accessories/list', component: OpenAccessoriesComponent, canActivate: [AuthGuard, RoleGuard], },
+  { path: 'retailer/accessories/create-order/:id/:type', component: CreateOrderComponent, canActivate: [AuthGuard, RoleGuard], },
 
   { path: 'passwordreset/verify', component: ResetPasswordComponent },
   { path: 'passwordreset/verify/:token', component: ResetPasswordComponent },

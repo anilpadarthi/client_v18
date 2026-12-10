@@ -12,7 +12,79 @@
   background: #fbfcfe;
 }
 
-.document-image-upload-row {
+.profile-summary-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.profile-summary-image {
+  width: 84px;
+  height: 84px;
+  flex: 0 0 84px;
+  border: 1px solid #e9edf2;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-summary-image--empty {
+  display: grid;
+  place-items: center;
+  background: #f3f5f8;
+  color: #64748b;
+}
+
+.profile-summary-image--empty mat-icon {
+  width: 36px;
+  height: 36px;
+  font-size: 36px;
+}
+
+.profile-summary-name {
   margin: 0;
-  padding-top: 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.profile-summary-username {
+  margin: 4px 0 0;
+  color: #64748b;
+}
+
+.profile-details-grid {
+  margin: 0;
+}
+
+.profile-detail {
+  min-width: 0;
+}
+
+.profile-detail dt {
+  margin-bottom: 6px;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.profile-detail dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-detail--full {
+  grid-column: 1 / -1;
+}
+
+.profile-empty-state {
+  margin: 0;
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .profile-summary-header {
+    align-items: flex-start;
+  }
 }

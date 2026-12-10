@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ToasterService } from '../../../services/toaster.service';
 import { BulkUploadService } from '../../../services/bulk-upload.service';
 import { ServiceControlService } from '../../../services/service-control.service';
@@ -10,11 +10,12 @@ import { DatePipe } from '@angular/common';
   styleUrl: './bulk-upload.component.scss'
 })
 
-export class BulkUploadComponent {
+export class BulkUploadComponent implements OnInit {
   importFile: File | null = null;
   importFileType: string | null = '';
   status = '';
   selectedDate = '';
+  isDragging = false;
 
   constructor
     (
@@ -24,11 +25,53 @@ export class BulkUploadComponent {
       private datePipe: DatePipe
     ) { }
 
-  onFileChange(event: any): void {
-    const file = event.target.files[0];
+  ngOnInit(): void {
+    this.refreshStatus();
+  }
+
+  onFileChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
     if (file) {
-      this.importFile = file;
+      this.setImportFile(file, input);
     }
+  }
+
+  onFileDragOver(event: DragEvent): void {
+    event.preventDefault();
+    this.isDragging = true;
+  }
+
+  onFileDragLeave(event: DragEvent): void {
+    event.preventDefault();
+    const dropzone = event.currentTarget;
+    if (dropzone instanceof HTMLElement && event.relatedTarget instanceof Node
+      && dropzone.contains(event.relatedTarget)) {
+      return;
+    }
+    this.isDragging = false;
+  }
+
+  onFileDrop(event: DragEvent): void {
+    event.preventDefault();
+    this.isDragging = false;
+    const file = event.dataTransfer?.files.item(0);
+    if (file) {
+      this.setImportFile(file);
+    }
+  }
+
+  private setImportFile(file: File, input?: HTMLInputElement): void {
+    if (!file.name.toLowerCase().endsWith('.xlsx')) {
+      this.importFile = null;
+      if (input) {
+        input.value = '';
+      }
+      this.toasterService.showMessage('Only .xlsx files are supported.');
+      return;
+    }
+
+    this.importFile = file;
   }
 
   // Upload file to the backend

@@ -155,6 +155,10 @@ export class EditOrderComponent implements OnInit, AfterViewInit {
   loadProducts(categoryId: number, subCategoryId: number) {
     this.selectedCategoryId = categoryId;
     this.selectedSubCategoryId = subCategoryId;
+    const category = this.categories.find(item => item.categoryId === categoryId);
+    if (category) {
+      this.subCategories = category.subCategories || [];
+    }
     this.isDisplayProducts = true;
     this.isDisplayCatgories = false;
     this.isDisplaySubCatgories = false;
@@ -184,6 +188,30 @@ export class EditOrderComponent implements OnInit, AfterViewInit {
     this.isMainView = true;
     this.isDisplayProductDetails = false;
     this.subCategories = item.subCategories;
+  }
+
+  backToPreviousSection(): void {
+    this.isDisplayProductDetails = false;
+    this.isCartView = false;
+    this.isMainView = true;
+
+    if (this.isDisplayProducts) {
+      const returnToSubCategories = this.selectedCategoryId != null && this.selectedSubCategoryId != null;
+      this.isDisplayProducts = false;
+      this.isDisplaySubCatgories = returnToSubCategories;
+      this.isDisplayCatgories = !returnToSubCategories;
+      this.selectedSubCategoryId = null;
+      if (!returnToSubCategories) {
+        this.selectedCategoryId = null;
+      }
+    } else if (this.isDisplaySubCatgories) {
+      this.isDisplaySubCatgories = false;
+      this.isDisplayCatgories = true;
+      this.selectedCategoryId = null;
+      this.selectedSubCategoryId = null;
+    }
+
+    window.scrollTo(0, 0);
   }
 
   selectCategory(categoryId: number): void {

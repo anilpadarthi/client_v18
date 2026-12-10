@@ -1,42 +1,45 @@
-<div class="page-title">
+<div class="page-title report-page-shell">
     <h1>Invoice List</h1>
-    <span class="page-title__info"></span>
-    <mat-card class="cardWithShadow theme-card">
+    <span class="page-title__info">View, filter, and manage supplier invoices.</span>
+    <mat-card class="cardWithShadow theme-card report-filter-card">
         <mat-card-content>
-            <div class="row space-between-buttons">
-                <div class="col-lg-3">
-                    <mat-form-field appearance="outline" class="w-100">
-                        <mat-label>Supplier</mat-label>
-                        <mat-select [(ngModel)]="selectedSupplierId" (selectionChange)="loadData()">
-                            <mat-option [value]="null">-Select-</mat-option>
-                            <mat-option *ngFor="let item of suppliers" [value]="item.id">
-                                <span>{{item.name}}</span>
-                            </mat-option>
-                        </mat-select>
-                    </mat-form-field>
-                </div>
-                <div class="col-lg-3">
-                    <mat-form-field appearance="outline" class="w-100">
-                        <mat-label>Invoice Number</mat-label>
-                        <input matInput #searchInput placeholder="Invoice Number" [(ngModel)]="searchText"
-                            (keyup.enter)="onSearchEntered(searchInput.value)" (change)="onFilter()" />
-                        <mat-icon matSuffix>search</mat-icon>
-                    </mat-form-field>
-                </div>
-                <div class="col-lg-6 ">
-                    <button mat-flat-button class="bg-primary text-white" (click)="loadData()" title="Refresh">
-                        <mat-icon>filter_list</mat-icon> Filter
+            <div class="invoice-list-filter">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                    <mat-label>Supplier</mat-label>
+                    <mat-select [(ngModel)]="selectedSupplierId" (selectionChange)="loadData()">
+                        <mat-option [value]="null">-Select-</mat-option>
+                        <mat-option *ngFor="let item of suppliers" [value]="item.id">
+                            <span>{{item.name}}</span>
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                    <mat-label>Invoice Number</mat-label>
+                    <input matInput #searchInput placeholder="Invoice Number" [(ngModel)]="searchText"
+                        (keyup.enter)="onSearchEntered(searchInput.value)" (change)="onFilter()" />
+                    <mat-icon matSuffix>search</mat-icon>
+                </mat-form-field>
+                <div class="invoice-list-filter__actions">
+                    <button mat-flat-button color="primary" class="invoice-list-filter__button--primary"
+                        (click)="loadData()">
+                        <mat-icon>filter_list</mat-icon>
+                        Filter
                     </button>
-                    <button mat-flat-button class="bg-error text-white" (mousedown)="onReset()">
-                        <mat-icon>clear_all</mat-icon> Clear
+                    <button mat-flat-button class="invoice-list-filter__button--clear" (click)="onReset()">
+                        <mat-icon>clear_all</mat-icon>
+                        Clear
                     </button>
-                    <button mat-flat-button color="primary" (click)="addoreditclick(null)" class="card-container-right">
+                    <button mat-flat-button color="primary" class="invoice-list-filter__button--primary"
+                        (click)="addoreditclick(null)">
                         <mat-icon>add</mat-icon>
                         Add
-                    </button>                   
+                    </button>
                 </div>
             </div>
-
+        </mat-card-content>
+    </mat-card>
+    <mat-card class="cardWithShadow theme-card report-results-card">
+        <mat-card-content>
             <div class="table-responsive table-max-scroll example-container">
                 <table mat-table [dataSource]="invoiceList" class="w-100 custom-table">
                     <ng-container matColumnDef="InvoiceNumber">

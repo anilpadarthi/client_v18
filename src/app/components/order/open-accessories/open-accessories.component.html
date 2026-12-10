@@ -76,8 +76,13 @@
                     </span>
                     <div>
                         <h1>{{ isDisplayCatgories ? 'Product Categories' : isDisplaySubCatgories ? 'Explore Subcategories' : 'Our Products' }}</h1>
-                        <p>{{ isDisplayCatgories ? 'Explore our wide range of quality products' : isDisplaySubCatgories ? 'Choose a category to explore available products.' : 'Browse available products and stock status.' }}</p>
                     </div>
+                    <button mat-stroked-button type="button" class="storefront-back-button"
+                        *ngIf="isDisplaySubCatgories || isDisplayProducts" (click)="backToPreviousSection()"
+                        aria-label="Go back to the previous section">
+                        <mat-icon aria-hidden="true">arrow_back</mat-icon>
+                        Back
+                    </button>
                 </header>
 
                 <div class="storefront-card-grid" *ngIf="isDisplayCatgories">
@@ -115,7 +120,7 @@
                     </mat-card>
                 </div>
 
-                <div class="storefront-card-grid" *ngIf="isDisplayProducts">
+                <div class="storefront-card-grid storefront-product-grid" *ngIf="isDisplayProducts">
                     <mat-card class="productcard storefront-product-card" *ngFor="let item of visibleProducts">
                         <img [src]="item.productImage" [alt]="item.productName" class="storefront-product-image"
                             mat-card-image (click)="viewProductDetails(item)">

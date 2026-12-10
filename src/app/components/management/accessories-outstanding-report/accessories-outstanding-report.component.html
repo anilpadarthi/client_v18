@@ -3,8 +3,8 @@
   <span class="page-title__info">Review and analyze report data.</span>
   <mat-card class="cardWithShadow theme-card report-filter-card">
     <mat-card-content>
-      <div class="row">
-        <mat-form-field appearance="outline" class="col-lg-3">
+      <div class="accessories-outstanding-filter">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
           <mat-icon matPrefix aria-hidden="true">calendar_month</mat-icon>
           <mat-label>Choose a Month</mat-label>
           <input matInput [(ngModel)]="selectedMonth" [matDatepicker]="monthPicker" placeholder="Choose a Month" />
@@ -66,12 +66,14 @@
           </mat-select>
         </mat-form-field> -->
 
-        <div class="col-xs-12 col-lg-4 space-between-buttons">
+        <div class="accessories-outstanding-filter__actions space-between-buttons">
           <button mat-flat-button color="primary" (click)="onFilter()">
-            <mat-icon>send</mat-icon> Submit
+            <mat-icon>send</mat-icon>
+            Submit
           </button>
           <button mat-flat-button color="primary" class="report-clear-button" (click)="onClear()">
-            <mat-icon>refresh</mat-icon> Clear
+            <mat-icon>refresh</mat-icon>
+            Clear
           </button>
         </div>
       </div>

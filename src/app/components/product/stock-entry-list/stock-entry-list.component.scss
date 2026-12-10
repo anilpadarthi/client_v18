@@ -1,0 +1,80 @@
+:host {
+  display: block;
+}
+
+.invoice-list-filter {
+  display: grid;
+  width: 100%;
+  max-width: 1100px;
+  grid-template-columns: minmax(200px, 250px) minmax(220px, 300px) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.invoice-list-filter mat-form-field {
+  width: 100%;
+  margin: 0;
+}
+
+.invoice-list-filter__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.invoice-list-filter__actions button {
+  min-height: 42px;
+  margin: 0;
+  border-radius: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.invoice-list-filter__actions button mat-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  font-size: 20px;
+}
+
+.invoice-list-filter__button--primary {
+  background: linear-gradient(90deg, #e50914, #c40009) !important;
+  box-shadow: 0 5px 12px rgba(205, 0, 10, .18);
+  color: #fff !important;
+}
+
+.invoice-list-filter__button--primary:hover {
+  filter: brightness(.95);
+}
+
+.invoice-list-filter__button--clear {
+  border: 1px solid #e50914 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  color: #c9000b !important;
+}
+
+.invoice-list-filter__button--clear:hover {
+  background: #fff4f4 !important;
+}
+
+@media (max-width: 820px) {
+  .invoice-list-filter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .invoice-list-filter__actions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .invoice-list-filter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .invoice-list-filter__actions {
+    grid-column: auto;
+  }
+}

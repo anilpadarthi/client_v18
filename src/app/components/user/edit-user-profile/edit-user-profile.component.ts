@@ -55,7 +55,7 @@ export class EditUserProfileComponent {
       userRoleId: [null],
       status: [null],
       userImage: null as File | null,
-      userDocuments: this.fb.array([this.createChild()]),
+      userDocuments: this.fb.array([]),
     });
   }
 
@@ -75,7 +75,8 @@ export class EditUserProfileComponent {
     if (this.userId || this.userId == 0) {
       this.userService.getUser(this.userId).subscribe((res) => {
         this.userForm.patchValue(res.data.user);
-        this.userImageUrl = environment.backend.host + '/' + res.data.user?.userImage;
+        const userImage = res.data.user?.userImage;
+        this.userImageUrl = userImage ? environment.backend.host + '/' + userImage : null;
         this.populateUserDocuments(res.data.userDocuments || []);
       });
     }

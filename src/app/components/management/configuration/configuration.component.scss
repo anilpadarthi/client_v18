@@ -1,0 +1,33 @@
+.configuration-filter {
+  display: grid;
+  width: 100%;
+  max-width: 760px;
+  grid-template-columns: minmax(220px, 320px) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.configuration-filter mat-form-field {
+  width: 100%;
+  margin: 0;
+}
+
+.configuration-filter__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.configuration-filter__actions button {
+  min-height: 42px;
+  margin: 0;
+  border-radius: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .configuration-filter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -277,6 +277,10 @@ export class CreateOrderComponent implements OnInit, AfterViewInit {
   loadProducts(categoryId: number, subCategoryId: number) {
     this.selectedCategoryId = categoryId;
     this.selectedSubCategoryId = subCategoryId;
+    const category = this.categories.find(item => item.categoryId === categoryId);
+    if (category) {
+      this.subCategories = category.subCategories || [];
+    }
     this.activeNewArrivals = false;
     this.isDisplayProducts = true;
     this.isDisplayCatgories = false;
@@ -310,6 +314,33 @@ export class CreateOrderComponent implements OnInit, AfterViewInit {
     this.isMainView = true;
     this.isDisplayProductDetails = false;
     this.subCategories = item.subCategories;
+  }
+
+  backToPreviousSection(): void {
+    this.isDisplayProductDetails = false;
+    this.isCartView = false;
+    this.isMainView = true;
+
+    if (this.isDisplayProducts) {
+      const returnToSubCategories = this.selectedCategoryId != null
+        && this.selectedSubCategoryId != null
+        && !this.activeNewArrivals;
+
+      this.isDisplayProducts = false;
+      this.isDisplaySubCatgories = returnToSubCategories;
+      this.isDisplayCatgories = !returnToSubCategories;
+      this.selectedSubCategoryId = null;
+      if (!returnToSubCategories) {
+        this.selectedCategoryId = null;
+      }
+    } else if (this.isDisplaySubCatgories) {
+      this.isDisplaySubCatgories = false;
+      this.isDisplayCatgories = true;
+      this.selectedCategoryId = null;
+      this.selectedSubCategoryId = null;
+    }
+
+    window.scrollTo(0, 0);
   }
 
   addToCart(item: any): void {
